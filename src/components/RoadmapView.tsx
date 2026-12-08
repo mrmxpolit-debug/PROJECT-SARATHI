@@ -4,6 +4,7 @@ import {
   MILESTONES,
   MODE_CAPABILITIES,
   NFR_QUALITY_ATTRIBUTES,
+  PLATFORM_READINESS_MATRIX,
   TARGET_PLATFORMS,
   WORKSTREAM_G_TARGETS,
 } from '../data/projectBaseline';
@@ -56,7 +57,7 @@ export function RoadmapView() {
       {/* Milestones Grid */}
       <section aria-labelledby="milestones-heading" className="space-y-4">
         <h2 id="milestones-heading" className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-          01. Immediate Milestones (M0 – M4)
+          01. Delivery Milestones (M0 – M14)
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {visibleMilestones.map((ms) => (
@@ -246,6 +247,61 @@ export function RoadmapView() {
           </div>
         </section>
       </div>
+
+      {/* M4 Verification Matrix */}
+      <section aria-labelledby="m4-matrix-heading" className="space-y-4">
+        <div>
+          <h2 id="m4-matrix-heading" className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+            07. Cross-Platform &amp; Verification Readiness Matrix
+          </h2>
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+            Portability rule: platform support is only marked verified once built and tested on its target runtime.
+          </p>
+        </div>
+
+        <div className="bg-white dark:bg-[#0D1322] border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#090F1D] text-xs font-medium text-slate-600 dark:text-slate-400">
+                  <th className="py-3 px-4 w-52">Platform Target</th>
+                  <th className="py-3 px-4 w-36">Web Prototype</th>
+                  <th className="py-3 px-4 w-40">Canonical Target</th>
+                  <th className="py-3 px-4">Verification Evidence</th>
+                  <th className="py-3 px-4">Next Step / Blocker</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800 text-xs sm:text-sm">
+                {PLATFORM_READINESS_MATRIX.map((row) => (
+                  <tr key={row.platform}>
+                    <td className="py-3 px-4 font-medium text-slate-900 dark:text-slate-100 align-top">
+                      {row.platform}
+                    </td>
+                    <td
+                      className={`py-3 px-4 font-medium align-top ${
+                        row.prototypeState.includes('Verified')
+                          ? 'text-emerald-700 dark:text-emerald-400'
+                          : 'text-slate-500 dark:text-slate-400'
+                      }`}
+                    >
+                      {row.prototypeState}
+                    </td>
+                    <td className="py-3 px-4 text-amber-700 dark:text-amber-300 font-medium align-top">
+                      {row.canonicalState}
+                    </td>
+                    <td className="py-3 px-4 text-slate-700 dark:text-slate-300 align-top">
+                      {row.verificationEvidence}
+                    </td>
+                    <td className="py-3 px-4 text-slate-600 dark:text-slate-400 align-top">
+                      {row.blockerOrNextStep}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

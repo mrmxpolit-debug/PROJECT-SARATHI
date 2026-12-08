@@ -1,38 +1,55 @@
-export type WorkspaceView = 'companion' | 'parity' | 'gate0' | 'roadmap' | 'governance';
+export type WorkspaceView = 'companion' | 'capabilities' | 'gate0' | 'roadmap' | 'governance';
 
 export type SarathiMode = 'companion' | 'operator' | 'research';
 export type CompanionPersona = 'calm' | 'concise' | 'reflective';
-export type OrbState = 'idle' | 'listening' | 'thinking' | 'error';
+export type SpeechLang = 'en-IN' | 'hi-IN' | 'en-US';
+export type OrbState = 'idle' | 'listening' | 'thinking' | 'responding' | 'error';
 
-export type ParitySource =
-  | 'Stonic AI'
-  | 'Microsoft JARVIS'
-  | 'Replika'
-  | 'Operator / Computer Use'
-  | 'SĀRATHI Integrated';
+export type CapabilityCategory =
+  | 'Companion and conversation'
+  | 'Personality and personalisation'
+  | 'Voice and audio'
+  | 'Visual presence'
+  | 'Session and long-term memory'
+  | 'Intelligence and orchestration'
+  | 'Specialist capabilities'
+  | 'Operator and computer interaction'
+  | 'Automation and workflows'
+  | 'Research and knowledge'
+  | 'Files and documents'
+  | 'Personal dashboard'
+  | 'Cross-platform continuity'
+  | 'Security and privacy'
+  | 'Integrations and extensibility'
+  | 'Accessibility and reliability';
 
-export type ParityPriority = 'Critical' | 'High' | 'Medium' | 'Later';
+export type CapabilityPriority = 'Critical' | 'High' | 'Medium' | 'Later';
 
-export type ParityStatus = 'Implemented' | 'Experimental' | 'Planned' | 'Blocked' | 'Verified';
+export type CapabilityStatus = 'Implemented' | 'Experimental' | 'Planned' | 'Blocked' | 'Verified';
 
-export interface ParityMatrixEntry {
+export interface CapabilityEntry {
   id: string;
-  source: ParitySource;
-  referenceFeature: string;
-  sarathiEquivalent: string;
+  title: string;
+  description: string;
+  category: CapabilityCategory;
   mode: 'Companion' | 'Operator' | 'Research' | 'Shared';
-  platform: string;
-  priority: ParityPriority;
+  platforms: string[];
+  priority: CapabilityPriority;
   dependencies: string;
   securityRequirements: string;
   acceptanceCriteria: string;
-  traceability: string;
-  status: ParityStatus;
+  implementationStatus: CapabilityStatus;
+  evidence: string;
+  notes: string;
 }
+
+export type MemoryCategory = 'Preference' | 'Project' | 'Routine' | 'Context';
 
 export interface MemoryNote {
   id: string;
   label: string;
+  category: MemoryCategory;
+  source: string;
   pinned: boolean;
   updatedAt: string;
 }
@@ -40,9 +57,15 @@ export interface MemoryNote {
 export interface OperatorStep {
   stepTitle: string;
   capability: string;
+  dependsOn?: string;
+  requiredPermission?: string;
+  riskLevel?: 'Low' | 'Medium' | 'High';
   requiresApproval: boolean;
   verificationCheck: string;
+  simulatedState?: string;
 }
+
+export type OperatorStepRunState = 'pending' | 'approved' | 'skipped' | 'aborted';
 
 export interface ResearchFinding {
   claim: string;
@@ -56,7 +79,9 @@ export interface StructuredAssistantPayload {
   takeoverRequired?: string;
   simulatedWarning?: string;
   findings?: ResearchFinding[];
+  contradictions?: string[];
   uncertainties?: string[];
+  sourceAssessment?: string;
 }
 
 export interface ChatMessage {
@@ -110,6 +135,15 @@ export interface GateRequirement {
   recordedStatus: string;
 }
 
+export interface FounderDecisionRecord {
+  id: string;
+  topic: string;
+  options: string;
+  recordedDisposition: string;
+  owner: string;
+  status: 'Open Decision' | 'Proposed Approved' | 'Prototype Boundary';
+}
+
 export interface MilestoneItem {
   id: string;
   title: string;
@@ -117,6 +151,14 @@ export interface MilestoneItem {
   tasks: string[];
   exitEvidence: string;
   status: 'Open' | 'Active Slice' | 'Planned';
+}
+
+export interface PlatformReadinessEntry {
+  platform: string;
+  prototypeState: string;
+  canonicalState: string;
+  verificationEvidence: string;
+  blockerOrNextStep: string;
 }
 
 export interface SecurityRule {
@@ -137,8 +179,9 @@ export interface AuditEntry {
   id: string;
   action: string;
   timestamp: string;
-  outcome: 'Confirmed' | 'Revoked' | 'Granted' | 'Cancelled' | 'Blocked';
+  outcome: 'Confirmed' | 'Revoked' | 'Granted' | 'Cancelled' | 'Blocked' | 'Logged';
   detail: string;
+  source?: 'server' | 'client';
 }
 
 export interface HealthStatus {
@@ -146,5 +189,8 @@ export interface HealthStatus {
   service: string;
   slice: string;
   model: string;
+  provider?: string;
   aiConfigured: boolean;
+  activeProviders?: string[];
+  sessionAuthRequired?: boolean;
 }

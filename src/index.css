@@ -42,26 +42,12 @@
   }
 }
 
-@keyframes sarathi-wave {
-  0%, 100% {
-    transform: scaleY(0.35);
-  }
-  50% {
-    transform: scaleY(1);
-  }
-}
-
 .sarathi-orb-idle {
   animation: sarathi-breathe 4.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
 
 .sarathi-orb-thinking {
   animation: sarathi-orbit 3s linear infinite;
-}
-
-.sarathi-wave-bar {
-  animation: sarathi-wave 0.75s ease-in-out infinite;
-  transform-origin: center bottom;
 }
 
 @media (prefers-reduced-motion: reduce) {

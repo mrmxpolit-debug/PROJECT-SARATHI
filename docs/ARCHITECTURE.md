@@ -26,15 +26,14 @@
 
 > **Privacy warning (Free-tier Gemini):** Google's free Gemini tier states that submitted content may be used to improve its products. **Use synthetic test data only** during free-tier testing—never submit confidential documents or real personal conversations. Paid services and billing remain disabled until explicitly approved.
 
-## 3. Canonical Architecture vs. AI Studio Web Prototype
+## 3. Canonical Architecture vs. AI Studio Web Prototype & Open Client Decision
 
-- **Canonical Main Architecture (`SAR-ARCH-001`):** `Flutter + Dart (Riverpod)` client + `Python + FastAPI` backend + `PostgreSQL`.
-- **AI Studio Web Prototype (`React + Express`):** Maintained separately inside the AI Studio Node.js web workspace (`server.ts`, `src/`) so the M2 assistant slice and governance console can run interactively in a browser preview. It is a standalone web prototype, not a replacement for the Flutter + FastAPI baseline.
+- **Canonical Main Architecture (`SAR-ARCH-001` / `SAR-ARCH-TARGET-001`):** Unified `Flutter + Dart (Riverpod)` client across Windows, macOS, Linux, Android, iOS, and Web + `Python + FastAPI` modular monolith + `PostgreSQL 16 (pgvector + Forced RLS + Alembic)` + `Redis` + encrypted S3 storage + async worker queue. (See `docs/architecture/TARGET_SYSTEM_ARCHITECTURE.md` and `docs/adr/ARCHITECTURAL_DECISION_REGISTER.md`).
+- **ADR-001 Sign-Off Gate:** Canonical documentation aligns on unified Flutter + Dart (`Riverpod`) over the Blueprint §8 hybrid split (`Tauri 2 + Flutter + Next.js`), pending formal Founder ratification prior to M12 native scaffolding.
+- **AI Studio Web Prototype (`React + Express`):** Maintained separately inside the AI Studio Node.js web workspace (`server.ts`, `src/`) so the `M0–M5` interactive web prototype and Policy Plane can run independently in browser preview without premature canonical rewrites.
 
-## 4. Next Implementation Sequence (M1 – M2)
+## 4. Next Canonical Sequence (M5 – M14)
 
-1. **M1.1 — Development environment:** Install Flutter, Dart, Python, and Git; establish the monorepo.
-2. **M1.2 — Backend foundation:** Create FastAPI service, health endpoint, API contracts, and mock AI adapter.
-3. **M1.3 — Flutter foundation:** Create responsive application shell, navigation, theme, and chat screen.
-4. **M1.4 — Testing and CI:** Add automated tests and GitHub Actions across five target platform requirements.
-5. **M2 — First working assistant:** Connect the approved cloud AI provider and implement streaming chat (REST + SSE).
+1. **M5 (Active Prototype + Architecture Blueprint):** Complete all 16 `Part K` architecture/security specs and harden the web prototype (`messagesHash` export tamper check, LRU sessions, persistent mode/workflow state, server-audited simulated Operator events).
+2. **M6–M8 (Canonical Backend, Auth/RLS & RAG):** Provision `Python + FastAPI`, `PostgreSQL + pgvector + Forced RLS`, Passkey/MFA + step-up checks, S3 ingestion, and background document indexing.
+3. **M9–M14 (Multi-Agent Execution & 5-OS Releases):** Enable 10 specialist agents, sandboxed OAuth/browser/local connectors, Flutter OS builds, and DR verification. See `docs/roadmap/UPGRADE_ROADMAP.md`.

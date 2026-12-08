@@ -114,6 +114,18 @@ export function GovernanceView({
                 </span>
               </div>
               <div className="flex justify-between">
+                <span className="text-slate-500 dark:text-slate-400">Multi-user auth / RLS</span>
+                <span className="font-medium text-amber-700 dark:text-amber-300">
+                  Planned (M3 PostgreSQL)
+                </span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-slate-500 dark:text-slate-400">Reverse-proxy IP trust</span>
+                <span className="font-medium text-slate-900 dark:text-slate-100">
+                  Configurable (TRUST_PROXY env)
+                </span>
+              </div>
+              <div className="flex justify-between">
                 <span className="text-slate-500 dark:text-slate-400">Telemetry / crash trackers</span>
                 <span className="font-medium text-slate-900 dark:text-slate-100">Disabled</span>
               </div>
@@ -125,7 +137,7 @@ export function GovernanceView({
       {/* Session Audit Log */}
       <section className="space-y-4">
         <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-          03. Session Confirmation & Permission Log
+          03. Server &amp; Session Policy Audit Log
         </h2>
         <div className="bg-white dark:bg-[#0D1322] border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden">
           {auditEntries.length === 0 ? (
@@ -137,9 +149,10 @@ export function GovernanceView({
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#090F1D] text-xs font-medium text-slate-600 dark:text-slate-400">
-                    <th className="py-3 px-4 w-44">Timestamp</th>
+                    <th className="py-3 px-4 w-32">Timestamp</th>
+                    <th className="py-3 px-4 w-24">Source</th>
                     <th className="py-3 px-4">Action</th>
-                    <th className="py-3 px-4 w-32">Outcome</th>
+                    <th className="py-3 px-4 w-28">Outcome</th>
                     <th className="py-3 px-4">Detail</th>
                   </tr>
                 </thead>
@@ -148,6 +161,9 @@ export function GovernanceView({
                     <tr key={entry.id}>
                       <td className="py-3 px-4 font-mono tabular-nums text-slate-600 dark:text-slate-400">
                         {entry.timestamp}
+                      </td>
+                      <td className="py-3 px-4 font-mono text-xs text-indigo-800 dark:text-cyan-400">
+                        {entry.source === 'server' ? 'Server' : 'Session'}
                       </td>
                       <td className="py-3 px-4 font-medium text-slate-900 dark:text-slate-100">
                         {entry.action}
@@ -178,7 +194,7 @@ export function GovernanceView({
       {/* SEC-001 to SEC-010 Table */}
       <section className="space-y-4">
         <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-          04. Baseline Security & Privacy Safeguards
+          04. Baseline Security &amp; Privacy Safeguards
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {SECURITY_RULES.map((rule) => (
@@ -204,7 +220,7 @@ export function GovernanceView({
       {/* Architecture & Policy Glossary */}
       <section className="space-y-4">
         <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-          05. Policy & Architecture Glossary (SAR-MASTER-VISION-001)
+          05. Policy &amp; Architecture Glossary (SAR-MASTER-VISION-001)
         </h2>
         <div className="bg-white dark:bg-[#0D1322] border border-slate-200 dark:border-slate-800 rounded-lg divide-y divide-slate-200 dark:divide-slate-800">
           {ARCHITECTURE_GLOSSARY.map((item) => (
@@ -223,7 +239,7 @@ export function GovernanceView({
       {/* 10 Mandatory SĀRATHI Safeguards */}
       <section className="space-y-4">
         <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-          06. Ten Mandatory SĀRATHI Safeguards (SAR-PARITY-001)
+          06. Ten Mandatory SĀRATHI Safeguards (SAR-CAP-001)
         </h2>
         <div className="bg-white dark:bg-[#0D1322] border border-slate-200 dark:border-slate-800 rounded-lg divide-y divide-slate-200 dark:divide-slate-800">
           {MANDATORY_SAFEGUARDS.map((item) => (

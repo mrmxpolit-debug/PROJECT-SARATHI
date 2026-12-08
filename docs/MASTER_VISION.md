@@ -20,7 +20,7 @@
 
 - **Companion boundary:** Empathetic, supportive, non-manipulative AI interaction focused on learning, healthy routines, and reflection—while remaining transparent that it is AI. Emotional rapport never grants permissions or high-impact action authority.
 - **Operator boundary:** Visible session/activity progress, explicit origin/site allowlist approvals, human confirmation before sending, purchasing, publishing, or deleting, and post-action state verification and recovery.
-- **Recommended synthesis:** Embodied presence + longitudinal continuity + specialist orchestration + visible browser/UI execution, governed by SĀRATHI's own independent policy plane, user-owned memory, and verification architecture.
+- **Recommended synthesis:** Cohesive visual presence + longitudinal continuity + specialist orchestration + bounded multi-step workflows, governed by SĀRATHI's own independent policy plane, user-owned memory, and verification architecture.
 
 ## 3. Non-Functional Requirements & Workstream G Targets
 
@@ -51,3 +51,9 @@
 - **Idempotency:** Property that repeating the same request does not create unintended duplicate effects.
 - **RPO / RTO:** Recovery Point Objective / Recovery Time Objective.
 - **Synthetic data:** Artificial test data containing no real personal or confidential information.
+
+## 5. Open Architecture Reconciliation Note
+
+- `SAR-ARCH-001` (`docs/ARCHITECTURE.md`) proposes a unified `Flutter + Dart (Riverpod)` client across Windows, Android, iOS, macOS, and Linux paired with `Python + FastAPI` and `PostgreSQL`.
+- The Master Product Blueprint (`§8`) later proposed specializing clients (`Tauri 2 + Rust + React` desktop, `Flutter + Dart` mobile, `Next.js` web) with `FastAPI + PostgreSQL (pgvector) + Redis + S3`.
+- Resolution requires an explicit **Founder Decision** at Gate 0 (`M0`) before multi-platform implementation begins; the active AI Studio web prototype remains an isolated browser validation slice.

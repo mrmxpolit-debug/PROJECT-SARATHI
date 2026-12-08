@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { CheckCircle2, Circle, FileText, Search } from 'lucide-react';
-import { GATE_ZERO_ITEMS } from '../data/projectBaseline';
+import { FOUNDER_DECISIONS, GATE_ZERO_ITEMS } from '../data/projectBaseline';
 import type { RepoDoc } from '../types/sarathi';
 
 interface GateAuditViewProps {
@@ -186,6 +186,67 @@ export function GateAuditView({
               No repository documentation loaded.
             </p>
           )}
+        </div>
+      </section>
+
+      {/* M0 Founder & Architecture Decision Log */}
+      <section aria-labelledby="adr-log-heading" className="space-y-4">
+        <div>
+          <h2 id="adr-log-heading" className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+            03. Architecture &amp; Founder Decision Log (M0 ADRs)
+          </h2>
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+            Tracks START-006 open questions and separates prototype enforcement from canonical architecture decisions.
+          </p>
+        </div>
+
+        <div className="bg-white dark:bg-[#0D1322] border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#090F1D] text-xs font-medium text-slate-600 dark:text-slate-400">
+                  <th className="py-3 px-4 w-24">ADR ID</th>
+                  <th className="py-3 px-4 w-52">Topic</th>
+                  <th className="py-3 px-4">Options &amp; Scope</th>
+                  <th className="py-3 px-4">Recorded Disposition</th>
+                  <th className="py-3 px-4 w-36">Owner</th>
+                  <th className="py-3 px-4 w-40">Status</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800 text-xs sm:text-sm">
+                {FOUNDER_DECISIONS.map((adr) => (
+                  <tr key={adr.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors">
+                    <td className="py-3 px-4 align-top font-mono tabular-nums text-xs font-medium text-indigo-800 dark:text-cyan-400">
+                      {adr.id}
+                    </td>
+                    <td className="py-3 px-4 align-top font-medium text-slate-900 dark:text-slate-100">
+                      {adr.topic}
+                    </td>
+                    <td className="py-3 px-4 align-top text-slate-600 dark:text-slate-400">
+                      {adr.options}
+                    </td>
+                    <td className="py-3 px-4 align-top text-slate-700 dark:text-slate-300">
+                      {adr.recordedDisposition}
+                    </td>
+                    <td className="py-3 px-4 align-top text-xs text-slate-600 dark:text-slate-400">
+                      {adr.owner}
+                    </td>
+                    <td
+                      className={`py-3 px-4 align-top text-xs font-medium whitespace-nowrap ${
+                        adr.status === 'Open Decision'
+                          ? 'text-amber-700 dark:text-amber-300'
+                          : adr.status === 'Prototype Boundary'
+                            ? 'text-emerald-700 dark:text-emerald-400'
+                            : 'text-indigo-700 dark:text-cyan-300'
+                      }`}
+                    >
+                      {adr.status}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
     </div>

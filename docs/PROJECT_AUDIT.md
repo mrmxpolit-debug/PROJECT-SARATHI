@@ -99,3 +99,15 @@ The audit does not establish current local Git state, current source files, or i
 ## Accurate portfolio description
 
 > PROJECT SĀRATHI is a cross-platform personal AI companion concept with an original Indian-inspired product identity and a cloud-AI-only architecture direction. Its product charter has been approved and a detailed PRD has been drafted, but PRD approval and the Phase 0 baseline remain open. Implementation and cross-platform validation are not yet evidenced. Its current maturity is product definition / requirements planning, not a completed MVP.
+
+---
+
+## Reconciliation Addendum (AI Studio Web Prototype & Workspace State)
+
+The sections above preserve the **08 December 2026** pre-implementation audit record unchanged. Subsequent work in this workspace added an **ephemeral M2 AI Studio Web Prototype** alongside updated planning specifications:
+
+- **Active Web Prototype (`server.ts`, `src/`):** Runs a `React + Vite + Express` web interface on port `3000` with SSE Companion streaming, browser SpeechRecognition + `AnalyserNode` waveform dictation, Operator plan decomposition with simulated Policy Plane digest previews, Research untrusted-excerpt isolation, `SARATHI_CAPABILITY_COVERAGE_MATRIX.md` (`SAR-CAP-001`), and `tests/security.test.ts`.
+- **Canonical Multi-Platform Stack Still Unbuilt:** `Python + FastAPI`, `PostgreSQL` (`pgvector` + RLS), native `Flutter` or `Tauri 2` clients, authenticated user accounts, TTS/voice calls, and OS/browser execution connectors remain **Planned** or **Blocked**.
+- **Open Founder Architecture Decision:** Reconcile `SAR-ARCH-001` (`docs/ARCHITECTURE.md`: unified `Flutter + Dart`) against the Master Blueprint `§8` proposal (`Tauri 2 + Rust + React` desktop, `Flutter` mobile, `Next.js` web).
+- **Local Git Verification Status:** Executing `git status` in this workspace container returns `fatal: not a git repository` (no `.git` directory present in the container). Git commit/push verification must still be executed on the canonical repository checkout.
+

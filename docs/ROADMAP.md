@@ -74,3 +74,11 @@ The project planning scope has been described as Phase 0 through Phase 16. The d
 ## Status update rule
 
 Update this roadmap only when there is evidence: an approved decision, merged implementation, reproducible build, test result, or release artifact. Do not mark a milestone complete based only on an intention or an unverified local change.
+
+---
+
+## Current Workspace Reconciliation Note
+
+- **Active Web Prototype (`M0–M5` Hardened Slice):** An interactive web prototype (`server.ts` + `src/`) is active in this workspace to validate the three-mode experience (`Companion`, `Operator` planner-only + simulated audit, `Research`), SHA-256 `parameterDigest` + `messagesHash` Policy Plane confirmations, permission-gated Web Speech, and SSE streaming using **synthetic test data only**.
+- **Canonical Production Roadmap (`M6–M14`, Planned):** See [docs/roadmap/UPGRADE_ROADMAP.md](roadmap/UPGRADE_ROADMAP.md) (`SAR-ROADMAP-MASTER-001`) for the full canonical `M0–M14` milestone breakdown (`FastAPI`, `PostgreSQL + pgvector + RLS`, `10` specialist agents, sandboxed connectors, and unified `Flutter + Dart` builds across 5 OS families + Web) gated on Gate 0 closure and explicit architectural sign-offs.
+
