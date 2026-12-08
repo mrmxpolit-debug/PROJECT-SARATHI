@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
@@ -9,8 +10,6 @@
 @layer base {
   body {
     font-family: var(--font-sans);
-    color: #0f172a;
-    background-color: #f8fafc;
   }
 
   h1, h2, h3, .font-display {
@@ -21,6 +20,48 @@
   .tabular-nums {
     font-variant-numeric: tabular-nums;
   }
+}
+
+@keyframes sarathi-breathe {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes sarathi-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sarathi-wave {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.sarathi-orb-idle {
+  animation: sarathi-breathe 4.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.sarathi-orb-thinking {
+  animation: sarathi-orbit 3s linear infinite;
+}
+
+.sarathi-wave-bar {
+  animation: sarathi-wave 0.75s ease-in-out infinite;
+  transform-origin: center bottom;
 }
 
 @media (prefers-reduced-motion: reduce) {

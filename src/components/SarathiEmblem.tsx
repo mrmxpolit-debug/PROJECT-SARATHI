@@ -1,14 +1,24 @@
 interface SarathiEmblemProps {
   className?: string;
+  state?: 'idle' | 'listening' | 'thinking' | 'error';
 }
 
-export function SarathiEmblem({ className = 'w-6 h-6' }: SarathiEmblemProps) {
+export function SarathiEmblem({ className = 'w-6 h-6', state = 'idle' }: SarathiEmblemProps) {
+  const ringClass =
+    state === 'thinking'
+      ? 'sarathi-orb-thinking text-cyan-500 dark:text-cyan-400'
+      : state === 'listening'
+        ? 'sarathi-orb-idle text-emerald-600 dark:text-emerald-400'
+        : state === 'error'
+          ? 'text-red-600 dark:text-red-400'
+          : 'sarathi-orb-idle text-indigo-700 dark:text-indigo-400';
+
   return (
     <svg
       viewBox="0 0 28 28"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={className}
+      className={`${className} ${ringClass}`}
       aria-hidden="true"
     >
       <circle cx="14" cy="14" r="11" stroke="currentColor" strokeWidth="1.5" />

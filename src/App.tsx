@@ -1,29 +1,42 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ClipboardCheck,
+  Command,
   Compass,
+  Layers,
   Menu,
   MessageSquare,
+  Moon,
   Plus,
   Shield,
+  Sun,
   X,
 } from 'lucide-react';
+import { CommandPalette } from './components/CommandPalette';
 import { CompanionView } from './components/CompanionView';
 import { GateAuditView } from './components/GateAuditView';
 import { GovernanceView } from './components/GovernanceView';
+import { ParityMatrixView } from './components/ParityMatrixView';
 import { RoadmapView } from './components/RoadmapView';
 import { SarathiEmblem } from './components/SarathiEmblem';
 import { DEFAULT_PERMISSION_SCOPES } from './data/projectBaseline';
 import type {
+  ActionProposalClient,
   AuditEntry,
   ChatMessage,
+  CompanionPersona,
   HealthStatus,
+  MemoryNote,
+  OrbState,
   PermissionScope,
   RepoDoc,
+  SarathiMode,
+  StructuredAssistantPayload,
   WorkspaceView,
 } from './types/sarathi';
 
 const CHECKED_STORAGE_KEY = 'sarathi_gate0_local_review_v1';
+const THEME_STORAGE_KEY = 'sarathi_theme_v1';
 
 const NAV_ITEMS: Array<{
   id: WorkspaceView;
@@ -31,7 +44,8 @@ const NAV_ITEMS: Array<{
   breadcrumb: string;
   icon: typeof MessageSquare;
 }> = [
-  { id: 'companion', label: 'Companion', breadcrumb: 'Workspace / Companion', icon: MessageSquare },
+  { id: 'companion', label: 'Workspace', breadcrumb: 'Workspace / Companion · Operator · Research', icon: MessageSquare },
+  { id: 'parity', label: 'Parity Matrix', breadcrumb: 'Scope / Four-Reference Parity Matrix', icon: Layers },
   { id: 'gate0', label: 'Gate 0 & Docs', breadcrumb: 'Governance / Gate 0 & Docs', icon: ClipboardCheck },
   { id: 'roadmap', label: 'Roadmap', breadcrumb: 'Planning / Roadmap', icon: Compass },
   { id: 'governance', label: 'Privacy & Controls', breadcrumb: 'Security / Privacy & Controls', icon: Shield },
@@ -47,7 +61,18 @@ function formatClockTime(): string {
 
 export function App() {
   const [activeView, setActiveView] = useState<WorkspaceView>('companion');
+  const [activeMode, setActiveMode] = useState<SarathiMode>('companion');
+  const [persona, setPersona] = useState<CompanionPersona>('calm');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    try {
+      const stored = localStorage.getItem(THEME_STORAGE_KEY);
+      return stored === 'light' ? 'light' : 'dark';
+    } catch {
+      return 'dark';
+    }
+  });
 
   const [health, setHealth] = useState<HealthStatus | null>(null);
   const [docs, setDocs] = useState<RepoDoc[]>([]);
@@ -55,11 +80,17 @@ export function App() {
 
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [isListeningOrb, setIsListeningOrb] = useState(false);
   const [errorState, setErrorState] = useState<{ message: string; code?: string } | null>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
   const chatRequestIdRef = useRef(0);
 
+  // Ephemeral session bearer token kept strictly in JS memory (never localStorage)
+  const sessionTokenRef = useRef<string | null>(null);
+
   const [permissions, setPermissions] = useState<PermissionScope[]>(DEFAULT_PERMISSION_SCOPES);
+  const [memoryNotes, setMemoryNotes] = useState<MemoryNote[]>([]);
+  const [memoryPaused, setMemoryPaused] = useState(false);
   const [auditEntries, setAuditEntries] = useState<AuditEntry[]>([]);
   const [checkedStartIds, setCheckedStartIds] = useState<string[]>(() => {
     try {
@@ -71,12 +102,58 @@ export function App() {
   });
 
   useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // Ignore storage availability errors
+    }
+  }, [theme]);
+
+  useEffect(() => {
+    function handleGlobalKeyDown(e: KeyboardEvent) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setPaletteOpen((prev) => !prev);
+      }
+    }
+    window.addEventListener('keydown', handleGlobalKeyDown);
+    return () => window.removeEventListener('keydown', handleGlobalKeyDown);
+  }, []);
+
+  const syncPermissionsFromServer = useCallback((serverMap: Record<string, boolean>) => {
+    setPermissions((prev) =>
+      prev.map((perm) =>
+        perm.id in serverMap ? { ...perm, granted: Boolean(serverMap[perm.id]) } : perm,
+      ),
+    );
+  }, []);
+
+  const ensureSession = useCallback(async (): Promise<string> => {
+    if (sessionTokenRef.current) return sessionTokenRef.current;
+    const res = await fetch('/api/session', { method: 'POST' });
+    if (!res.ok) {
+      throw new Error('Unable to initialize server policy session.');
+    }
+    const data = (await res.json()) as {
+      token: string;
+      permissions: Record<string, boolean>;
+    };
+    sessionTokenRef.current = data.token;
+    if (data.permissions) {
+      syncPermissionsFromServer(data.permissions);
+    }
+    return data.token;
+  }, [syncPermissionsFromServer]);
+
+  useEffect(() => {
     let active = true;
     async function loadInitialData() {
       try {
         const [healthRes, docsRes] = await Promise.all([
           fetch('/api/health'),
           fetch('/api/docs'),
+          ensureSession().catch(() => null),
         ]);
         if (active && healthRes.ok) {
           const healthData = (await healthRes.json()) as HealthStatus;
@@ -96,7 +173,7 @@ export function App() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [ensureSession]);
 
   function appendAudit(action: string, outcome: AuditEntry['outcome'], detail: string) {
     setAuditEntries((prev) => [
@@ -111,7 +188,10 @@ export function App() {
     ]);
   }
 
-  async function dispatchChat(conversation: ChatMessage[]) {
+  async function dispatchChat(
+    conversation: ChatMessage[],
+    researchSource?: { label: string; text: string },
+  ) {
     const requestId = ++chatRequestIdRef.current;
     abortControllerRef.current?.abort();
     const controller = new AbortController();
@@ -121,22 +201,39 @@ export function App() {
     setErrorState(null);
 
     try {
-      const grantedPermissions = permissions.filter((p) => p.granted).map((p) => p.label);
+      const token = await ensureSession().catch(() => null);
+      const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+      if (token) {
+        headers.Authorization = `Bearer ${token}`;
+      }
+
       const response = await fetch('/api/chat', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         signal: controller.signal,
         body: JSON.stringify({
           messages: conversation.map((m) => ({ role: m.role, text: m.text })),
+          mode: activeMode,
+          persona,
+          memoryPaused,
+          memoryNotes: memoryNotes.map((n) => ({ label: n.label, pinned: n.pinned })),
+          untrustedSourceLabel:
+            activeMode === 'research' && researchSource?.text.trim()
+              ? researchSource.label.trim() || 'Untrusted Excerpt'
+              : undefined,
+          untrustedSourceText:
+            activeMode === 'research' && researchSource?.text.trim()
+              ? researchSource.text
+              : undefined,
           workspaceContext: {
             activeView,
-            grantedPermissions,
           },
         }),
       });
 
       const payload = (await response.json()) as {
         reply?: string;
+        structured?: StructuredAssistantPayload;
         model?: string;
         error?: string;
         code?: string;
@@ -158,6 +255,8 @@ export function App() {
         text: payload.reply,
         timestamp: formatClockTime(),
         model: payload.model,
+        mode: activeMode,
+        structured: payload.structured,
       };
       setMessages([...conversation, assistantMsg]);
     } catch (err) {
@@ -178,16 +277,20 @@ export function App() {
     }
   }
 
-  async function handleSendMessage(text: string) {
+  async function handleSendMessage(
+    text: string,
+    researchSource?: { label: string; text: string },
+  ) {
     const userMsg: ChatMessage = {
       id: `usr-${Date.now()}`,
       role: 'user',
       text,
       timestamp: formatClockTime(),
+      mode: activeMode,
     };
     const nextConversation = [...messages, userMsg];
     setMessages(nextConversation);
-    await dispatchChat(nextConversation);
+    await dispatchChat(nextConversation, researchSource);
   }
 
   async function handleRetryLast() {
@@ -212,23 +315,113 @@ export function App() {
     appendAudit('Clear Ephemeral Session', 'Confirmed', 'Cleared in-browser conversation history');
   }
 
-  async function handleConfirmExportSession() {
-    const res = await fetch('/api/action-preview', {
+  async function handleProposeAction(input: {
+    actionType: ActionProposalClient['actionType'];
+    target: string;
+    summary: string;
+    parameters: Record<string, string | number | boolean>;
+  }): Promise<ActionProposalClient> {
+    let token = await ensureSession();
+    let res = await fetch('/api/policy/propose', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ actionId: 'export-session-brief', confirmed: true }),
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(input),
     });
-    const data = (await res.json()) as { ok?: boolean; error?: string };
+
+    if (res.status === 401) {
+      sessionTokenRef.current = null;
+      token = await ensureSession();
+      res = await fetch('/api/policy/propose', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(input),
+      });
+    }
+
+    const data = (await res.json()) as {
+      proposal?: ActionProposalClient;
+      error?: string;
+      code?: string;
+    };
+
+    if (!res.ok || !data.proposal) {
+      appendAudit(
+        `Policy Proposal: ${input.actionType}`,
+        'Blocked',
+        data.error || 'Server policy rejected action proposal.',
+      );
+      throw new Error(data.error || 'Server policy rejected action proposal.');
+    }
+
+    return data.proposal;
+  }
+
+  async function handleResolveProposal(
+    proposal: ActionProposalClient,
+    decision: 'approve' | 'cancel',
+  ): Promise<ActionProposalClient> {
+    const token = await ensureSession();
+    const res = await fetch('/api/policy/confirm', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({
+        proposalId: proposal.proposalId,
+        parameterDigest: proposal.parameterDigest,
+        decision,
+      }),
+    });
+
+    const data = (await res.json()) as {
+      ok?: boolean;
+      status?: ActionProposalClient['status'];
+      error?: string;
+      auditNote?: string;
+    };
+
     if (!res.ok || !data.ok) {
+      appendAudit(
+        `Policy Confirm: ${proposal.actionType}`,
+        'Blocked',
+        data.error || 'Server rejected confirmation.',
+      );
       throw new Error(data.error || 'Server rejected action confirmation.');
     }
+
+    const updated: ActionProposalClient = {
+      ...proposal,
+      status: data.status || (decision === 'approve' ? 'confirmed' : 'cancelled'),
+    };
+
+    appendAudit(
+      proposal.summary,
+      decision === 'approve' ? 'Confirmed' : 'Cancelled',
+      `${data.auditNote || 'Resolved'} (digest ${proposal.parameterDigest.slice(0, 10)}...)`,
+    );
+
+    return updated;
+  }
+
+  async function handleConfirmExportSession(proposal: ActionProposalClient) {
+    await handleResolveProposal(proposal, 'approve');
 
     const markdown = [
       '# PROJECT SĀRATHI — Session Brief',
       `Exported: ${new Date().toISOString()}`,
-      `Retention Boundary: Ephemeral in-session (M2 First Slice)`,
+      `Retention Boundary: Ephemeral in-session (M2 Web Prototype)`,
+      `Policy Digest: ${proposal.parameterDigest}`,
       '',
-      ...messages.map((m) => `### ${m.role === 'user' ? 'User' : 'Sārathi'} (${m.timestamp})\n\n${m.text}\n`),
+      ...messages.map(
+        (m) => `### ${m.role === 'user' ? 'User' : `Sārathi (${m.mode || 'companion'})`} (${m.timestamp})\n\n${m.text}\n`,
+      ),
     ].join('\n');
 
     const blob = new Blob([markdown], { type: 'text/markdown;charset=utf-8' });
@@ -240,27 +433,64 @@ export function App() {
     anchor.click();
     anchor.remove();
     URL.revokeObjectURL(url);
-
-    appendAudit(
-      'Export Session Brief',
-      'Confirmed',
-      `Exported ${messages.length} message(s) after explicit SEC-005 confirmation`,
-    );
   }
 
-  function handleTogglePermission(id: string) {
-    setPermissions((prev) =>
-      prev.map((perm) => {
-        if (perm.id !== id || perm.id === 'workspace-actions') return perm;
-        const nextGranted = !perm.granted;
+  async function handleTogglePermission(id: string) {
+    const target = permissions.find((p) => p.id === id);
+    if (!target) return;
+    const nextGranted = !target.granted;
+
+    try {
+      let token = await ensureSession();
+      let res = await fetch('/api/policy/permissions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ permissionId: id, granted: nextGranted }),
+      });
+
+      if (res.status === 401) {
+        sessionTokenRef.current = null;
+        token = await ensureSession();
+        res = await fetch('/api/policy/permissions', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ permissionId: id, granted: nextGranted }),
+        });
+      }
+
+      const data = (await res.json()) as {
+        permissions?: Record<string, boolean>;
+        error?: string;
+      };
+
+      if (!res.ok || !data.permissions) {
         appendAudit(
-          `Permission: ${perm.label}`,
-          nextGranted ? 'Granted' : 'Revoked',
-          `User ${nextGranted ? 'enabled' : 'revoked'} slice permission`,
+          `Permission: ${target.label}`,
+          'Blocked',
+          data.error || 'Server policy blocked permission change.',
         );
-        return { ...perm, granted: nextGranted };
-      }),
-    );
+        return;
+      }
+
+      syncPermissionsFromServer(data.permissions);
+      appendAudit(
+        `Permission: ${target.label}`,
+        nextGranted ? 'Granted' : 'Revoked',
+        `Server policy updated (${nextGranted ? 'enabled' : 'revoked'})`,
+      );
+    } catch {
+      appendAudit(
+        `Permission: ${target.label}`,
+        'Blocked',
+        'Failed to reach server policy endpoint.',
+      );
+    }
   }
 
   function handleToggleStartId(id: string) {
@@ -275,15 +505,65 @@ export function App() {
     });
   }
 
+  function handleToggleMemoryPaused() {
+    setMemoryPaused((prev) => {
+      const next = !prev;
+      appendAudit(
+        'Session Memory State',
+        next ? 'Revoked' : 'Granted',
+        next ? 'Paused session memory learning' : 'Resumed session memory context',
+      );
+      return next;
+    });
+  }
+
+  function handleAddMemoryNote(label: string) {
+    const note: MemoryNote = {
+      id: `mem-${Date.now()}`,
+      label,
+      pinned: false,
+      updatedAt: formatClockTime(),
+    };
+    setMemoryNotes((prev) => [note, ...prev]);
+    appendAudit('Session Memory Added', 'Confirmed', `Added ephemeral note: ${label}`);
+  }
+
+  function handleEditMemoryNote(id: string, newLabel: string) {
+    const trimmed = newLabel.trim();
+    if (!trimmed) return;
+    setMemoryNotes((prev) =>
+      prev.map((n) => (n.id === id ? { ...n, label: trimmed, updatedAt: formatClockTime() } : n)),
+    );
+    appendAudit('Session Memory Edited', 'Confirmed', `Updated ephemeral note: ${trimmed}`);
+  }
+
+  function handleTogglePinMemoryNote(id: string) {
+    setMemoryNotes((prev) =>
+      prev.map((n) => (n.id === id ? { ...n, pinned: !n.pinned, updatedAt: formatClockTime() } : n)),
+    );
+  }
+
+  function handleDeleteMemoryNote(id: string) {
+    setMemoryNotes((prev) => prev.filter((n) => n.id !== id));
+    appendAudit('Session Memory Deleted', 'Confirmed', 'Removed user memory note from session');
+  }
+
   const currentNav = NAV_ITEMS.find((item) => item.id === activeView) ?? NAV_ITEMS[0];
+  const orbState: OrbState = errorState
+    ? 'error'
+    : isLoading
+      ? 'thinking'
+      : isListeningOrb
+        ? 'listening'
+        : 'idle';
 
   return (
-    <div className="min-h-screen flex bg-slate-50 text-slate-900">
+    <div className="min-h-screen flex bg-slate-50 dark:bg-[#070B14] text-slate-900 dark:text-slate-100 transition-colors">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 bg-white border-r border-slate-200">
-        <div className="h-16 px-5 flex items-center gap-3 border-b border-slate-200">
-          <SarathiEmblem className="w-6 h-6 text-indigo-900 shrink-0" />
-          <span className="font-display font-semibold text-base tracking-tight text-slate-900 whitespace-nowrap shrink-0">
+      <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 bg-white dark:bg-[#0B1120] border-r border-slate-200 dark:border-slate-800/80">
+        <div className="h-16 px-5 flex items-center gap-3 border-b border-slate-200 dark:border-slate-800/80">
+          <SarathiEmblem className="w-6 h-6 shrink-0" state={orbState} />
+          <span className="font-display font-semibold text-base tracking-tight text-slate-900 dark:text-slate-100 whitespace-nowrap shrink-0">
             PROJECT SĀRATHI
           </span>
         </div>
@@ -299,20 +579,58 @@ export function App() {
                 onClick={() => setActiveView(item.id)}
                 className={`w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   isActive
-                    ? 'bg-indigo-50 text-indigo-950'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                    ? 'bg-indigo-50 text-indigo-950 dark:bg-indigo-500/15 dark:text-indigo-200'
+                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/60 dark:hover:text-slate-100'
                 }`}
               >
-                <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-indigo-800' : 'text-slate-500'}`} />
+                <Icon
+                  className={`w-4 h-4 shrink-0 ${
+                    isActive
+                      ? 'text-indigo-800 dark:text-cyan-400'
+                      : 'text-slate-500 dark:text-slate-400'
+                  }`}
+                />
                 <span>{item.label}</span>
               </button>
             );
           })}
         </nav>
 
-        <div className="p-5 border-t border-slate-200 text-xs text-slate-500 space-y-1">
-          <div className="font-medium text-slate-700">Your Intelligence. Your World.</div>
-          <div>M2 First Slice · Cloud AI Only</div>
+        <div className="p-4 border-t border-slate-200 dark:border-slate-800/80 space-y-3">
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setPaletteOpen(true)}
+              className="flex-1 inline-flex items-center justify-between gap-2 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-900/90 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-lg transition-colors cursor-pointer"
+            >
+              <span className="inline-flex items-center gap-1.5">
+                <Command className="w-3.5 h-3.5 text-slate-500 dark:text-cyan-400" />
+                <span>Commands</span>
+              </span>
+              <kbd className="font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                ⌘K
+              </kbd>
+            </button>
+            <button
+              type="button"
+              onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+              aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+              title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+              className="p-2 text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-900/90 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-lg transition-colors cursor-pointer"
+            >
+              {theme === 'dark' ? (
+                <Sun className="w-4 h-4 text-amber-300" />
+              ) : (
+                <Moon className="w-4 h-4 text-indigo-700" />
+              )}
+            </button>
+          </div>
+          <div className="text-xs text-slate-500 dark:text-slate-400 space-y-1 px-1">
+            <div className="font-medium text-slate-700 dark:text-slate-300">
+              Your Intelligence. Your World.
+            </div>
+            <div>M2 Web Prototype · Cloud AI Only</div>
+          </div>
         </div>
       </aside>
 
@@ -320,15 +638,15 @@ export function App() {
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-40 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-slate-900/30"
+            className="fixed inset-0 bg-slate-950/60"
             onClick={() => setMobileMenuOpen(false)}
             aria-hidden="true"
           />
-          <aside className="relative z-50 w-64 bg-white h-full border-r border-slate-200 flex flex-col">
-            <div className="h-16 px-5 flex items-center justify-between border-b border-slate-200">
+          <aside className="relative z-50 w-64 bg-white dark:bg-[#0B1120] h-full border-r border-slate-200 dark:border-slate-800 flex flex-col">
+            <div className="h-16 px-5 flex items-center justify-between border-b border-slate-200 dark:border-slate-800">
               <div className="flex items-center gap-2.5">
-                <SarathiEmblem className="w-6 h-6 text-indigo-900 shrink-0" />
-                <span className="font-display font-semibold text-base text-slate-900 whitespace-nowrap shrink-0">
+                <SarathiEmblem className="w-6 h-6 shrink-0" state={orbState} />
+                <span className="font-display font-semibold text-base text-slate-900 dark:text-slate-100 whitespace-nowrap shrink-0">
                   PROJECT SĀRATHI
                 </span>
               </div>
@@ -336,7 +654,7 @@ export function App() {
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
                 aria-label="Close navigation menu"
-                className="p-1.5 text-slate-500 hover:text-slate-900 cursor-pointer"
+                className="p-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -355,8 +673,8 @@ export function App() {
                     }}
                     className={`w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       isActive
-                        ? 'bg-indigo-50 text-indigo-950'
-                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                        ? 'bg-indigo-50 text-indigo-950 dark:bg-indigo-500/15 dark:text-indigo-200'
+                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/60 dark:hover:text-slate-100'
                     }`}
                   >
                     <Icon className="w-4 h-4 shrink-0" />
@@ -365,23 +683,44 @@ export function App() {
                 );
               })}
             </nav>
+            <div className="p-4 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setPaletteOpen(true);
+                }}
+                className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg cursor-pointer"
+              >
+                <Command className="w-3.5 h-3.5" />
+                <span>Commands</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+                aria-label="Toggle theme"
+                className="p-2 text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg cursor-pointer"
+              >
+                {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-300" /> : <Moon className="w-4 h-4" />}
+              </button>
+            </div>
           </aside>
         </div>
       )}
 
       {/* Main Content Shell */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="h-16 px-4 sm:px-8 bg-white border-b border-slate-200 flex items-center justify-between gap-8 shrink-0">
+        <header className="h-16 px-4 sm:px-8 bg-white dark:bg-[#0B1120] border-b border-slate-200 dark:border-slate-800/80 flex items-center justify-between gap-8 shrink-0">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open navigation menu"
-              className="lg:hidden p-2 -ml-2 text-slate-600 hover:text-slate-900 cursor-pointer"
+              className="lg:hidden p-2 -ml-2 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer"
             >
               <Menu className="w-5 h-5" />
             </button>
-            <span className="text-sm font-medium text-slate-700 truncate">
+            <span className="text-sm font-medium text-slate-700 dark:text-slate-300 truncate">
               {currentNav.breadcrumb}
             </span>
           </div>
@@ -393,7 +732,7 @@ export function App() {
                 handleClearSession();
                 setActiveView('companion');
               }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-white bg-indigo-900 hover:bg-indigo-800 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-white bg-indigo-700 hover:bg-indigo-600 dark:bg-indigo-600 dark:hover:bg-indigo-500 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>New Session</span>
@@ -405,17 +744,34 @@ export function App() {
           {activeView === 'companion' && (
             <CompanionView
               messages={messages}
+              activeMode={activeMode}
+              onChangeMode={setActiveMode}
+              persona={persona}
+              onChangePersona={setPersona}
+              memoryNotes={memoryNotes}
+              memoryPaused={memoryPaused}
+              onToggleMemoryPaused={handleToggleMemoryPaused}
+              onAddMemoryNote={handleAddMemoryNote}
+              onEditMemoryNote={handleEditMemoryNote}
+              onTogglePinMemoryNote={handleTogglePinMemoryNote}
+              onDeleteMemoryNote={handleDeleteMemoryNote}
               onSendMessage={handleSendMessage}
               onRetryLast={handleRetryLast}
               onCancelRequest={handleCancelRequest}
               onRequestClearSession={handleClearSession}
+              onProposeAction={handleProposeAction}
+              onResolveProposal={handleResolveProposal}
               onConfirmExportSession={handleConfirmExportSession}
+              onListeningChange={setIsListeningOrb}
+              orbState={orbState}
               isLoading={isLoading}
               errorState={errorState}
               health={health}
               permissions={permissions}
             />
           )}
+
+          {activeView === 'parity' && <ParityMatrixView />}
 
           {activeView === 'gate0' && (
             <GateAuditView
@@ -437,6 +793,18 @@ export function App() {
           )}
         </main>
       </div>
+
+      <CommandPalette
+        isOpen={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        onNavigate={setActiveView}
+        onSwitchMode={setActiveMode}
+        onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+        onNewSession={() => {
+          handleClearSession();
+          setActiveView('companion');
+        }}
+      />
     </div>
   );
 }
