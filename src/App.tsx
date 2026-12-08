@@ -57,6 +57,7 @@ export function App() {
   const [isLoading, setIsLoading] = useState(false);
   const [errorState, setErrorState] = useState<{ message: string; code?: string } | null>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
+  const chatRequestIdRef = useRef(0);
 
   const [permissions, setPermissions] = useState<PermissionScope[]>(DEFAULT_PERMISSION_SCOPES);
   const [auditEntries, setAuditEntries] = useState<AuditEntry[]>([]);
@@ -111,6 +112,7 @@ export function App() {
   }
 
   async function dispatchChat(conversation: ChatMessage[]) {
+    const requestId = ++chatRequestIdRef.current;
     abortControllerRef.current?.abort();
     const controller = new AbortController();
     abortControllerRef.current = controller;
@@ -140,6 +142,8 @@ export function App() {
         code?: string;
       };
 
+      if (requestId !== chatRequestIdRef.current) return;
+
       if (!response.ok || !payload.reply) {
         setErrorState({
           message: payload.error || 'The cloud AI request could not be completed.',
@@ -157,6 +161,7 @@ export function App() {
       };
       setMessages([...conversation, assistantMsg]);
     } catch (err) {
+      if (requestId !== chatRequestIdRef.current) return;
       if (err instanceof DOMException && err.name === 'AbortError') {
         setErrorState({ message: 'Request cancelled by user.', code: 'CANCELLED' });
         return;
@@ -166,8 +171,10 @@ export function App() {
         code: 'NETWORK_ERROR',
       });
     } finally {
-      setIsLoading(false);
-      abortControllerRef.current = null;
+      if (requestId === chatRequestIdRef.current) {
+        setIsLoading(false);
+        abortControllerRef.current = null;
+      }
     }
   }
 
@@ -196,7 +203,9 @@ export function App() {
   }
 
   function handleClearSession() {
+    chatRequestIdRef.current += 1;
     abortControllerRef.current?.abort();
+    abortControllerRef.current = null;
     setMessages([]);
     setErrorState(null);
     setIsLoading(false);
