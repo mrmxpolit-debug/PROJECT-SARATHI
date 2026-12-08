@@ -1,0 +1,8 @@
+{
+  "name": "PROJECT SĀRATHI",
+  "description": "Your Intelligence. Your World. Your Companion. — Cloud-AI-only personal companion workspace and Gate 0 planning baseline.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

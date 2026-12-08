@@ -23,3 +23,7 @@ logs/
 *.pem
 *.key
 secrets/
+
+# Dependencies and build outputs
+node_modules/
+dist/
