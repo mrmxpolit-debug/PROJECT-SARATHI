@@ -177,14 +177,14 @@ export function CommandPalette({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-[#05070E]/65 backdrop-blur-[3px]"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-[#04070D]/72 backdrop-blur-[5px]"
       role="dialog"
       aria-modal="true"
       aria-label="Command palette"
       onClick={onClose}
     >
       <div
-        className="sarathi-dialog-enter w-full max-w-lg bg-white dark:bg-[#0A111D] border border-slate-200 dark:border-[rgba(142,185,221,0.18)] rounded-2xl shadow-2xl overflow-hidden"
+        className="sarathi-dialog-enter w-full max-w-lg sarathi-glass-overlay rounded-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 px-4 py-3 border-b border-slate-200 dark:border-[rgba(142,185,221,0.14)]">

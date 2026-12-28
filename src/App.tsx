@@ -1156,20 +1156,76 @@ export function App() {
         </div>
       </details>
 
-      <details className="group text-xs pt-3.5 border-t border-slate-200/80 dark:border-[rgba(142,185,221,0.14)]">
-        <summary className="list-none flex items-center justify-between gap-2 font-semibold text-slate-900 dark:text-[#F2F6FC] cursor-pointer select-none py-0.5">
-          <span>Security &amp; Prototype Bounds</span>
-          <span className="font-mono text-[10px] text-slate-500 dark:text-[#9AAEC5] group-open:hidden">
+      <details open className="group text-xs pt-3.5 border-t border-slate-200/80 dark:border-[rgba(190,220,255,0.15)]">
+        <summary className="list-none flex items-center justify-between gap-2 font-semibold text-slate-900 dark:text-[#EDF4FF] cursor-pointer select-none py-0.5">
+          <span>Capability Status</span>
+          <span className="font-mono text-[10px] text-slate-500 dark:text-[#A5B7CD] group-open:hidden">
             Expand
           </span>
-          <span className="font-mono text-[10px] text-slate-500 dark:text-[#9AAEC5] hidden group-open:inline">
+          <span className="font-mono text-[10px] text-slate-500 dark:text-[#A5B7CD] hidden group-open:inline">
             Hide
           </span>
         </summary>
-        <div className="mt-2.5 space-y-2.5 text-[11px] text-slate-600 dark:text-[#9AAEC5] leading-relaxed">
+        <ul className="mt-2.5 space-y-2 text-[11px]">
+          <li className="flex items-start justify-between gap-2">
+            <span className="text-slate-700 dark:text-[#EDF4FF]">Chat &amp; Streaming</span>
+            <span className="font-medium text-emerald-700 dark:text-[#35D49A] shrink-0">
+              {health?.aiConfigured ? 'Active' : 'Unavailable'}
+            </span>
+          </li>
+          <li className="flex items-start justify-between gap-2">
+            <span className="text-slate-700 dark:text-[#EDF4FF]">Policy &amp; Digest Gates</span>
+            <span className="font-medium text-emerald-700 dark:text-[#35D49A] shrink-0">
+              Active
+            </span>
+          </li>
+          <li className="flex items-start justify-between gap-2">
+            <span className="text-slate-700 dark:text-[#EDF4FF]">Voice Input / TTS</span>
+            <span className="font-medium text-emerald-700 dark:text-[#35D49A] shrink-0">
+              {voicePermGranted ? 'Active (gated)' : 'Unavailable'}
+            </span>
+          </li>
+          <li className="flex items-start justify-between gap-2">
+            <span className="text-slate-700 dark:text-[#EDF4FF]">Operator Plan Preview</span>
+            <span className="font-medium text-sky-700 dark:text-[#7DD3FC] shrink-0">
+              Experimental
+            </span>
+          </li>
+          <li className="flex items-start justify-between gap-2">
+            <span className="text-slate-700 dark:text-[#EDF4FF]">Research Excerpt Audit</span>
+            <span className="font-medium text-sky-700 dark:text-[#7DD3FC] shrink-0">
+              Experimental
+            </span>
+          </li>
+          <li className="flex items-start justify-between gap-2">
+            <span className="text-slate-700 dark:text-[#EDF4FF]">OS &amp; Workspace Actions</span>
+            <span className="font-medium text-rose-700 dark:text-[#FC7185] shrink-0">
+              Unavailable
+            </span>
+          </li>
+          <li className="flex items-start justify-between gap-2">
+            <span className="text-slate-700 dark:text-[#EDF4FF]">Persistent Memory (M6+)</span>
+            <span className="font-medium text-slate-500 dark:text-[#A5B7CD] shrink-0">
+              Planned
+            </span>
+          </li>
+        </ul>
+      </details>
+
+      <details className="group text-xs pt-3.5 border-t border-slate-200/80 dark:border-[rgba(190,220,255,0.15)]">
+        <summary className="list-none flex items-center justify-between gap-2 font-semibold text-slate-900 dark:text-[#EDF4FF] cursor-pointer select-none py-0.5">
+          <span>Security &amp; Prototype Bounds</span>
+          <span className="font-mono text-[10px] text-slate-500 dark:text-[#A5B7CD] group-open:hidden">
+            Expand
+          </span>
+          <span className="font-mono text-[10px] text-slate-500 dark:text-[#A5B7CD] hidden group-open:inline">
+            Hide
+          </span>
+        </summary>
+        <div className="mt-2.5 space-y-2.5 text-[11px] text-slate-600 dark:text-[#A5B7CD] leading-relaxed">
           <p>{getModeBoundaryLabel(activeMode)}</p>
-          <div className="p-2.5 rounded-xl bg-slate-50/90 dark:bg-[#0A111D]/80 border border-slate-200/80 dark:border-[rgba(142,185,221,0.14)] space-y-1">
-            <div className="font-semibold text-slate-800 dark:text-[#F2F6FC]">
+          <div className="p-2.5 rounded-xl bg-slate-50/90 dark:bg-[#09101C]/80 border border-slate-200/80 dark:border-[rgba(190,220,255,0.15)] space-y-1">
+            <div className="font-semibold text-slate-800 dark:text-[#EDF4FF]">
               Synthetic Test Data Only
             </div>
             <p>
@@ -1219,13 +1275,13 @@ export function App() {
   return (
     <div
       data-mode={activeMode}
-      className="min-h-[100dvh] lg:h-screen lg:overflow-hidden flex bg-[#F3F6FA] dark:bg-[#05070E] text-slate-900 dark:text-[#F2F6FC] transition-colors"
+      className="min-h-[100dvh] lg:h-screen lg:overflow-hidden flex bg-[#F0F4FA] dark:bg-[#04070D] text-slate-900 dark:text-[#F0F6FF] transition-colors"
     >
-      {/* Zone A: Floating Navigation Dock (Desktop, 72px collapsed default / 232px expanded) */}
+      {/* Z3: Suspended Frosted Glass Navigation Dock */}
       {!focusView && (
         <aside
           aria-label="Primary workspace dock"
-          className={`hidden lg:flex lg:flex-col lg:shrink-0 my-3 ml-3 rounded-2xl sarathi-glass border border-slate-200/80 dark:border-[rgba(142,185,221,0.16)] shadow-sm dark:shadow-[0_18px_44px_rgba(0,0,0,0.42)] transition-[width] duration-200 ease-out ${
+          className={`hidden lg:flex lg:flex-col lg:shrink-0 my-3 ml-3 rounded-2xl sarathi-glass-frosted transition-[width] duration-[220ms] ease-out ${
             sidebarCollapsed ? 'lg:w-[72px]' : 'lg:w-[232px]'
           }`}
         >
@@ -1409,14 +1465,14 @@ export function App() {
           aria-label="Workspace navigation"
         >
           <div
-            className="fixed inset-0 bg-[#05070E]/70 backdrop-blur-[3px]"
+            className="fixed inset-0 bg-[#04070D]/72 backdrop-blur-[5px]"
             onClick={() => {
               setMobileMenuOpen(false);
               mobileMenuBtnRef.current?.focus();
             }}
             aria-hidden="true"
           />
-          <aside className="relative z-50 w-72 max-w-[82vw] bg-white dark:bg-[#0A111D] h-full border-r border-slate-200 dark:border-[rgba(142,185,221,0.16)] flex flex-col">
+          <aside className="relative z-50 w-72 max-w-[82vw] sarathi-glass-overlay !border-y-0 !border-l-0 h-full flex flex-col">
             <div className="h-14 px-5 flex items-center justify-between border-b border-slate-200 dark:border-[rgba(142,185,221,0.14)]">
               <div className="flex items-center gap-2.5">
                 <SarathiEmblem className="w-6 h-6 shrink-0" state={orbState} />
@@ -1511,7 +1567,7 @@ export function App() {
       {/* Main Content Shell */}
       <div className="flex-1 flex flex-col min-w-0 min-h-0">
         {/* Zone B: Slim Top Intelligence / Status Bar (~60px) */}
-        <header className="h-[60px] px-4 sm:px-6 flex items-center justify-between gap-3 shrink-0 border-b border-slate-200/75 dark:border-[rgba(142,185,221,0.14)] bg-white/75 dark:bg-[#05070E]/70 backdrop-blur-md">
+        <header className="h-[60px] px-4 sm:px-6 flex items-center justify-between gap-3 shrink-0 sarathi-glass-frosted !rounded-none !border-x-0 !border-t-0">
           <div className="flex items-center gap-2.5 min-w-0">
             <button
               ref={mobileMenuBtnRef}
@@ -1735,7 +1791,7 @@ export function App() {
             <>
               <aside
                 aria-label="Session context and policy inspector"
-                className="w-[316px] shrink-0 my-3 mr-3 rounded-2xl sarathi-glass border border-slate-200/80 dark:border-[rgba(142,185,221,0.16)] shadow-sm dark:shadow-[0_18px_44px_rgba(0,0,0,0.42)] p-5 overflow-y-auto hidden md:flex md:flex-col gap-4"
+                className="w-[316px] shrink-0 my-3 mr-3 rounded-2xl sarathi-glass-readable p-5 overflow-y-auto hidden md:flex md:flex-col gap-4"
               >
                 {contextRailBody}
               </aside>
@@ -1746,14 +1802,14 @@ export function App() {
                 aria-label="Session context and policy inspector"
               >
                 <div
-                  className="fixed inset-0 bg-[#05070E]/70 backdrop-blur-[3px]"
+                  className="fixed inset-0 bg-[#04070D]/72 backdrop-blur-[5px]"
                   onClick={() => {
                     setContextPanelOpen(false);
                     contextRailBtnRef.current?.focus();
                   }}
                   aria-hidden="true"
                 />
-                <aside className="relative z-50 w-[316px] max-w-[88vw] h-full bg-white dark:bg-[#0A111D] border-l border-slate-200 dark:border-[rgba(142,185,221,0.16)] p-5 overflow-y-auto flex flex-col gap-4">
+                <aside className="relative z-50 w-[316px] max-w-[88vw] h-full sarathi-glass-overlay !border-y-0 !border-r-0 p-5 overflow-y-auto flex flex-col gap-4">
                   {contextRailBody}
                 </aside>
               </div>

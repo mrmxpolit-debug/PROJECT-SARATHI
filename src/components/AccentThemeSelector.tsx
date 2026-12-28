@@ -191,7 +191,7 @@ export function AccentThemeSelector({
           role="menu"
           aria-label="Choose accent color theme"
           onMouseLeave={() => setHoveredTheme(null)}
-          className={`sarathi-dialog-enter absolute bottom-full mb-2 z-50 w-56 bg-white dark:bg-[#0A111D] border border-slate-200 dark:border-[rgba(142,185,221,0.18)] rounded-xl shadow-xl p-3 space-y-2.5 ${
+          className={`sarathi-dialog-enter absolute bottom-full mb-2 z-50 w-56 sarathi-glass-overlay rounded-xl p-3 space-y-2.5 ${
             align === 'left' ? 'left-0' : 'right-0'
           }`}
         >

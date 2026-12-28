@@ -103,17 +103,40 @@
   --color-cyan-600: #ea580c;
 }
 
-/* SĀRATHI NEXUS 2030 Spatial Design Tokens */
-/* Light Mode — Soft Porcelain */
+/* SĀRATHI NEXUS X — Liquid Glass & Five-Layer Spatial Design Tokens (Z0–Z4) */
+/* Light Mode — Soft Porcelain Optical Glass */
 :root {
   color-scheme: light;
-  --sarathi-canvas: #f3f6fa;
-  --sarathi-elevated-canvas: #eef2f8;
+  --sarathi-canvas: #f0f4fa;
+  --sarathi-elevated-canvas: #e6edf7;
   --sarathi-surface: #ffffff;
-  --sarathi-elevated: #eaf0f7;
-  --sarathi-glass: rgba(255, 255, 255, 0.86);
-  --sarathi-border: rgba(15, 23, 42, 0.11);
-  --sarathi-border-strong: rgba(15, 23, 42, 0.2);
+  --sarathi-elevated: #e8eef6;
+
+  /* Three-tier Liquid Glass Hierarchy (distinct opacity for depth & readability) */
+  --sarathi-glass-clear-bg: rgba(255, 255, 255, 0.56);
+  --sarathi-glass-frosted-bg: rgba(255, 255, 255, 0.72);
+  --sarathi-glass-readable-bg: rgba(255, 255, 255, 0.88);
+  --sarathi-glass-overlay-bg: rgba(255, 255, 255, 0.95);
+
+  /* Backward-compatible aliases */
+  --sarathi-glass: var(--sarathi-glass-frosted-bg);
+  --sarathi-glass-workspace: var(--sarathi-glass-frosted-bg);
+  --sarathi-glass-interactive: var(--sarathi-glass-readable-bg);
+  --sarathi-glass-foreground: var(--sarathi-glass-overlay-bg);
+
+  /* Beveled glass borders & specular highlights */
+  --sarathi-border: rgba(15, 23, 42, 0.12);
+  --sarathi-border-strong: rgba(15, 23, 42, 0.22);
+  --sarathi-bevel-top: rgba(255, 255, 255, 0.92);
+  --sarathi-bevel-side: rgba(255, 255, 255, 0.52);
+  --sarathi-bevel-bottom: rgba(15, 23, 42, 0.08);
+  --sarathi-specular: var(--sarathi-bevel-top);
+
+  /* Diffused shadows underneath floating panels */
+  --sarathi-ao-shadow: 0 18px 42px -14px rgba(15, 23, 42, 0.14), 0 3px 10px -2px rgba(15, 23, 42, 0.06);
+  --sarathi-ao-shadow-interactive: 0 12px 30px -12px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.05);
+  --sarathi-ao-shadow-foreground: 0 26px 64px -16px rgba(15, 23, 42, 0.22), 0 6px 16px rgba(15, 23, 42, 0.08);
+
   --sarathi-text: #0f172a;
   --sarathi-text-secondary: #475569;
   --sarathi-teal: #0f766e;
@@ -125,96 +148,145 @@
   --sarathi-error: #be123c;
   --sarathi-mode-accent: var(--sarathi-companion);
   --sarathi-mode-secondary: #0891b2;
-  --sarathi-mode-soft: rgba(13, 148, 136, 0.1);
-  --sarathi-mode-border: rgba(13, 148, 136, 0.28);
-  --sarathi-halo: rgba(13, 148, 136, 0.15);
-  --sarathi-halo-secondary: rgba(8, 145, 178, 0.08);
+  --sarathi-mode-dispersion: #7c3aed;
+  --sarathi-mode-soft: rgba(13, 148, 136, 0.11);
+  --sarathi-mode-border: rgba(13, 148, 136, 0.34);
+  --sarathi-halo: rgba(13, 148, 136, 0.18);
+  --sarathi-halo-secondary: rgba(8, 145, 178, 0.11);
+  --sarathi-core-reflect: rgba(13, 148, 136, 0.14);
+  --sarathi-core-rim: rgba(13, 148, 136, 0.48);
+  --sarathi-core-shadow: rgba(15, 23, 42, 0.2);
   --sarathi-scrollbar-thumb: rgba(71, 85, 105, 0.28);
-  --sarathi-scrollbar-thumb-hover: rgba(71, 85, 105, 0.45);
+  --sarathi-scrollbar-thumb-hover: rgba(71, 85, 105, 0.46);
 }
 
-/* Dark Mode — Midnight Obsidian */
+/* Dark Mode — Deep Midnight Liquid Glass (#04070D) */
 .dark {
   color-scheme: dark;
-  --sarathi-canvas: #05070e;
-  --sarathi-elevated-canvas: #0a111d;
-  --sarathi-surface: #101a29;
-  --sarathi-elevated: #152236;
-  --sarathi-glass: rgba(19, 32, 49, 0.82);
-  --sarathi-border: rgba(142, 185, 221, 0.16);
-  --sarathi-border-strong: rgba(142, 185, 221, 0.28);
-  --sarathi-text: #f2f6fc;
-  --sarathi-text-secondary: #9aaec5;
+  --sarathi-canvas: #04070d;
+  --sarathi-elevated-canvas: #08101c;
+  --sarathi-surface: #0e1726;
+  --sarathi-elevated: #142136;
+
+  /* Distinct transparency hierarchy: clear < frosted < readable < overlay */
+  --sarathi-glass-clear-bg: rgba(18, 29, 46, 0.38);
+  --sarathi-glass-frosted-bg: rgba(12, 20, 34, 0.58);
+  --sarathi-glass-readable-bg: rgba(15, 24, 39, 0.78);
+  --sarathi-glass-overlay-bg: rgba(11, 18, 31, 0.9);
+
+  /* Backward-compatible aliases */
+  --sarathi-glass: var(--sarathi-glass-frosted-bg);
+  --sarathi-glass-workspace: var(--sarathi-glass-frosted-bg);
+  --sarathi-glass-interactive: var(--sarathi-glass-readable-bg);
+  --sarathi-glass-foreground: var(--sarathi-glass-overlay-bg);
+
+  /* Beveled optical edge illumination */
+  --sarathi-border: rgba(205, 228, 255, 0.14);
+  --sarathi-border-strong: rgba(215, 236, 255, 0.26);
+  --sarathi-bevel-top: rgba(235, 246, 255, 0.24);
+  --sarathi-bevel-side: rgba(205, 228, 255, 0.1);
+  --sarathi-bevel-bottom: rgba(0, 0, 0, 0.42);
+  --sarathi-specular: var(--sarathi-bevel-top);
+
+  /* Diffused shadows + depth separation */
+  --sarathi-ao-shadow: 0 24px 58px -14px rgba(0, 0, 0, 0.68), 0 4px 14px rgba(0, 0, 0, 0.4);
+  --sarathi-ao-shadow-interactive: 0 16px 38px -12px rgba(0, 0, 0, 0.56), 0 2px 10px rgba(0, 0, 0, 0.34);
+  --sarathi-ao-shadow-foreground: 0 32px 84px -16px rgba(0, 0, 0, 0.8), 0 8px 22px rgba(0, 0, 0, 0.48);
+
+  --sarathi-text: #f0f6ff;
+  --sarathi-text-secondary: #a9bbd2;
   --sarathi-teal: #2ef6ce;
   --sarathi-companion: #2ef6ce;
-  --sarathi-operator: #7699ff;
-  --sarathi-research: #bd9cff;
+  --sarathi-operator: #78a6ff;
+  --sarathi-research: #c19eff;
   --sarathi-success: #35d49a;
   --sarathi-warning: #f7bc65;
   --sarathi-error: #fc7185;
   --sarathi-mode-accent: var(--sarathi-companion);
   --sarathi-mode-secondary: #38bdf8;
-  --sarathi-mode-soft: rgba(46, 246, 206, 0.11);
-  --sarathi-mode-border: rgba(46, 246, 206, 0.34);
-  --sarathi-halo: rgba(46, 246, 206, 0.2);
-  --sarathi-halo-secondary: rgba(56, 189, 248, 0.08);
-  --sarathi-scrollbar-thumb: rgba(142, 185, 221, 0.22);
-  --sarathi-scrollbar-thumb-hover: rgba(142, 185, 221, 0.38);
+  --sarathi-mode-dispersion: #a78bfa;
+  --sarathi-mode-soft: rgba(46, 246, 206, 0.12);
+  --sarathi-mode-border: rgba(46, 246, 206, 0.38);
+  --sarathi-halo: rgba(46, 246, 206, 0.24);
+  --sarathi-halo-secondary: rgba(56, 189, 248, 0.12);
+  --sarathi-core-reflect: rgba(46, 246, 206, 0.15);
+  --sarathi-core-rim: rgba(46, 246, 206, 0.56);
+  --sarathi-core-shadow: rgba(0, 0, 0, 0.72);
+  --sarathi-scrollbar-thumb: rgba(205, 228, 255, 0.2);
+  --sarathi-scrollbar-thumb-hover: rgba(205, 228, 255, 0.38);
 }
 
-/* Mode environments — Aurora (Companion), Command (Operator), Prism (Research) */
+/* Mode-specific cinematic lighting: Companion (teal) · Operator (ice-blue) · Research (violet) */
 [data-mode="companion"] {
   --sarathi-mode-accent: var(--sarathi-companion);
   --sarathi-mode-secondary: #0891b2;
-  --sarathi-mode-soft: rgba(13, 148, 136, 0.1);
-  --sarathi-mode-border: rgba(13, 148, 136, 0.3);
-  --sarathi-halo: rgba(13, 148, 136, 0.15);
-  --sarathi-halo-secondary: rgba(8, 145, 178, 0.08);
+  --sarathi-mode-dispersion: #6366f1;
+  --sarathi-mode-soft: rgba(13, 148, 136, 0.11);
+  --sarathi-mode-border: rgba(13, 148, 136, 0.34);
+  --sarathi-halo: rgba(13, 148, 136, 0.18);
+  --sarathi-halo-secondary: rgba(8, 145, 178, 0.11);
+  --sarathi-core-reflect: rgba(13, 148, 136, 0.12);
+  --sarathi-core-rim: rgba(13, 148, 136, 0.48);
 }
 
 .dark [data-mode="companion"] {
   --sarathi-mode-accent: var(--sarathi-companion);
-  --sarathi-mode-secondary: #22d3ee;
-  --sarathi-mode-soft: rgba(46, 246, 206, 0.11);
-  --sarathi-mode-border: rgba(46, 246, 206, 0.35);
-  --sarathi-halo: rgba(46, 246, 206, 0.2);
-  --sarathi-halo-secondary: rgba(34, 211, 238, 0.09);
+  --sarathi-mode-secondary: #38bdf8;
+  --sarathi-mode-dispersion: #a78bfa;
+  --sarathi-mode-soft: rgba(46, 246, 206, 0.12);
+  --sarathi-mode-border: rgba(46, 246, 206, 0.4);
+  --sarathi-halo: rgba(46, 246, 206, 0.25);
+  --sarathi-halo-secondary: rgba(56, 189, 248, 0.13);
+  --sarathi-core-reflect: rgba(46, 246, 206, 0.14);
+  --sarathi-core-rim: rgba(46, 246, 206, 0.58);
 }
 
 [data-mode="operator"] {
   --sarathi-mode-accent: var(--sarathi-operator);
   --sarathi-mode-secondary: #0284c7;
-  --sarathi-mode-soft: rgba(37, 99, 235, 0.09);
-  --sarathi-mode-border: rgba(37, 99, 235, 0.28);
-  --sarathi-halo: rgba(37, 99, 235, 0.14);
-  --sarathi-halo-secondary: rgba(2, 132, 199, 0.08);
+  --sarathi-mode-dispersion: #0d9488;
+  --sarathi-mode-soft: rgba(37, 99, 235, 0.1);
+  --sarathi-mode-border: rgba(37, 99, 235, 0.32);
+  --sarathi-halo: rgba(37, 99, 235, 0.16);
+  --sarathi-halo-secondary: rgba(2, 132, 199, 0.1);
+  --sarathi-core-reflect: rgba(37, 99, 235, 0.11);
+  --sarathi-core-rim: rgba(37, 99, 235, 0.46);
 }
 
 .dark [data-mode="operator"] {
   --sarathi-mode-accent: var(--sarathi-operator);
-  --sarathi-mode-secondary: #60a5fa;
-  --sarathi-mode-soft: rgba(118, 153, 255, 0.12);
-  --sarathi-mode-border: rgba(118, 153, 255, 0.36);
-  --sarathi-halo: rgba(118, 153, 255, 0.21);
-  --sarathi-halo-secondary: rgba(96, 165, 250, 0.09);
+  --sarathi-mode-secondary: #bae6fd;
+  --sarathi-mode-dispersion: #2ef6ce;
+  --sarathi-mode-soft: rgba(120, 166, 255, 0.12);
+  --sarathi-mode-border: rgba(120, 166, 255, 0.42);
+  --sarathi-halo: rgba(120, 166, 255, 0.24);
+  --sarathi-halo-secondary: rgba(186, 230, 253, 0.12);
+  --sarathi-core-reflect: rgba(120, 166, 255, 0.15);
+  --sarathi-core-rim: rgba(120, 166, 255, 0.58);
 }
 
 [data-mode="research"] {
   --sarathi-mode-accent: var(--sarathi-research);
   --sarathi-mode-secondary: #0284c7;
-  --sarathi-mode-soft: rgba(124, 58, 237, 0.09);
-  --sarathi-mode-border: rgba(124, 58, 237, 0.28);
-  --sarathi-halo: rgba(124, 58, 237, 0.14);
-  --sarathi-halo-secondary: rgba(2, 132, 199, 0.07);
+  --sarathi-mode-dispersion: #db2777;
+  --sarathi-mode-soft: rgba(124, 58, 237, 0.1);
+  --sarathi-mode-border: rgba(124, 58, 237, 0.32);
+  --sarathi-halo: rgba(124, 58, 237, 0.16);
+  --sarathi-halo-secondary: rgba(2, 132, 199, 0.1);
+  --sarathi-core-reflect: rgba(124, 58, 237, 0.11);
+  --sarathi-core-rim: rgba(124, 58, 237, 0.46);
 }
 
 .dark [data-mode="research"] {
   --sarathi-mode-accent: var(--sarathi-research);
   --sarathi-mode-secondary: #7dd3fc;
-  --sarathi-mode-soft: rgba(189, 156, 255, 0.12);
-  --sarathi-mode-border: rgba(189, 156, 255, 0.36);
-  --sarathi-halo: rgba(189, 156, 255, 0.2);
-  --sarathi-halo-secondary: rgba(125, 211, 252, 0.09);
+  --sarathi-mode-dispersion: #f0abfc;
+  --sarathi-mode-soft: rgba(193, 158, 255, 0.12);
+  --sarathi-mode-border: rgba(193, 158, 255, 0.42);
+  --sarathi-halo: rgba(193, 158, 255, 0.25);
+  --sarathi-halo-secondary: rgba(125, 211, 252, 0.13);
+  --sarathi-core-reflect: rgba(193, 158, 255, 0.15);
+  --sarathi-core-rim: rgba(193, 158, 255, 0.58);
 }
 
 @layer base {
@@ -237,7 +309,18 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* Custom subtle scrollbars — removes glaring white browser scrollbars in dark mode */
+  /* High-visibility accessible focus rings */
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--sarathi-mode-accent);
+    outline-offset: 2px;
+  }
+
+  /* Subtle themed scrollbars */
   * {
     scrollbar-width: thin;
     scrollbar-color: var(--sarathi-scrollbar-thumb) transparent;
@@ -262,50 +345,193 @@
   }
 }
 
-/* Spatial glass surface helper (restricted to floating chrome and inspector) */
-.sarathi-glass {
-  background-color: var(--sarathi-glass);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+/* =====================================================================
+   Liquid Glass Material System (Z0–Z4 Depth Hierarchy)
+   - Clear Optical Glass   : .sarathi-glass-clear     (small controls / anchors)
+   - Frosted Navigation    : .sarathi-glass-frosted   (dock / top bar)
+   - High-Opacity Readable : .sarathi-glass-readable  (cards / messages / composer)
+   - Elevated Overlay      : .sarathi-glass-overlay   (modals / HUD / drawers)
+   ===================================================================== */
+
+.sarathi-glass-clear {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.01) 52%, rgba(255, 255, 255, 0.04) 100%),
+    var(--sarathi-glass-clear-bg);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  border: 1px solid var(--sarathi-border);
+  box-shadow:
+    inset 0 1px 0 var(--sarathi-bevel-top),
+    inset 1px 0 0 var(--sarathi-bevel-side),
+    inset 0 -1px 0 var(--sarathi-bevel-bottom),
+    var(--sarathi-ao-shadow-interactive);
+  transition:
+    transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Layer 0 ambient environment backdrops per mode */
+.sarathi-glass-clear:hover {
+  border-color: var(--sarathi-mode-border);
+  box-shadow:
+    inset 0 1px 0 var(--sarathi-bevel-top),
+    inset 1px 0 0 var(--sarathi-bevel-side),
+    0 14px 32px -12px var(--sarathi-core-reflect),
+    var(--sarathi-ao-shadow-interactive);
+}
+
+.sarathi-glass-clear:active {
+  transform: scale(0.97) translateY(0.5px);
+}
+
+.sarathi-glass-frosted,
+.sarathi-glass-workspace,
+.sarathi-glass {
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.055) 0%, transparent 42%, var(--sarathi-core-reflect) 180%),
+    var(--sarathi-glass-frosted-bg);
+  backdrop-filter: blur(26px) saturate(155%);
+  -webkit-backdrop-filter: blur(26px) saturate(155%);
+  border: 1px solid var(--sarathi-border);
+  box-shadow:
+    inset 0 1px 0 var(--sarathi-bevel-top),
+    inset 1px 0 0 var(--sarathi-bevel-side),
+    inset 0 -1px 0 var(--sarathi-bevel-bottom),
+    var(--sarathi-ao-shadow);
+}
+
+.sarathi-glass-readable,
+.sarathi-glass-interactive {
+  background:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.05) 0%, transparent 38%, rgba(255, 255, 255, 0.015) 100%),
+    var(--sarathi-glass-readable-bg);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid var(--sarathi-border);
+  box-shadow:
+    inset 0 1px 0 var(--sarathi-bevel-top),
+    inset 1px 0 0 var(--sarathi-bevel-side),
+    inset 0 -1px 0 var(--sarathi-bevel-bottom),
+    var(--sarathi-ao-shadow-interactive);
+  transition:
+    transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sarathi-glass-readable:hover,
+.sarathi-glass-interactive:hover {
+  border-color: var(--sarathi-mode-border);
+  box-shadow:
+    inset 0 1px 0 var(--sarathi-bevel-top),
+    inset 1px 0 0 var(--sarathi-bevel-side),
+    inset 0 0 18px -12px var(--sarathi-core-reflect),
+    var(--sarathi-ao-shadow-interactive);
+}
+
+.sarathi-glass-press {
+  transition:
+    transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sarathi-glass-press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.sarathi-glass-overlay,
+.sarathi-glass-foreground {
+  background:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.065) 0%, transparent 45%),
+    var(--sarathi-glass-overlay-bg);
+  backdrop-filter: blur(32px) saturate(170%);
+  -webkit-backdrop-filter: blur(32px) saturate(170%);
+  border: 1px solid var(--sarathi-border-strong);
+  box-shadow:
+    inset 0 1px 0 var(--sarathi-bevel-top),
+    inset 1px 0 0 var(--sarathi-bevel-side),
+    inset 0 -1px 0 var(--sarathi-bevel-bottom),
+    var(--sarathi-ao-shadow-foreground);
+}
+
+/* Reflected core illumination rim on composer capsule */
+.sarathi-composer-rim {
+  box-shadow:
+    inset 0 1px 0 var(--sarathi-bevel-top),
+    inset 0 -1px 0 var(--sarathi-bevel-bottom),
+    0 -14px 44px -26px var(--sarathi-core-rim),
+    var(--sarathi-ao-shadow);
+}
+
+/* Z0 + Z1 Cinematic Midnight Atmospheric Lighting & Depth Field */
 .sarathi-ambient-canvas {
   position: relative;
-  transition: background-image 250ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-image 520ms cubic-bezier(0.16, 1, 0.3, 1);
   background-image:
-    radial-gradient(ellipse 58% 44% at 50% 18%, var(--sarathi-halo) 0%, transparent 68%),
-    radial-gradient(ellipse 46% 36% at 82% 84%, var(--sarathi-halo-secondary) 0%, transparent 72%);
+    radial-gradient(ellipse 56% 42% at 50% 24%, var(--sarathi-halo) 0%, transparent 64%),
+    radial-gradient(ellipse 40% 34% at 22% 76%, var(--sarathi-halo-secondary) 0%, transparent 72%),
+    radial-gradient(ellipse 40% 32% at 82% 74%, var(--sarathi-halo-secondary) 0%, transparent 74%),
+    radial-gradient(ellipse 90% 70% at 50% 0%, rgba(235, 246, 255, 0.045) 0%, transparent 55%);
 }
 
 [data-mode="operator"] .sarathi-ambient-canvas {
   background-image:
-    radial-gradient(ellipse 54% 40% at 50% 18%, var(--sarathi-halo) 0%, transparent 68%),
-    linear-gradient(to right, rgba(142, 185, 221, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(142, 185, 221, 0.045) 1px, transparent 1px);
-  background-size: 100% 100%, 44px 44px, 44px 44px;
+    radial-gradient(ellipse 54% 40% at 50% 22%, var(--sarathi-halo) 0%, transparent 64%),
+    radial-gradient(ellipse 44% 34% at 82% 80%, var(--sarathi-halo-secondary) 0%, transparent 72%),
+    radial-gradient(ellipse 88% 60% at 50% 0%, rgba(186, 230, 253, 0.05) 0%, transparent 55%),
+    linear-gradient(to right, rgba(190, 220, 255, 0.052) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(190, 220, 255, 0.052) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 42px 42px, 42px 42px;
 }
 
 :root:not(.dark) [data-mode="operator"] .sarathi-ambient-canvas {
   background-image:
-    radial-gradient(ellipse 54% 40% at 50% 18%, var(--sarathi-halo) 0%, transparent 68%),
+    radial-gradient(ellipse 54% 40% at 50% 22%, var(--sarathi-halo) 0%, transparent 64%),
+    radial-gradient(ellipse 44% 34% at 82% 80%, var(--sarathi-halo-secondary) 0%, transparent 72%),
     linear-gradient(to right, rgba(37, 99, 235, 0.045) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(37, 99, 235, 0.045) 1px, transparent 1px);
-  background-size: 100% 100%, 44px 44px, 44px 44px;
+  background-size: 100% 100%, 100% 100%, 42px 42px, 42px 42px;
 }
 
 [data-mode="research"] .sarathi-ambient-canvas {
   background-image:
-    radial-gradient(ellipse 56% 42% at 50% 16%, var(--sarathi-halo) 0%, transparent 68%),
-    radial-gradient(ellipse 40% 38% at 16% 78%, var(--sarathi-halo-secondary) 0%, transparent 70%),
-    conic-gradient(from 210deg at 50% 24%, transparent 0deg, rgba(189, 156, 255, 0.045) 40deg, transparent 90deg, rgba(125, 211, 252, 0.04) 150deg, transparent 220deg);
+    radial-gradient(ellipse 56% 42% at 50% 22%, var(--sarathi-halo) 0%, transparent 64%),
+    radial-gradient(ellipse 44% 38% at 14% 76%, var(--sarathi-halo-secondary) 0%, transparent 70%),
+    conic-gradient(
+      from 200deg at 50% 26%,
+      transparent 0deg,
+      rgba(193, 158, 255, 0.075) 34deg,
+      transparent 78deg,
+      rgba(125, 211, 252, 0.065) 140deg,
+      transparent 208deg,
+      rgba(240, 171, 252, 0.045) 280deg,
+      transparent 360deg
+    );
 }
 
-/* Dialog subtle scale/fade entry */
+:root:not(.dark) [data-mode="research"] .sarathi-ambient-canvas {
+  background-image:
+    radial-gradient(ellipse 56% 42% at 50% 22%, var(--sarathi-halo) 0%, transparent 64%),
+    radial-gradient(ellipse 44% 38% at 14% 76%, var(--sarathi-halo-secondary) 0%, transparent 70%),
+    conic-gradient(
+      from 200deg at 50% 26%,
+      transparent 0deg,
+      rgba(124, 58, 237, 0.05) 34deg,
+      transparent 78deg,
+      rgba(2, 132, 199, 0.045) 140deg,
+      transparent 208deg
+    );
+}
+
+/* Smooth panel expansion / overlay arrival */
 @keyframes sarathi-dialog-in {
   from {
     opacity: 0;
-    transform: translateY(6px) scale(0.985);
+    transform: translateY(8px) scale(0.982);
   }
   to {
     opacity: 1;
@@ -314,88 +540,80 @@
 }
 
 .sarathi-dialog-enter {
-  animation: sarathi-dialog-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: sarathi-dialog-in 240ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* SĀRATHI NEXUS Core compositor-only motion */
+/* =====================================================================
+   Z2: Volumetric 3D Glass Sculpture Keyframes (GPU compositor-only)
+   ===================================================================== */
 @keyframes sarathi-breathe {
-  0%, 100% {
-    opacity: 0.72;
-    transform: scale(0.98);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.035);
-  }
+  0%, 100% { opacity: 0.8; transform: scale(0.975); }
+  50% { opacity: 1; transform: scale(1.038); }
+}
+
+@keyframes sarathi-shadow-breathe {
+  0%, 100% { opacity: 0.56; transform: scaleX(0.92) scaleY(0.88); }
+  50% { opacity: 0.9; transform: scaleX(1.05) scaleY(1); }
 }
 
 @keyframes sarathi-orbit {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 @keyframes sarathi-orbit-reverse {
-  from {
-    transform: rotate(360deg);
-  }
-  to {
-    transform: rotate(0deg);
-  }
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
 }
 
 @keyframes sarathi-core-pulse {
-  0%, 100% {
-    opacity: 0.56;
-    transform: scale(0.95);
-  }
-  50% {
-    opacity: 0.98;
-    transform: scale(1.06);
-  }
+  0%, 100% { opacity: 0.65; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.08); }
 }
 
 @keyframes sarathi-core-respond {
-  0%, 100% {
-    opacity: 0.7;
-    transform: scale(0.985);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.04);
-  }
+  0%, 100% { opacity: 0.76; transform: scale(0.985); }
+  50% { opacity: 1; transform: scale(1.05); }
 }
 
 @keyframes sarathi-ripple-down {
-  0% {
-    opacity: 0.55;
-    transform: scale(0.76);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.18);
-  }
+  0% { opacity: 0.62; transform: scale(0.74); }
+  100% { opacity: 0; transform: scale(1.26); }
 }
 
-@keyframes sarathi-tilt-orbit-a {
-  from {
-    transform: rotateX(68deg) rotateY(-18deg) rotateZ(0deg);
-  }
-  to {
-    transform: rotateX(68deg) rotateY(-18deg) rotateZ(360deg);
-  }
+@keyframes sarathi-dispersion-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
-@keyframes sarathi-tilt-orbit-b {
-  from {
-    transform: rotateX(66deg) rotateY(24deg) rotateZ(360deg);
-  }
-  to {
-    transform: rotateX(66deg) rotateY(24deg) rotateZ(0deg);
-  }
+@keyframes sarathi-3d-orbit-a {
+  from { transform: rotateX(70deg) rotateY(-18deg) rotateZ(0deg); }
+  to { transform: rotateX(70deg) rotateY(-18deg) rotateZ(360deg); }
+}
+
+@keyframes sarathi-3d-orbit-b {
+  from { transform: rotateX(60deg) rotateY(36deg) rotateZ(360deg); }
+  to { transform: rotateX(60deg) rotateY(36deg) rotateZ(0deg); }
+}
+
+@keyframes sarathi-3d-orbit-c {
+  from { transform: rotateX(22deg) rotateY(72deg) rotateZ(0deg); }
+  to { transform: rotateX(22deg) rotateY(72deg) rotateZ(360deg); }
+}
+
+@keyframes sarathi-3d-meridian {
+  from { transform: rotateY(0deg) rotateX(10deg); }
+  to { transform: rotateY(360deg) rotateX(10deg); }
+}
+
+@keyframes sarathi-3d-polyhedron {
+  from { transform: rotateX(22deg) rotateY(0deg) rotateZ(0deg); }
+  to { transform: rotateX(22deg) rotateY(360deg) rotateZ(360deg); }
+}
+
+@keyframes sarathi-3d-prism {
+  from { transform: rotateX(18deg) rotateY(0deg) rotateZ(0deg); }
+  to { transform: rotateX(18deg) rotateY(360deg) rotateZ(-360deg); }
 }
 
 .sarathi-orb-idle {
@@ -406,69 +624,83 @@
   animation: sarathi-orbit 3.2s linear infinite;
 }
 
-.sarathi-core-perspective {
-  perspective: 680px;
+.sarathi-core-3d-stage {
+  perspective: 1080px;
 }
 
-.sarathi-core-tilt-a {
-  transform: rotateX(68deg) rotateY(-18deg) rotateZ(0deg);
+.sarathi-core-3d-scene {
+  transform-style: preserve-3d;
+  transform: rotateX(var(--sarathi-tilt-x, 0deg)) rotateY(var(--sarathi-tilt-y, 0deg));
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.sarathi-core-tilt-b {
-  transform: rotateX(66deg) rotateY(24deg) rotateZ(0deg);
+.sarathi-core-3d-plane {
+  transform-style: preserve-3d;
 }
 
-.sarathi-core-tilt-a-spin {
-  animation: sarathi-tilt-orbit-a 18s linear infinite;
+/* Audio-reactive outer expansion wrapper (keeps rotation keyframes unblocked) */
+.sarathi-ring-audio-expand {
+  transform-style: preserve-3d;
+  transform: scale(var(--sarathi-ring-expand, 1));
+  transition: transform 110ms linear;
 }
 
-.sarathi-core-tilt-a-fast {
-  animation: sarathi-tilt-orbit-a 5.4s linear infinite;
+/* Chromatic dispersion rim ring */
+.sarathi-dispersion-ring {
+  animation: sarathi-dispersion-spin 22s linear infinite;
 }
 
-.sarathi-core-tilt-b-spin {
-  animation: sarathi-tilt-orbit-b 24s linear infinite;
+/* Smooth 520 ms sculpture mode morphing */
+.sarathi-morph-layer {
+  transform-style: preserve-3d;
+  transition:
+    opacity 480ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.sarathi-core-tilt-b-fast {
-  animation: sarathi-tilt-orbit-b 7.2s linear infinite;
+/* Three intersecting gyroscopic glass ring orbits */
+.sarathi-core-orbit-a-static { transform: rotateX(70deg) rotateY(-18deg) rotateZ(0deg); }
+.sarathi-core-orbit-a-spin   { animation: sarathi-3d-orbit-a 19s linear infinite; }
+.sarathi-core-orbit-a-listen { animation: sarathi-3d-orbit-a 10.5s linear infinite; }
+.sarathi-core-orbit-a-fast   { animation: sarathi-3d-orbit-a 4.6s linear infinite; }
+
+.sarathi-core-orbit-b-static { transform: rotateX(60deg) rotateY(36deg) rotateZ(0deg); }
+.sarathi-core-orbit-b-spin   { animation: sarathi-3d-orbit-b 25s linear infinite; }
+.sarathi-core-orbit-b-listen { animation: sarathi-3d-orbit-b 13.5s linear infinite; }
+.sarathi-core-orbit-b-fast   { animation: sarathi-3d-orbit-b 6.2s linear infinite; }
+
+.sarathi-core-orbit-c-static { transform: rotateX(22deg) rotateY(72deg) rotateZ(0deg); }
+.sarathi-core-orbit-c-spin   { animation: sarathi-3d-orbit-c 33s linear infinite; }
+.sarathi-core-orbit-c-fast   { animation: sarathi-3d-orbit-c 8s linear infinite; }
+
+/* Mode inner frameworks */
+.sarathi-core-meridian-spin   { animation: sarathi-3d-meridian 28s linear infinite; transform-style: preserve-3d; }
+.sarathi-core-meridian-fast   { animation: sarathi-3d-meridian 7.5s linear infinite; transform-style: preserve-3d; }
+.sarathi-core-polyhedron-spin { animation: sarathi-3d-polyhedron 26s linear infinite; transform-style: preserve-3d; }
+.sarathi-core-polyhedron-fast { animation: sarathi-3d-polyhedron 7s linear infinite; transform-style: preserve-3d; }
+.sarathi-core-prism-spin      { animation: sarathi-3d-prism 30s linear infinite; transform-style: preserve-3d; }
+.sarathi-core-prism-fast      { animation: sarathi-3d-prism 8.5s linear infinite; transform-style: preserve-3d; }
+
+.sarathi-core-ring-slow       { transform-origin: center; animation: sarathi-orbit 30s linear infinite; }
+.sarathi-core-ring-reverse    { transform-origin: center; animation: sarathi-orbit-reverse 22s linear infinite; }
+.sarathi-core-ring-active     { transform-origin: center; animation: sarathi-orbit 4.8s linear infinite; }
+
+.sarathi-core-halo-idle       { transform-origin: center; animation: sarathi-breathe 5.8s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+.sarathi-core-halo-listening  { transform-origin: center; animation: sarathi-core-pulse 1.8s ease-in-out infinite; }
+.sarathi-core-halo-responding { transform-origin: center; animation: sarathi-core-respond 2.1s ease-in-out infinite; }
+
+.sarathi-core-shadow-idle     { animation: sarathi-shadow-breathe 5.8s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+.sarathi-core-ripple          { transform-origin: center; animation: sarathi-ripple-down 2.1s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+
+/* Lightweight fallback for low-powered devices */
+.sarathi-low-power .sarathi-dispersion-ring,
+.sarathi-low-power .sarathi-core-3d-glass-blur {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  filter: none !important;
 }
 
-.sarathi-core-ring-slow {
-  transform-origin: center;
-  animation: sarathi-orbit 30s linear infinite;
-}
-
-.sarathi-core-ring-reverse {
-  transform-origin: center;
-  animation: sarathi-orbit-reverse 22s linear infinite;
-}
-
-.sarathi-core-ring-active {
-  transform-origin: center;
-  animation: sarathi-orbit 5.2s linear infinite;
-}
-
-.sarathi-core-halo-idle {
-  transform-origin: center;
-  animation: sarathi-breathe 5.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-}
-
-.sarathi-core-halo-listening {
-  transform-origin: center;
-  animation: sarathi-core-pulse 1.8s ease-in-out infinite;
-}
-
-.sarathi-core-halo-responding {
-  transform-origin: center;
-  animation: sarathi-core-respond 2.1s ease-in-out infinite;
-}
-
-.sarathi-core-ripple {
-  transform-origin: center;
-  animation: sarathi-ripple-down 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-}
-
+/* Pause decorative animations offscreen or when tab is hidden */
 .sarathi-paused,
 .sarathi-paused * {
   animation-play-state: paused !important;

@@ -1075,7 +1075,7 @@ export function CompanionView({
       {showMemoryDrawer && (
         <section
           aria-label="Session Memory Controls"
-          className="mt-2 mb-2 p-4 sarathi-glass border border-slate-200/80 dark:border-[rgba(142,185,221,0.16)] rounded-2xl space-y-3 shrink-0 max-h-[38vh] overflow-y-auto"
+          className="mt-2 mb-2 p-4 sarathi-glass-overlay rounded-2xl space-y-3 shrink-0 max-h-[38vh] overflow-y-auto"
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -1422,7 +1422,7 @@ export function CompanionView({
         <div
           role="dialog"
           aria-label="Confirm session export"
-          className="mt-4 p-4 bg-white dark:bg-[#101722] border border-slate-300 dark:border-[#243449] rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          className="mt-4 p-4 sarathi-glass-overlay rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4"
         >
           <div className="flex items-start gap-3">
             <ShieldAlert className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
@@ -1492,15 +1492,15 @@ export function CompanionView({
       >
         {messages.length === 0 ? (
           <div className="flex flex-col items-center justify-center w-full max-w-4xl mx-auto px-1">
-            {/* Holographic Nexus Core with 4 interactive orbit anchors */}
-            <div className="relative flex items-center justify-center w-full max-w-[460px] py-1">
-              {/* Top-left Orbit Anchor: Mode */}
+            {/* Holographic 3D Nexus Core with 4 interactive orbit anchors */}
+            <div className="relative flex items-center justify-center w-full max-w-[560px] py-1">
+              {/* Top-left Orbit Anchor: Mode (Clear Optical Glass) */}
               <button
                 type="button"
                 onClick={handleCycleMode}
                 title="Cycle mode (Companion · Operator · Research)"
                 aria-label={`Active mode: ${MODE_CONFIG[activeMode].label}. Click to cycle mode.`}
-                className="hidden sm:inline-flex items-center gap-1.5 absolute left-0 top-[22%] px-2.5 py-1.5 text-[11px] font-medium rounded-xl sarathi-glass border border-slate-200/80 dark:border-[rgba(142,185,221,0.16)] hover:border-[var(--sarathi-mode-border)] text-slate-700 dark:text-[#DCE6F3] transition-colors cursor-pointer"
+                className="hidden sm:inline-flex items-center gap-1.5 absolute left-0 top-[20%] px-3 py-1.5 text-[11px] font-medium rounded-xl sarathi-glass-clear text-slate-700 dark:text-[#F0F6FF] hover:-translate-y-0.5 cursor-pointer"
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-[var(--sarathi-mode-accent)]" aria-hidden="true" />
                 <span>Mode</span>
@@ -1509,7 +1509,7 @@ export function CompanionView({
                 </span>
               </button>
 
-              {/* Top-right Orbit Anchor: Voice */}
+              {/* Top-right Orbit Anchor: Voice (Clear Optical Glass) */}
               <button
                 type="button"
                 onClick={() => void handleToggleVoiceInput()}
@@ -1524,12 +1524,12 @@ export function CompanionView({
                         : 'Start voice input'
                 }
                 aria-label={isListening ? 'Stop voice input' : 'Start voice input'}
-                className={`hidden sm:inline-flex items-center gap-1.5 absolute right-0 top-[22%] px-2.5 py-1.5 text-[11px] font-medium rounded-xl sarathi-glass border transition-colors ${
+                className={`hidden sm:inline-flex items-center gap-1.5 absolute right-0 top-[20%] px-3 py-1.5 text-[11px] font-medium rounded-xl sarathi-glass-clear hover:-translate-y-0.5 ${
                   !isSpeechSupported || isLoading
-                    ? 'border-slate-200/60 dark:border-[rgba(142,185,221,0.1)] text-slate-400 dark:text-[#9AAEC5]/50 cursor-not-allowed'
+                    ? 'opacity-50 text-slate-400 dark:text-[#A9BBD2]/60 cursor-not-allowed'
                     : isListening
-                      ? 'border-emerald-400/60 text-emerald-700 dark:text-[#35D49A] cursor-pointer'
-                      : 'border-slate-200/80 dark:border-[rgba(142,185,221,0.16)] hover:border-[var(--sarathi-mode-border)] text-slate-700 dark:text-[#DCE6F3] cursor-pointer'
+                      ? '!border-emerald-400/60 text-emerald-700 dark:text-[#35D49A] cursor-pointer'
+                      : 'text-slate-700 dark:text-[#F0F6FF] cursor-pointer'
                 }`}
               >
                 {isListening ? (
@@ -1540,53 +1540,58 @@ export function CompanionView({
                 <span>Voice</span>
               </button>
 
-              {/* Bottom-left Orbit Anchor: Session */}
+              {/* Bottom-left Orbit Anchor: Session (Clear Optical Glass) */}
               <button
                 type="button"
                 onClick={() => setShowMemoryDrawer((prev) => !prev)}
                 aria-expanded={showMemoryDrawer}
                 title="Open ephemeral session memory controls"
-                className="hidden sm:inline-flex items-center gap-1.5 absolute left-2 bottom-[20%] px-2.5 py-1.5 text-[11px] font-medium rounded-xl sarathi-glass border border-slate-200/80 dark:border-[rgba(142,185,221,0.16)] hover:border-[var(--sarathi-mode-border)] text-slate-700 dark:text-[#DCE6F3] transition-colors cursor-pointer"
+                className="hidden sm:inline-flex items-center gap-1.5 absolute left-2 bottom-[18%] px-3 py-1.5 text-[11px] font-medium rounded-xl sarathi-glass-clear text-slate-700 dark:text-[#F0F6FF] hover:-translate-y-0.5 cursor-pointer"
               >
                 <Bookmark className="w-3 h-3 text-[var(--sarathi-mode-accent)]" />
                 <span>Session</span>
-                <span className="font-mono text-[10px] text-slate-500 dark:text-[#9AAEC5]">
+                <span className="font-mono text-[10px] text-slate-500 dark:text-[#A9BBD2]">
                   {memoryPaused ? 'off' : memoryNotes.length}
                 </span>
               </button>
 
-              {/* Bottom-right Orbit Anchor: Context */}
+              {/* Bottom-right Orbit Anchor: Context (Clear Optical Glass) */}
               <button
                 type="button"
                 onClick={() => onToggleContextPanel?.()}
                 title="Open intelligence inspector rail"
-                className="hidden sm:inline-flex items-center gap-1.5 absolute right-2 bottom-[20%] px-2.5 py-1.5 text-[11px] font-medium rounded-xl sarathi-glass border border-slate-200/80 dark:border-[rgba(142,185,221,0.16)] hover:border-[var(--sarathi-mode-border)] text-slate-700 dark:text-[#DCE6F3] transition-colors cursor-pointer"
+                className="hidden sm:inline-flex items-center gap-1.5 absolute right-2 bottom-[18%] px-3 py-1.5 text-[11px] font-medium rounded-xl sarathi-glass-clear text-slate-700 dark:text-[#F0F6FF] hover:-translate-y-0.5 cursor-pointer"
               >
                 <ShieldCheck className="w-3 h-3 text-[var(--sarathi-mode-accent)]" />
                 <span>Context</span>
               </button>
 
-              <SarathiCore state={coreState} mode={activeMode} size="hero" />
+              <SarathiCore
+                state={coreState}
+                mode={activeMode}
+                size="hero"
+                analyser={analyserNode}
+              />
             </div>
 
-            <div className="text-center max-w-2xl mt-1.5 sm:mt-2">
+            <div className="text-center max-w-2xl mt-1">
               <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[var(--sarathi-mode-accent)]">
                 {MODE_CONFIG[activeMode].environment} · {getCoreStateLabel(coreState)}
               </p>
-              <h1 className="mt-1.5 font-display text-[1.75rem] sm:text-[2.35rem] font-semibold tracking-tight text-slate-900 dark:text-[#F2F6FC] leading-[1.12]">
+              <h1 className="mt-1 font-display text-[1.7rem] sm:text-[2.25rem] xl:text-[2.5rem] font-semibold tracking-tight text-slate-900 dark:text-[#EDF4FF] leading-[1.12]">
                 Your intelligence. Your possibilities.
               </h1>
-              <p className="mt-1.5 text-[13px] sm:text-sm text-slate-600 dark:text-[#9AAEC5] leading-relaxed">
+              <p className="mt-1 text-[13px] sm:text-sm text-slate-600 dark:text-[#A5B7CD] leading-relaxed">
                 Companion, Operator and Research, together in one workspace.
               </p>
             </div>
 
-            {/* Accessible mode switcher directly below welcome copy */}
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+            {/* Accessible mode switcher directly below welcome copy (Clear Optical Glass) */}
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
               <div
                 role="tablist"
                 aria-label="Sārathi interaction mode"
-                className="inline-flex items-center gap-0.5 p-1 sarathi-glass border border-slate-200/85 dark:border-[rgba(142,185,221,0.16)] rounded-xl"
+                className="inline-flex items-center gap-0.5 p-1 sarathi-glass-clear rounded-xl"
               >
                 {(['companion', 'operator', 'research'] as const).map((mode) => {
                   const ModeIcon = MODE_CONFIG[mode].icon;
@@ -1598,10 +1603,10 @@ export function CompanionView({
                       role="tab"
                       aria-selected={selected}
                       onClick={() => onChangeMode(mode)}
-                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      className={`sarathi-glass-press inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg whitespace-nowrap shrink-0 cursor-pointer ${
                         selected
-                          ? 'bg-white dark:bg-[var(--sarathi-mode-soft)] text-slate-900 dark:text-[#F2F6FC] ring-1 ring-inset ring-slate-200 dark:ring-[var(--sarathi-mode-border)]'
-                          : 'text-slate-600 dark:text-[#9AAEC5] hover:text-slate-900 dark:hover:text-[#F2F6FC]'
+                          ? 'bg-white/95 dark:bg-[var(--sarathi-mode-soft)] text-slate-900 dark:text-[#F0F6FF] ring-1 ring-inset ring-slate-200 dark:ring-[var(--sarathi-mode-border)]'
+                          : 'text-slate-600 dark:text-[#A9BBD2] hover:text-slate-900 dark:hover:text-[#F0F6FF]'
                       }`}
                     >
                       <ModeIcon
@@ -1618,7 +1623,7 @@ export function CompanionView({
               {activeMode === 'companion' && (
                 <div
                   aria-label="Companion persona tone"
-                  className="inline-flex items-center gap-0.5 p-1 sarathi-glass border border-slate-200/85 dark:border-[rgba(142,185,221,0.16)] rounded-xl"
+                  className="inline-flex items-center gap-0.5 p-1 sarathi-glass-clear rounded-xl"
                 >
                   {PERSONAS.map((p) => (
                     <button
@@ -1626,10 +1631,10 @@ export function CompanionView({
                       type="button"
                       aria-pressed={persona === p.id}
                       onClick={() => onChangePersona(p.id)}
-                      className={`px-2.5 py-1.5 text-[11px] font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      className={`sarathi-glass-press px-2.5 py-1.5 text-[11px] font-medium rounded-lg whitespace-nowrap shrink-0 cursor-pointer ${
                         persona === p.id
-                          ? 'bg-white dark:bg-[#152236] text-[var(--sarathi-mode-accent)] ring-1 ring-inset ring-slate-200 dark:ring-[rgba(142,185,221,0.2)]'
-                          : 'text-slate-600 dark:text-[#9AAEC5] hover:text-slate-900 dark:hover:text-[#F2F6FC]'
+                          ? 'bg-white/95 dark:bg-[#152236] text-[var(--sarathi-mode-accent)] ring-1 ring-inset ring-slate-200 dark:ring-[rgba(205,228,255,0.22)]'
+                          : 'text-slate-600 dark:text-[#A9BBD2] hover:text-slate-900 dark:hover:text-[#F0F6FF]'
                       }`}
                     >
                       {p.label}
@@ -1650,8 +1655,8 @@ export function CompanionView({
               )}
             </div>
 
-            {/* Four refined compact starter action cards */}
-            <div className="mt-5 w-full grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+            {/* Four refined compact high-opacity readable glass starter cards */}
+            <div className="mt-4 w-full grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
               {MODE_CONFIG[activeMode].starters.map((starter) => {
                 const StarterIcon = starter.icon;
                 return (
@@ -1668,16 +1673,16 @@ export function CompanionView({
                       );
                     }}
                     disabled={isLoading}
-                    className="text-left p-3 sm:p-3.5 bg-white/85 dark:bg-[#101A29]/78 backdrop-blur-sm border border-slate-200/85 dark:border-[rgba(142,185,221,0.16)] hover:border-[var(--sarathi-mode-border)] hover:bg-white dark:hover:bg-[#152236]/90 rounded-2xl transition-colors disabled:opacity-50 cursor-pointer group flex flex-col gap-1.5"
+                    className="sarathi-glass-readable sarathi-glass-press text-left p-3 sm:p-3.5 hover:-translate-y-0.5 rounded-2xl disabled:opacity-50 cursor-pointer group flex flex-col gap-1.5"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <StarterIcon className="w-4 h-4 text-[var(--sarathi-mode-accent)] shrink-0" />
-                      <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 dark:text-[#9AAEC5]/60 group-hover:text-[var(--sarathi-mode-accent)] transition-colors shrink-0" />
+                      <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 dark:text-[#A9BBD2]/65 group-hover:text-[var(--sarathi-mode-accent)] transition-colors shrink-0" />
                     </div>
-                    <div className="text-[12.5px] sm:text-[13px] font-semibold text-slate-900 dark:text-[#F2F6FC] leading-snug">
+                    <div className="text-[12.5px] sm:text-[13px] font-semibold text-slate-900 dark:text-[#F0F6FF] leading-snug">
                       {starter.title}
                     </div>
-                    <p className="text-[11px] sm:text-[11.5px] text-slate-600 dark:text-[#9AAEC5] leading-snug">
+                    <p className="text-[11px] sm:text-[11.5px] text-slate-600 dark:text-[#A9BBD2] leading-snug">
                       {starter.description}
                     </p>
                   </button>
@@ -1691,15 +1696,20 @@ export function CompanionView({
           </div>
         ) : (
           <div className="space-y-6 max-w-3xl mx-auto w-full pb-2">
-            {/* Compact Core header during active conversation */}
-            <div className="flex items-center gap-3 pb-3 border-b border-slate-200/70 dark:border-[rgba(142,185,221,0.14)]">
-              <SarathiCore state={coreState} mode={activeMode} size="compact" />
+            {/* Compact 3D Core presence header during active conversation */}
+            <div className="flex items-center gap-3 pb-3 border-b border-slate-200/70 dark:border-[rgba(190,220,255,0.15)]">
+              <SarathiCore
+                state={coreState}
+                mode={activeMode}
+                size="compact"
+                analyser={analyserNode}
+              />
               <div className="min-w-0">
-                <div className="text-xs font-semibold text-slate-900 dark:text-[#F2F6FC] capitalize">
+                <div className="text-xs font-semibold text-slate-900 dark:text-[#EDF4FF] capitalize">
                   {activeMode} Session
                   {activeMode === 'companion' ? ` · ${persona}` : ''}
                 </div>
-                <div className="text-[11px] text-slate-500 dark:text-[#9AAEC5]">
+                <div className="text-[11px] text-slate-500 dark:text-[#A5B7CD]">
                   {getCoreStateLabel(coreState)} · Ephemeral memory only
                 </div>
               </div>
@@ -1772,8 +1782,8 @@ export function CompanionView({
                     <div
                       className={`max-w-[92%] sm:max-w-[85%] rounded-2xl px-4 py-3.5 text-sm leading-relaxed ${
                         msg.role === 'user'
-                          ? 'bg-slate-900 dark:bg-[#16273F] dark:border dark:border-[rgba(142,185,221,0.22)] text-white'
-                          : 'bg-white/90 dark:bg-[#101A29]/88 border border-slate-200/85 dark:border-[rgba(142,185,221,0.16)] text-slate-800 dark:text-[#F2F6FC]'
+                          ? 'bg-slate-900 dark:bg-[#14253D]/92 dark:border dark:border-[rgba(205,228,255,0.22)] dark:shadow-[inset_0_1px_0_rgba(235,246,255,0.16),0_12px_30px_-10px_rgba(0,0,0,0.52)] text-white'
+                          : 'sarathi-glass-readable text-slate-800 dark:text-[#F0F6FF]'
                       }`}
                     >
                       <MessageContent text={msg.text} isUser={msg.role === 'user'} />
@@ -2259,7 +2269,7 @@ export function CompanionView({
         {showVoiceHud && (
           <div
             aria-live="polite"
-            className="mb-2 px-3.5 py-2 sarathi-glass border border-[var(--sarathi-mode-border)] rounded-xl flex items-center justify-between gap-3 text-xs text-slate-800 dark:text-[#F2F6FC]"
+            className="mb-2 px-3.5 py-2 sarathi-glass-overlay !border-[var(--sarathi-mode-border)] rounded-xl flex items-center justify-between gap-3 text-xs text-slate-800 dark:text-[#F0F6FF]"
           >
             <div className="flex items-center gap-2.5 min-w-0">
               {isListening ? (
@@ -2295,7 +2305,7 @@ export function CompanionView({
           </div>
         )}
 
-        <div className="relative flex items-end gap-1.5 sm:gap-2 sarathi-glass border border-slate-200/90 dark:border-[rgba(142,185,221,0.18)] focus-within:border-[var(--sarathi-mode-accent)] focus-within:ring-2 focus-within:ring-[var(--sarathi-mode-soft)] rounded-2xl p-2 sm:p-2.5 shadow-sm dark:shadow-[0_14px_36px_rgba(0,0,0,0.42)] transition-[border-color,box-shadow]">
+        <div className="relative flex items-end gap-1.5 sm:gap-2 sarathi-glass-readable sarathi-composer-rim focus-within:!border-[var(--sarathi-mode-accent)] focus-within:ring-2 focus-within:ring-[var(--sarathi-mode-soft)] rounded-2xl p-2 sm:p-2.5 transition-[border-color,box-shadow]">
           {/* Accessible Composer Settings Popover (Voice Lang, Auto Reply, Memory, Excerpt) */}
           <div ref={settingsPopoverRef} className="relative shrink-0">
             <button
@@ -2318,7 +2328,7 @@ export function CompanionView({
               <div
                 role="dialog"
                 aria-label="Voice and session controls"
-                className="sarathi-dialog-enter absolute bottom-full left-0 mb-2 z-40 w-64 bg-white dark:bg-[#0A111D] border border-slate-200 dark:border-[rgba(142,185,221,0.18)] rounded-2xl shadow-xl dark:shadow-[0_20px_50px_rgba(0,0,0,0.55)] p-3.5 space-y-3 text-xs"
+                className="sarathi-dialog-enter absolute bottom-full left-0 mb-2 z-40 w-64 sarathi-glass-overlay rounded-2xl p-3.5 space-y-3 text-xs"
               >
                 <div className="flex items-center justify-between">
                   <span className="text-[10.5px] font-semibold uppercase tracking-[0.09em] text-slate-500 dark:text-[#9AAEC5]">
