@@ -128,48 +128,48 @@ export function CapabilityCoverageView() {
   return (
     <div className="max-w-6xl mx-auto w-full px-4 sm:px-8 py-8 space-y-8">
       {/* Header */}
-      <section className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-slate-200 dark:border-slate-800">
+      <section className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-slate-200 dark:border-[rgba(142,185,221,0.16)]">
         <div>
-          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+          <p className="text-xs font-medium text-slate-500 dark:text-[#9AAEC5]">
             SAR-CAP-001 · Native Capability Coverage & Delivery Evidence
           </p>
-          <h1 className="text-2xl sm:text-3xl font-semibold text-slate-900 dark:text-slate-50 mt-1">
+          <h1 className="text-2xl sm:text-3xl font-semibold text-slate-900 dark:text-[#F2F6FC] mt-1">
             SĀRATHI Capability Coverage
           </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400 mt-2 max-w-2xl leading-relaxed">
+          <p className="text-sm text-slate-600 dark:text-[#9AAEC5] mt-2 max-w-2xl leading-relaxed">
             Unified capability taxonomy spanning all 16 SĀRATHI modules (CAP-01 to CAP-16). Every
             entry records verified implementation status, security safeguards, dependencies, and
             honest separation between active M0–M5 web prototype behavior and canonical M6–M14 targets.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-5 text-xs text-slate-600 dark:text-slate-400 shrink-0">
+        <div className="flex flex-wrap items-center gap-5 text-xs text-slate-600 dark:text-[#9AAEC5] shrink-0">
           <div>
-            <div className="text-slate-500 dark:text-slate-400">Verified</div>
+            <div className="text-slate-500 dark:text-[#9AAEC5]">Verified</div>
             <div className="text-lg font-semibold font-mono tabular-nums text-emerald-700 dark:text-emerald-400">
               {verifiedCount}
             </div>
           </div>
           <div>
-            <div className="text-slate-500 dark:text-slate-400">Implemented</div>
+            <div className="text-slate-500 dark:text-[#9AAEC5]">Implemented</div>
             <div className="text-lg font-semibold font-mono tabular-nums text-emerald-700 dark:text-emerald-400">
               {implementedCount}
             </div>
           </div>
           <div>
-            <div className="text-slate-500 dark:text-slate-400">Experimental</div>
+            <div className="text-slate-500 dark:text-[#9AAEC5]">Experimental</div>
             <div className="text-lg font-semibold font-mono tabular-nums text-amber-700 dark:text-amber-300">
               {experimentalCount}
             </div>
           </div>
           <div>
-            <div className="text-slate-500 dark:text-slate-400">Planned</div>
-            <div className="text-lg font-semibold font-mono tabular-nums text-slate-900 dark:text-slate-100">
+            <div className="text-slate-500 dark:text-[#9AAEC5]">Planned</div>
+            <div className="text-lg font-semibold font-mono tabular-nums text-slate-900 dark:text-[#F2F6FC]">
               {plannedCount}
             </div>
           </div>
           <div>
-            <div className="text-slate-500 dark:text-slate-400">Blocked</div>
+            <div className="text-slate-500 dark:text-[#9AAEC5]">Blocked</div>
             <div className="text-lg font-semibold font-mono tabular-nums text-red-700 dark:text-red-400">
               {blockedCount}
             </div>
@@ -179,7 +179,7 @@ export function CapabilityCoverageView() {
 
       {/* Honest Coverage Meter */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="bg-white dark:bg-[#0D1322] border border-slate-200 dark:border-slate-800 rounded-lg p-4 space-y-2">
+        <div className="bg-white dark:bg-[#101A29]/85 border border-slate-200 dark:border-[rgba(142,185,221,0.16)] rounded-xl p-4 space-y-2">
           <div className="flex items-center justify-between text-xs">
             <span className="font-medium text-slate-800 dark:text-slate-200">
               Web Prototype Active Coverage (Verified + Implemented + Experimental)
@@ -194,12 +194,12 @@ export function CapabilityCoverageView() {
               style={{ width: `${prototypePercent}%` }}
             />
           </div>
-          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+          <p className="text-[11px] text-slate-500 dark:text-[#9AAEC5]">
             Includes ephemeral M0–M5 web prototype features; does not imply production PostgreSQL or native OS execution readiness.
           </p>
         </div>
 
-        <div className="bg-white dark:bg-[#0D1322] border border-slate-200 dark:border-slate-800 rounded-lg p-4 space-y-2">
+        <div className="bg-white dark:bg-[#101A29]/85 border border-slate-200 dark:border-[rgba(142,185,221,0.16)] rounded-xl p-4 space-y-2">
           <div className="flex items-center justify-between text-xs">
             <span className="font-medium text-slate-800 dark:text-slate-200">
               Automated Security-Verified Modules
@@ -214,7 +214,7 @@ export function CapabilityCoverageView() {
               style={{ width: `${verifiedPercent}%` }}
             />
           </div>
-          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+          <p className="text-[11px] text-slate-500 dark:text-[#9AAEC5]">
             Counted as Verified only when backed by automated security regression assertions in tests/security.test.ts.
           </p>
         </div>
@@ -226,7 +226,7 @@ export function CapabilityCoverageView() {
           <div
             role="tablist"
             aria-label="Filter capabilities by mode"
-            className="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg"
+            className="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-[rgba(142,185,221,0.16)] rounded-xl"
           >
             {MODES.map((mode) => (
               <button
@@ -238,7 +238,7 @@ export function CapabilityCoverageView() {
                 className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   modeFilter === mode
                     ? 'bg-white dark:bg-indigo-600 text-slate-900 dark:text-white shadow-xs'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+                    : 'text-slate-600 dark:text-[#9AAEC5] hover:text-slate-900 dark:hover:text-slate-100'
                 }`}
               >
                 {mode}
@@ -254,18 +254,18 @@ export function CapabilityCoverageView() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search capabilities, IDs, evidence..."
               aria-label="Search Sārathi capabilities"
-              className="w-full pl-9 pr-3 py-1.5 text-sm bg-white dark:bg-[#0D1322] text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-md focus:outline-none focus:border-indigo-600 dark:focus:border-cyan-500"
+              className="w-full pl-9 pr-3 py-1.5 text-sm bg-white dark:bg-[#101A29]/85 text-slate-900 dark:text-[#F2F6FC] border border-slate-200 dark:border-slate-700 rounded-md focus:outline-none focus:border-indigo-600 dark:focus:border-cyan-500"
             />
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <label className="text-xs text-slate-600 dark:text-slate-400 flex items-center gap-2">
+          <label className="text-xs text-slate-600 dark:text-[#9AAEC5] flex items-center gap-2">
             <span>Category</span>
             <select
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value as 'All' | CapabilityCategory)}
-              className="bg-white dark:bg-[#0D1322] border border-slate-200 dark:border-slate-700 rounded-md px-2.5 py-1.5 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-indigo-600 dark:focus:border-cyan-500"
+              className="bg-white dark:bg-[#101A29]/85 border border-slate-200 dark:border-slate-700 rounded-md px-2.5 py-1.5 text-xs text-slate-900 dark:text-[#F2F6FC] focus:outline-none focus:border-indigo-600 dark:focus:border-cyan-500"
             >
               {CATEGORIES.map((c) => (
                 <option key={c} value={c}>
@@ -275,12 +275,12 @@ export function CapabilityCoverageView() {
             </select>
           </label>
 
-          <label className="text-xs text-slate-600 dark:text-slate-400 flex items-center gap-2">
+          <label className="text-xs text-slate-600 dark:text-[#9AAEC5] flex items-center gap-2">
             <span>Platform</span>
             <select
               value={platformFilter}
               onChange={(e) => setPlatformFilter(e.target.value)}
-              className="bg-white dark:bg-[#0D1322] border border-slate-200 dark:border-slate-700 rounded-md px-2.5 py-1.5 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-indigo-600 dark:focus:border-cyan-500"
+              className="bg-white dark:bg-[#101A29]/85 border border-slate-200 dark:border-slate-700 rounded-md px-2.5 py-1.5 text-xs text-slate-900 dark:text-[#F2F6FC] focus:outline-none focus:border-indigo-600 dark:focus:border-cyan-500"
             >
               {PLATFORMS.map((p) => (
                 <option key={p} value={p}>
@@ -290,12 +290,12 @@ export function CapabilityCoverageView() {
             </select>
           </label>
 
-          <label className="text-xs text-slate-600 dark:text-slate-400 flex items-center gap-2">
+          <label className="text-xs text-slate-600 dark:text-[#9AAEC5] flex items-center gap-2">
             <span>Status</span>
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as 'All' | CapabilityStatus)}
-              className="bg-white dark:bg-[#0D1322] border border-slate-200 dark:border-slate-700 rounded-md px-2.5 py-1.5 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-indigo-600 dark:focus:border-cyan-500"
+              className="bg-white dark:bg-[#101A29]/85 border border-slate-200 dark:border-slate-700 rounded-md px-2.5 py-1.5 text-xs text-slate-900 dark:text-[#F2F6FC] focus:outline-none focus:border-indigo-600 dark:focus:border-cyan-500"
             >
               {STATUS_FILTERS.map((s) => (
                 <option key={s} value={s}>
@@ -305,12 +305,12 @@ export function CapabilityCoverageView() {
             </select>
           </label>
 
-          <label className="text-xs text-slate-600 dark:text-slate-400 flex items-center gap-2">
+          <label className="text-xs text-slate-600 dark:text-[#9AAEC5] flex items-center gap-2">
             <span>Priority</span>
             <select
               value={priorityFilter}
               onChange={(e) => setPriorityFilter(e.target.value as 'All' | CapabilityPriority)}
-              className="bg-white dark:bg-[#0D1322] border border-slate-200 dark:border-slate-700 rounded-md px-2.5 py-1.5 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-indigo-600 dark:focus:border-cyan-500"
+              className="bg-white dark:bg-[#101A29]/85 border border-slate-200 dark:border-slate-700 rounded-md px-2.5 py-1.5 text-xs text-slate-900 dark:text-[#F2F6FC] focus:outline-none focus:border-indigo-600 dark:focus:border-cyan-500"
             >
               {PRIORITY_FILTERS.map((p) => (
                 <option key={p} value={p}>
@@ -334,11 +334,11 @@ export function CapabilityCoverageView() {
       </section>
 
       {/* Capability Coverage Table */}
-      <section className="bg-white dark:bg-[#0D1322] border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden">
+      <section className="bg-white dark:bg-[#101A29]/85 border border-slate-200 dark:border-[rgba(142,185,221,0.16)] rounded-xl overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#090F1D] text-xs font-medium text-slate-600 dark:text-slate-400">
+              <tr className="border-b border-slate-200 dark:border-[rgba(142,185,221,0.16)] bg-slate-50 dark:bg-[#0A111D] text-xs font-medium text-slate-600 dark:text-[#9AAEC5]">
                 <th className="py-3 px-4 w-10" />
                 <th className="py-3 px-4 w-24">ID</th>
                 <th className="py-3 px-4 w-48">Category</th>
@@ -348,10 +348,10 @@ export function CapabilityCoverageView() {
                 <th className="py-3 px-4 w-28">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200 dark:divide-slate-800 text-xs sm:text-sm">
+            <tbody className="divide-y divide-slate-200 dark:divide-[rgba(142,185,221,0.14)] text-xs sm:text-sm">
               {filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="py-10 px-4 text-center text-slate-500 dark:text-slate-400">
+                  <td colSpan={7} className="py-10 px-4 text-center text-slate-500 dark:text-[#9AAEC5]">
                     No capabilities match the current filters.
                   </td>
                 </tr>
@@ -374,10 +374,10 @@ export function CapabilityCoverageView() {
                         <td className="py-3 px-4 font-mono tabular-nums text-xs font-medium text-slate-700 dark:text-slate-300">
                           {entry.id}
                         </td>
-                        <td className="py-3 px-4 text-xs text-slate-600 dark:text-slate-400">
+                        <td className="py-3 px-4 text-xs text-slate-600 dark:text-[#9AAEC5]">
                           {entry.category}
                         </td>
-                        <td className="py-3 px-4 font-medium text-slate-900 dark:text-slate-100">
+                        <td className="py-3 px-4 font-medium text-slate-900 dark:text-[#F2F6FC]">
                           {entry.title}
                         </td>
                         <td className="py-3 px-4 text-xs text-slate-700 dark:text-slate-300">
@@ -395,14 +395,14 @@ export function CapabilityCoverageView() {
                         </td>
                       </tr>
                       {isExpanded && (
-                        <tr className="bg-slate-50/60 dark:bg-[#090E1B]">
+                        <tr className="bg-slate-50/60 dark:bg-[#0A111D]/70">
                           <td colSpan={7} className="px-6 py-4">
                             <dl className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3 text-xs">
                               <div className="md:col-span-2">
                                 <dt className="font-semibold text-slate-800 dark:text-slate-200">
                                   Capability Scope
                                 </dt>
-                                <dd className="text-slate-600 dark:text-slate-400 mt-0.5 leading-relaxed">
+                                <dd className="text-slate-600 dark:text-[#9AAEC5] mt-0.5 leading-relaxed">
                                   {entry.description}
                                 </dd>
                               </div>
@@ -410,7 +410,7 @@ export function CapabilityCoverageView() {
                                 <dt className="font-semibold text-slate-800 dark:text-slate-200">
                                   Target & Prototype Platforms
                                 </dt>
-                                <dd className="text-slate-600 dark:text-slate-400 mt-0.5 leading-relaxed">
+                                <dd className="text-slate-600 dark:text-[#9AAEC5] mt-0.5 leading-relaxed">
                                   {entry.platforms.join(' · ')}
                                 </dd>
                               </div>
@@ -418,7 +418,7 @@ export function CapabilityCoverageView() {
                                 <dt className="font-semibold text-slate-800 dark:text-slate-200">
                                   Dependencies
                                 </dt>
-                                <dd className="text-slate-600 dark:text-slate-400 mt-0.5 leading-relaxed">
+                                <dd className="text-slate-600 dark:text-[#9AAEC5] mt-0.5 leading-relaxed">
                                   {entry.dependencies}
                                 </dd>
                               </div>
@@ -426,7 +426,7 @@ export function CapabilityCoverageView() {
                                 <dt className="font-semibold text-slate-800 dark:text-slate-200">
                                   Security & Safeguard Requirements
                                 </dt>
-                                <dd className="text-slate-600 dark:text-slate-400 mt-0.5 leading-relaxed">
+                                <dd className="text-slate-600 dark:text-[#9AAEC5] mt-0.5 leading-relaxed">
                                   {entry.securityRequirements}
                                 </dd>
                               </div>
@@ -434,7 +434,7 @@ export function CapabilityCoverageView() {
                                 <dt className="font-semibold text-slate-800 dark:text-slate-200">
                                   Acceptance Criteria
                                 </dt>
-                                <dd className="text-slate-600 dark:text-slate-400 mt-0.5 leading-relaxed">
+                                <dd className="text-slate-600 dark:text-[#9AAEC5] mt-0.5 leading-relaxed">
                                   {entry.acceptanceCriteria}
                                 </dd>
                               </div>
@@ -450,7 +450,7 @@ export function CapabilityCoverageView() {
                                 <dt className="font-semibold text-slate-800 dark:text-slate-200">
                                   Boundary Notes
                                 </dt>
-                                <dd className="text-slate-600 dark:text-slate-400 mt-0.5 leading-relaxed">
+                                <dd className="text-slate-600 dark:text-[#9AAEC5] mt-0.5 leading-relaxed">
                                   {entry.notes}
                                 </dd>
                               </div>

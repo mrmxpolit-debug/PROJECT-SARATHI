@@ -4,8 +4,11 @@ import {
   Command,
   Compass,
   Layers,
+  LayoutGrid,
+  Maximize2,
   Menu,
   MessageSquare,
+  Minimize2,
   Moon,
   PanelLeftClose,
   PanelLeftOpen,
@@ -39,6 +42,11 @@ const GovernanceView = lazy(() =>
 const RoadmapView = lazy(() =>
   import('./components/RoadmapView').then((m) => ({
     default: m.RoadmapView,
+  })),
+);
+const GoogleWorkspaceView = lazy(() =>
+  import('./components/GoogleWorkspaceView').then((m) => ({
+    default: m.GoogleWorkspaceView,
   })),
 );
 import type {
@@ -85,6 +93,12 @@ const NAV_ITEMS: Array<{
   { id: 'gate0', label: 'Gate 0 & Docs', breadcrumb: 'Governance / Gate 0 & Docs', icon: ClipboardCheck },
   { id: 'roadmap', label: 'Roadmap', breadcrumb: 'Planning / Roadmap', icon: Compass },
   { id: 'governance', label: 'Privacy & Controls', breadcrumb: 'Security / Privacy & Controls', icon: Shield },
+  {
+    id: 'integrations',
+    label: 'Google Apps',
+    breadcrumb: 'Integrations / Drive · Sheets · Gmail · Calendar · Tasks · Meet · Contacts',
+    icon: LayoutGrid,
+  },
 ];
 
 function formatClockTime(): string {
@@ -112,7 +126,8 @@ export function App() {
   const [activeMode, setActiveMode] = useState<SarathiMode>('companion');
   const [persona, setPersona] = useState<CompanionPersona>('calm');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(true);
+  const [focusView, setFocusView] = useState(false);
   const [contextPanelOpen, setContextPanelOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
@@ -143,6 +158,8 @@ export function App() {
   const [errorState, setErrorState] = useState<{ message: string; code?: string } | null>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
   const chatRequestIdRef = useRef(0);
+  const mobileMenuBtnRef = useRef<HTMLButtonElement | null>(null);
+  const contextRailBtnRef = useRef<HTMLButtonElement | null>(null);
 
   // Ephemeral session bearer token kept strictly in JS memory (never localStorage)
   const sessionTokenRef = useRef<string | null>(null);
@@ -209,7 +226,7 @@ export function App() {
         setPaletteOpen((prev) => !prev);
         return;
       }
-      if (e.key >= '1' && e.key <= '5') {
+      if (e.key >= '1' && e.key <= '6') {
         const target = NAV_ITEMS[Number(e.key) - 1];
         if (target) {
           e.preventDefault();
@@ -221,6 +238,30 @@ export function App() {
     window.addEventListener('keydown', handleGlobalKeyDown);
     return () => window.removeEventListener('keydown', handleGlobalKeyDown);
   }, []);
+
+  useEffect(() => {
+    function handleDrawerEscape(e: KeyboardEvent) {
+      if (e.key !== 'Escape' || paletteOpen) return;
+      if (mobileMenuOpen) {
+        e.preventDefault();
+        setMobileMenuOpen(false);
+        mobileMenuBtnRef.current?.focus();
+        return;
+      }
+      if (contextPanelOpen && typeof window !== 'undefined' && window.innerWidth < 768) {
+        e.preventDefault();
+        setContextPanelOpen(false);
+        contextRailBtnRef.current?.focus();
+        return;
+      }
+      if (focusView) {
+        e.preventDefault();
+        setFocusView(false);
+      }
+    }
+    window.addEventListener('keydown', handleDrawerEscape);
+    return () => window.removeEventListener('keydown', handleDrawerEscape);
+  }, [mobileMenuOpen, contextPanelOpen, paletteOpen, focusView]);
 
   const syncPermissionsFromServer = useCallback((serverMap: Record<string, boolean>) => {
     setPermissions((prev) =>
@@ -925,204 +966,477 @@ export function App() {
           : 'idle';
 
   const pinnedMemories = memoryNotes.filter((n) => n.pinned);
+  const voicePermGranted =
+    permissions.find((p) => p.id === 'voice-microphone')?.granted ?? false;
 
-  return (
-    <div className="min-h-screen flex bg-slate-50 dark:bg-[#070B14] text-slate-900 dark:text-slate-100 transition-colors">
-      {/* Desktop Sidebar (Collapsible) */}
-      <aside
-        className={`hidden lg:flex lg:flex-col lg:shrink-0 bg-white dark:bg-[#0B1120] border-r border-slate-200 dark:border-slate-800/80 transition-all duration-200 ${
-          sidebarCollapsed ? 'lg:w-[68px]' : 'lg:w-64'
-        }`}
-      >
-        <div
-          className={`h-16 flex items-center border-b border-slate-200 dark:border-slate-800/80 ${
-            sidebarCollapsed ? 'justify-center px-2' : 'justify-between px-4'
-          }`}
-        >
-          <div className="flex items-center gap-3 min-w-0">
-            <SarathiEmblem className="w-6 h-6 shrink-0" state={orbState} />
-            {!sidebarCollapsed && (
-              <span className="font-display font-semibold text-base tracking-tight text-slate-900 dark:text-slate-100 whitespace-nowrap shrink-0">
-                PROJECT SĀRATHI
-              </span>
-            )}
-          </div>
-          {!sidebarCollapsed && (
-            <button
-              type="button"
-              onClick={() => setSidebarCollapsed(true)}
-              aria-label="Collapse navigation sidebar"
-              title="Collapse sidebar"
-              className="p-1.5 text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 rounded-md cursor-pointer"
+  const providerSummaryShort =
+    health === null
+      ? 'Checking provider'
+      : health.aiConfigured
+        ? 'Provider ready'
+        : 'Provider unconfigured';
+
+  const contextRailBody = (
+    <>
+      <div className="flex items-start justify-between gap-2 border-b border-slate-200/80 dark:border-[rgba(142,185,221,0.16)] pb-3.5">
+        <div className="min-w-0 space-y-1">
+          <h2 className="text-[11px] font-semibold uppercase tracking-[0.1em] text-slate-500 dark:text-[#9AAEC5]">
+            Intelligence Inspector
+          </h2>
+          <p className="text-[11.5px] font-medium text-slate-700 dark:text-[#F2F6FC] leading-snug">
+            Prototype · Ephemeral session ·{' '}
+            <span
+              className={
+                health === null
+                  ? 'text-slate-500 dark:text-[#9AAEC5]'
+                  : health.aiConfigured
+                    ? 'text-emerald-700 dark:text-[#35D49A]'
+                    : 'text-amber-700 dark:text-[#F7BC65]'
+              }
             >
-              <PanelLeftClose className="w-4 h-4" />
-            </button>
+              {providerSummaryShort}
+            </span>
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => {
+            setContextPanelOpen(false);
+            contextRailBtnRef.current?.focus();
+          }}
+          aria-label="Close contextual rail"
+          className="p-1.5 rounded-lg text-slate-400 hover:text-slate-900 dark:hover:text-[#F2F6FC] hover:bg-slate-100 dark:hover:bg-[#152236] transition-colors shrink-0 cursor-pointer"
+        >
+          <X className="w-4 h-4" />
+        </button>
+      </div>
+
+      <details open className="group text-xs">
+        <summary className="list-none flex items-center justify-between gap-2 font-semibold text-slate-900 dark:text-[#F2F6FC] cursor-pointer select-none py-0.5">
+          <span>Session &amp; Core State</span>
+          <span className="font-mono text-[10px] text-[var(--sarathi-mode-accent)] capitalize">
+            {activeMode}
+          </span>
+        </summary>
+        <dl className="mt-2.5 space-y-2 text-[11px]">
+          <div className="flex items-center justify-between gap-2">
+            <dt className="text-slate-500 dark:text-[#9AAEC5]">Active Mode</dt>
+            <dd className="font-medium capitalize text-[var(--sarathi-mode-accent)]">
+              {activeMode}
+            </dd>
+          </div>
+          {activeMode === 'companion' && (
+            <div className="flex items-center justify-between gap-2">
+              <dt className="text-slate-500 dark:text-[#9AAEC5]">Response Tone</dt>
+              <dd className="font-medium capitalize text-slate-800 dark:text-[#F2F6FC]">
+                {persona}
+              </dd>
+            </div>
+          )}
+          <div className="flex items-center justify-between gap-2">
+            <dt className="text-slate-500 dark:text-[#9AAEC5]">Core State</dt>
+            <dd className="font-mono text-slate-700 dark:text-[#DCE6F3]">{orbState}</dd>
+          </div>
+          <div className="flex items-center justify-between gap-2">
+            <dt className="text-slate-500 dark:text-[#9AAEC5]">Session Lifetime</dt>
+            <dd className="text-slate-700 dark:text-[#DCE6F3]">Ephemeral RAM</dd>
+          </div>
+          <div className="flex items-center justify-between gap-2">
+            <dt className="text-slate-500 dark:text-[#9AAEC5]">Provider</dt>
+            <dd
+              className={`font-medium ${
+                health === null
+                  ? 'text-slate-500 dark:text-[#9AAEC5]'
+                  : health.aiConfigured
+                    ? 'text-emerald-700 dark:text-[#35D49A]'
+                    : 'text-amber-700 dark:text-[#F7BC65]'
+              }`}
+            >
+              {health === null
+                ? 'Checking...'
+                : health.aiConfigured
+                  ? health.model || 'Cloud AI ready'
+                  : 'Secret not configured'}
+            </dd>
+          </div>
+          <div className="flex items-center justify-between gap-2">
+            <dt className="text-slate-500 dark:text-[#9AAEC5]">Microphone Policy</dt>
+            <dd
+              className={`font-medium ${
+                voicePermGranted
+                  ? 'text-emerald-700 dark:text-[#35D49A]'
+                  : 'text-amber-700 dark:text-[#F7BC65]'
+              }`}
+            >
+              {voicePermGranted ? 'Allowed' : 'Revoked'}
+            </dd>
+          </div>
+        </dl>
+      </details>
+
+      <details open className="group text-xs pt-3.5 border-t border-slate-200/80 dark:border-[rgba(142,185,221,0.14)]">
+        <summary className="list-none flex items-center justify-between gap-2 font-semibold text-slate-900 dark:text-[#F2F6FC] cursor-pointer select-none py-0.5">
+          <span>Server Permissions</span>
+          <span className="font-mono text-[10px] text-slate-500 dark:text-[#9AAEC5]">
+            {permissions.filter((p) => p.granted).length}/{permissions.length}
+          </span>
+        </summary>
+        <div className="mt-2.5 space-y-2.5">
+          <ul className="space-y-1.5 text-[11px]">
+            {permissions.map((p) => (
+              <li key={p.id} className="flex items-center justify-between gap-2">
+                <span className="text-slate-600 dark:text-[#9AAEC5] truncate">{p.label}</span>
+                <span
+                  className={`font-medium shrink-0 ${
+                    p.id === 'workspace-actions'
+                      ? 'text-rose-700 dark:text-[#FC7185]'
+                      : p.granted
+                        ? 'text-emerald-700 dark:text-[#35D49A]'
+                        : 'text-slate-500 dark:text-[#9AAEC5]'
+                  }`}
+                >
+                  {p.id === 'workspace-actions'
+                    ? 'Blocked'
+                    : p.granted
+                      ? 'Granted'
+                      : 'Revoked'}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <button
+            type="button"
+            onClick={() => {
+              setActiveView('governance');
+              if (typeof window !== 'undefined' && window.innerWidth < 768) {
+                setContextPanelOpen(false);
+              }
+            }}
+            className="text-[11px] font-medium text-[var(--sarathi-mode-accent)] hover:underline cursor-pointer"
+          >
+            Manage in Privacy &amp; Controls →
+          </button>
+        </div>
+      </details>
+
+      <details open className="group text-xs pt-3.5 border-t border-slate-200/80 dark:border-[rgba(142,185,221,0.14)]">
+        <summary className="list-none flex items-center justify-between gap-2 font-semibold text-slate-900 dark:text-[#F2F6FC] cursor-pointer select-none py-0.5">
+          <span>Session Memory</span>
+          <span className="font-mono text-[10px] text-slate-500 dark:text-[#9AAEC5]">
+            {memoryPaused ? 'Paused' : `${pinnedMemories.length}/${memoryNotes.length}`}
+          </span>
+        </summary>
+        <div className="mt-2 space-y-2">
+          <p className="text-[11px] text-slate-500 dark:text-[#9AAEC5] leading-relaxed">
+            Ephemeral notes kept in browser memory only. Cleared on refresh or new session.
+          </p>
+          {memoryNotes.length === 0 ? (
+            <p className="text-[11px] text-slate-500 dark:text-[#9AAEC5]">
+              No session notes added yet.
+            </p>
+          ) : (
+            <ul className="space-y-1.5">
+              {(pinnedMemories.length > 0 ? pinnedMemories : memoryNotes.slice(0, 3)).map(
+                (note) => (
+                  <li
+                    key={note.id}
+                    className={`p-2.5 rounded-xl bg-slate-50/90 dark:bg-[#0A111D]/80 border border-slate-200/80 dark:border-[rgba(142,185,221,0.14)] ${
+                      memoryPaused ? 'opacity-60 line-through' : ''
+                    }`}
+                  >
+                    <div className="text-[10px] font-mono text-[var(--sarathi-mode-accent)]">
+                      {note.category}
+                    </div>
+                    <div className="text-slate-800 dark:text-[#F2F6FC] mt-0.5">{note.label}</div>
+                  </li>
+                ),
+              )}
+            </ul>
           )}
         </div>
+      </details>
 
-        <nav className="flex-1 p-3 space-y-1" aria-label="Workspace navigation">
-          {NAV_ITEMS.map((item, idx) => {
-            const Icon = item.icon;
-            const isActive = activeView === item.id;
-            const shortcutHint = `⌘${idx + 1}`;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setActiveView(item.id)}
-                title={sidebarCollapsed ? `${item.label} (${shortcutHint})` : `${item.label} (${shortcutHint})`}
-                aria-label={sidebarCollapsed ? `${item.label} (${shortcutHint})` : undefined}
-                aria-keyshortcuts={`Meta+${idx + 1} Control+${idx + 1}`}
-                className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 text-sm font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  sidebarCollapsed ? 'justify-center px-2' : ''
-                } ${
-                  isActive
-                    ? 'bg-indigo-50 text-indigo-950 dark:bg-indigo-500/15 dark:text-indigo-200'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/60 dark:hover:text-slate-100'
-                }`}
-              >
-                <span className="flex items-center gap-3 min-w-0">
-                  <Icon
-                    className={`w-4 h-4 shrink-0 ${
-                      isActive
-                        ? 'text-indigo-800 dark:text-cyan-400'
-                        : 'text-slate-500 dark:text-slate-400'
-                    }`}
-                  />
-                  {!sidebarCollapsed && <span className="truncate">{item.label}</span>}
-                </span>
-                {!sidebarCollapsed && (
-                  <kbd className="font-mono text-[10px] text-slate-400 dark:text-slate-500 shrink-0">
-                    {shortcutHint}
-                  </kbd>
-                )}
-              </button>
-            );
-          })}
-        </nav>
-
-        <div className="p-3 border-t border-slate-200 dark:border-slate-800/80 space-y-3">
-          {sidebarCollapsed ? (
-            <div className="flex flex-col items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setSidebarCollapsed(false)}
-                aria-label="Expand navigation sidebar"
-                title="Expand sidebar"
-                className="p-2 text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-900/90 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-lg cursor-pointer"
-              >
-                <PanelLeftOpen className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setPaletteOpen(true)}
-                aria-label="Open command palette"
-                title="Command Palette (⌘K)"
-                className="p-2 text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-900/90 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-lg cursor-pointer"
-              >
-                <Command className="w-4 h-4 text-slate-500 dark:text-cyan-400" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
-                aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-                title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-                className="p-2 text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-900/90 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-lg cursor-pointer"
-              >
-                {theme === 'dark' ? (
-                  <Sun className="w-4 h-4 text-amber-300" />
-                ) : (
-                  <Moon className="w-4 h-4 text-indigo-700" />
-                )}
-              </button>
-              <AccentThemeSelector
-                accentTheme={accentTheme}
-                onChangeAccentTheme={setAccentTheme}
-                align="left"
-                orientation="column"
-              />
+      <details className="group text-xs pt-3.5 border-t border-slate-200/80 dark:border-[rgba(142,185,221,0.14)]">
+        <summary className="list-none flex items-center justify-between gap-2 font-semibold text-slate-900 dark:text-[#F2F6FC] cursor-pointer select-none py-0.5">
+          <span>Security &amp; Prototype Bounds</span>
+          <span className="font-mono text-[10px] text-slate-500 dark:text-[#9AAEC5] group-open:hidden">
+            Expand
+          </span>
+          <span className="font-mono text-[10px] text-slate-500 dark:text-[#9AAEC5] hidden group-open:inline">
+            Hide
+          </span>
+        </summary>
+        <div className="mt-2.5 space-y-2.5 text-[11px] text-slate-600 dark:text-[#9AAEC5] leading-relaxed">
+          <p>{getModeBoundaryLabel(activeMode)}</p>
+          <div className="p-2.5 rounded-xl bg-slate-50/90 dark:bg-[#0A111D]/80 border border-slate-200/80 dark:border-[rgba(142,185,221,0.14)] space-y-1">
+            <div className="font-semibold text-slate-800 dark:text-[#F2F6FC]">
+              Synthetic Test Data Only
             </div>
+            <p>
+              M0–M5 web prototype. Avoid personal, confidential, or production credentials in
+              prompts. External device and workspace execution remains blocked.
+            </p>
+          </div>
+        </div>
+      </details>
+
+      <details className="group text-xs pt-3.5 border-t border-slate-200/80 dark:border-[rgba(142,185,221,0.14)]">
+        <summary className="list-none flex items-center justify-between gap-2 font-semibold text-slate-900 dark:text-[#F2F6FC] cursor-pointer select-none py-0.5">
+          <span>Recent Policy Audit</span>
+          <span className="font-mono text-[10px] text-slate-500 dark:text-[#9AAEC5]">
+            {auditEntries.length}
+          </span>
+        </summary>
+        <div className="mt-2.5">
+          {auditEntries.length === 0 ? (
+            <p className="text-[11px] text-slate-500 dark:text-[#9AAEC5]">
+              No policy events in this session yet.
+            </p>
           ) : (
-            <>
-              <div className="space-y-2">
+            <ul className="space-y-2">
+              {auditEntries.slice(0, 6).map((entry) => (
+                <li key={entry.id} className="space-y-0.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-medium text-slate-800 dark:text-[#F2F6FC] truncate">
+                      {entry.action}
+                    </span>
+                    <span className="font-mono text-[10px] text-slate-500 dark:text-[#9AAEC5] shrink-0">
+                      {entry.outcome}
+                    </span>
+                  </div>
+                  <div className="text-[11px] text-slate-500 dark:text-[#9AAEC5] truncate">
+                    {entry.detail}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </details>
+    </>
+  );
+
+  return (
+    <div
+      data-mode={activeMode}
+      className="min-h-[100dvh] lg:h-screen lg:overflow-hidden flex bg-[#F3F6FA] dark:bg-[#05070E] text-slate-900 dark:text-[#F2F6FC] transition-colors"
+    >
+      {/* Zone A: Floating Navigation Dock (Desktop, 72px collapsed default / 232px expanded) */}
+      {!focusView && (
+        <aside
+          aria-label="Primary workspace dock"
+          className={`hidden lg:flex lg:flex-col lg:shrink-0 my-3 ml-3 rounded-2xl sarathi-glass border border-slate-200/80 dark:border-[rgba(142,185,221,0.16)] shadow-sm dark:shadow-[0_18px_44px_rgba(0,0,0,0.42)] transition-[width] duration-200 ease-out ${
+            sidebarCollapsed ? 'lg:w-[72px]' : 'lg:w-[232px]'
+          }`}
+        >
+          <div
+            className={`h-14 flex items-center border-b border-slate-200/70 dark:border-[rgba(142,185,221,0.14)] ${
+              sidebarCollapsed ? 'justify-center px-2' : 'justify-between px-3.5'
+            }`}
+          >
+            <div className="flex items-center gap-2.5 min-w-0">
+              <SarathiEmblem className="w-6 h-6 shrink-0" state={orbState} />
+              {!sidebarCollapsed && (
+                <span className="font-display font-semibold text-[14px] tracking-tight text-slate-900 dark:text-[#F2F6FC] whitespace-nowrap shrink-0">
+                  SĀRATHI
+                </span>
+              )}
+            </div>
+            {!sidebarCollapsed && (
+              <button
+                type="button"
+                onClick={() => setSidebarCollapsed(true)}
+                aria-label="Collapse navigation dock"
+                title="Collapse dock"
+                className="p-1.5 text-slate-400 hover:text-slate-900 dark:hover:text-[#F2F6FC] hover:bg-slate-100 dark:hover:bg-[#152236] rounded-lg transition-colors cursor-pointer"
+              >
+                <PanelLeftClose className="w-4 h-4" />
+              </button>
+            )}
+          </div>
+
+          <nav className="flex-1 p-2.5 space-y-1 overflow-y-auto" aria-label="Workspace navigation">
+            {NAV_ITEMS.map((item, idx) => {
+              const Icon = item.icon;
+              const isActive = activeView === item.id;
+              const shortcutHint = `⌘${idx + 1}`;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setActiveView(item.id)}
+                  title={`${item.label} (${shortcutHint})`}
+                  aria-label={sidebarCollapsed ? `${item.label} (${shortcutHint})` : undefined}
+                  aria-current={isActive ? 'page' : undefined}
+                  aria-keyshortcuts={`Meta+${idx + 1} Control+${idx + 1}`}
+                  className={`relative w-full flex items-center gap-2 px-3 py-2.5 text-[13px] font-medium rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    sidebarCollapsed ? 'justify-center px-2' : 'justify-between'
+                  } ${
+                    isActive
+                      ? 'bg-[var(--sarathi-mode-soft)] text-slate-900 dark:text-[#F2F6FC] ring-1 ring-inset ring-[var(--sarathi-mode-border)]'
+                      : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 dark:text-[#9AAEC5] dark:hover:bg-[#152236]/80 dark:hover:text-[#F2F6FC]'
+                  }`}
+                >
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute left-1 top-1/2 -translate-y-1/2 w-[3px] h-4 rounded-full bg-[var(--sarathi-mode-accent)]"
+                    />
+                  )}
+                  <span className="flex items-center gap-2.5 min-w-0">
+                    <Icon
+                      className={`w-[17px] h-[17px] shrink-0 ${
+                        isActive
+                          ? 'text-[var(--sarathi-mode-accent)]'
+                          : 'text-slate-500 dark:text-[#9AAEC5]'
+                      }`}
+                    />
+                    {!sidebarCollapsed && <span className="truncate">{item.label}</span>}
+                  </span>
+                  {!sidebarCollapsed && (
+                    <kbd className="font-mono text-[10px] text-slate-400 dark:text-[#9AAEC5]/70 shrink-0">
+                      {shortcutHint}
+                    </kbd>
+                  )}
+                </button>
+              );
+            })}
+          </nav>
+
+          <div className="p-2.5 border-t border-slate-200/70 dark:border-[rgba(142,185,221,0.14)] space-y-2.5">
+            {sidebarCollapsed ? (
+              <div className="flex flex-col items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setSidebarCollapsed(false)}
+                  aria-label="Expand navigation dock"
+                  title="Expand dock"
+                  className="p-2 text-slate-600 dark:text-[#DCE6F3] bg-slate-100/80 dark:bg-[#101A29] hover:bg-slate-200/80 dark:hover:bg-[#18263C] border border-slate-200/80 dark:border-[rgba(142,185,221,0.16)] rounded-xl transition-colors cursor-pointer"
+                >
+                  <PanelLeftOpen className="w-4 h-4" />
+                </button>
                 <button
                   type="button"
                   onClick={() => setPaletteOpen(true)}
-                  className="w-full inline-flex items-center justify-between gap-2 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-900/90 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-lg transition-colors cursor-pointer"
+                  aria-label="Open command palette"
+                  title="Command Palette (⌘K)"
+                  className="p-2 text-slate-600 dark:text-[#DCE6F3] bg-slate-100/80 dark:bg-[#101A29] hover:bg-slate-200/80 dark:hover:bg-[#18263C] border border-slate-200/80 dark:border-[rgba(142,185,221,0.16)] rounded-xl transition-colors cursor-pointer"
                 >
-                  <span className="inline-flex items-center gap-1.5">
-                    <Command className="w-3.5 h-3.5 text-slate-500 dark:text-cyan-400 shrink-0" />
-                    <span>Commands</span>
-                  </span>
-                  <kbd className="font-mono text-[10px] text-slate-500 dark:text-slate-400 shrink-0">
-                    ⌘K
-                  </kbd>
+                  <Command className="w-4 h-4 text-[var(--sarathi-mode-accent)]" />
                 </button>
-                <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+                  aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+                  title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+                  className="p-2 text-slate-600 dark:text-[#DCE6F3] bg-slate-100/80 dark:bg-[#101A29] hover:bg-slate-200/80 dark:hover:bg-[#18263C] border border-slate-200/80 dark:border-[rgba(142,185,221,0.16)] rounded-xl transition-colors cursor-pointer"
+                >
+                  {theme === 'dark' ? (
+                    <Sun className="w-4 h-4 text-[#F7BC65]" />
+                  ) : (
+                    <Moon className="w-4 h-4 text-indigo-700" />
+                  )}
+                </button>
+                <AccentThemeSelector
+                  accentTheme={accentTheme}
+                  onChangeAccentTheme={setAccentTheme}
+                  align="left"
+                  orientation="column"
+                />
+              </div>
+            ) : (
+              <>
+                <div className="space-y-2">
                   <button
                     type="button"
-                    onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
-                    aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-                    title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-                    className="flex-1 min-w-0 inline-flex items-center justify-center gap-1.5 px-2.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-900/90 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-lg transition-colors cursor-pointer"
+                    onClick={() => setPaletteOpen(true)}
+                    className="w-full inline-flex items-center justify-between gap-2 px-3 py-2 text-xs font-medium text-slate-700 dark:text-[#DCE6F3] bg-slate-100/80 dark:bg-[#101A29] hover:bg-slate-200/80 dark:hover:bg-[#18263C] border border-slate-200/80 dark:border-[rgba(142,185,221,0.16)] rounded-xl transition-colors cursor-pointer"
                   >
-                    {theme === 'dark' ? (
-                      <>
-                        <Sun className="w-3.5 h-3.5 text-amber-300 shrink-0" />
-                        <span className="truncate">Light</span>
-                      </>
-                    ) : (
-                      <>
-                        <Moon className="w-3.5 h-3.5 text-indigo-700 shrink-0" />
-                        <span className="truncate">Dark</span>
-                      </>
-                    )}
+                    <span className="inline-flex items-center gap-1.5">
+                      <Command className="w-3.5 h-3.5 text-[var(--sarathi-mode-accent)] shrink-0" />
+                      <span>Commands</span>
+                    </span>
+                    <kbd className="font-mono text-[10px] text-slate-500 dark:text-[#9AAEC5] shrink-0">
+                      ⌘K
+                    </kbd>
                   </button>
-                  <AccentThemeSelector
-                    accentTheme={accentTheme}
-                    onChangeAccentTheme={setAccentTheme}
-                    align="right"
-                    orientation="row"
-                  />
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+                      aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+                      title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+                      className="flex-1 min-w-0 inline-flex items-center justify-center gap-1.5 px-2.5 py-2 text-xs font-medium text-slate-700 dark:text-[#DCE6F3] bg-slate-100/80 dark:bg-[#101A29] hover:bg-slate-200/80 dark:hover:bg-[#18263C] border border-slate-200/80 dark:border-[rgba(142,185,221,0.16)] rounded-xl transition-colors cursor-pointer"
+                    >
+                      {theme === 'dark' ? (
+                        <>
+                          <Sun className="w-3.5 h-3.5 text-[#F7BC65] shrink-0" />
+                          <span className="truncate">Light</span>
+                        </>
+                      ) : (
+                        <>
+                          <Moon className="w-3.5 h-3.5 text-indigo-700 shrink-0" />
+                          <span className="truncate">Dark</span>
+                        </>
+                      )}
+                    </button>
+                    <AccentThemeSelector
+                      accentTheme={accentTheme}
+                      onChangeAccentTheme={setAccentTheme}
+                      align="right"
+                      orientation="row"
+                    />
+                  </div>
                 </div>
-              </div>
-              <div className="text-xs text-slate-500 dark:text-slate-400 space-y-1 px-1">
-                <div className="font-medium text-slate-700 dark:text-slate-300">
-                  Your Intelligence. Your World.
+                <div className="text-[11px] text-slate-500 dark:text-[#9AAEC5] space-y-0.5 px-1">
+                  <div className="font-medium text-slate-700 dark:text-[#F2F6FC]">
+                    Your Intelligence. Your World.
+                  </div>
+                  <div>M0–M5 Prototype · Ephemeral</div>
                 </div>
-                <div>M0–M5 Web Prototype · Cloud AI Only</div>
-              </div>
-            </>
-          )}
-        </div>
-      </aside>
+              </>
+            )}
+          </div>
+        </aside>
+      )}
 
-      {/* Mobile Drawer */}
+      {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-40 lg:hidden flex">
+        <div
+          className="fixed inset-0 z-40 lg:hidden flex"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Workspace navigation"
+        >
           <div
-            className="fixed inset-0 bg-slate-950/60"
-            onClick={() => setMobileMenuOpen(false)}
+            className="fixed inset-0 bg-[#05070E]/70 backdrop-blur-[3px]"
+            onClick={() => {
+              setMobileMenuOpen(false);
+              mobileMenuBtnRef.current?.focus();
+            }}
             aria-hidden="true"
           />
-          <aside className="relative z-50 w-64 bg-white dark:bg-[#0B1120] h-full border-r border-slate-200 dark:border-slate-800 flex flex-col">
-            <div className="h-16 px-5 flex items-center justify-between border-b border-slate-200 dark:border-slate-800">
+          <aside className="relative z-50 w-72 max-w-[82vw] bg-white dark:bg-[#0A111D] h-full border-r border-slate-200 dark:border-[rgba(142,185,221,0.16)] flex flex-col">
+            <div className="h-14 px-5 flex items-center justify-between border-b border-slate-200 dark:border-[rgba(142,185,221,0.14)]">
               <div className="flex items-center gap-2.5">
                 <SarathiEmblem className="w-6 h-6 shrink-0" state={orbState} />
-                <span className="font-display font-semibold text-base text-slate-900 dark:text-slate-100 whitespace-nowrap shrink-0">
+                <span className="font-display font-semibold text-[15px] text-slate-900 dark:text-[#F2F6FC] whitespace-nowrap shrink-0">
                   PROJECT SĀRATHI
                 </span>
               </div>
               <button
                 type="button"
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  mobileMenuBtnRef.current?.focus();
+                }}
                 aria-label="Close navigation menu"
-                className="p-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 cursor-pointer"
+                className="p-1.5 rounded-lg text-slate-500 dark:text-[#9AAEC5] hover:text-slate-900 dark:hover:text-[#F2F6FC] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <nav className="flex-1 p-4 space-y-1">
+            <nav className="flex-1 p-4 space-y-1 overflow-y-auto">
               {NAV_ITEMS.map((item) => {
                 const Icon = item.icon;
                 const isActive = activeView === item.id;
@@ -1130,32 +1444,37 @@ export function App() {
                   <button
                     key={item.id}
                     type="button"
+                    aria-current={isActive ? 'page' : undefined}
                     onClick={() => {
                       setActiveView(item.id);
                       setMobileMenuOpen(false);
                     }}
-                    className={`w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    className={`w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       isActive
-                        ? 'bg-indigo-50 text-indigo-950 dark:bg-indigo-500/15 dark:text-indigo-200'
-                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/60 dark:hover:text-slate-100'
+                        ? 'bg-[var(--sarathi-mode-soft)] text-slate-900 dark:text-[#F2F6FC] ring-1 ring-inset ring-[var(--sarathi-mode-border)]'
+                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-[#9AAEC5] dark:hover:bg-[#152236] dark:hover:text-[#F2F6FC]'
                     }`}
                   >
-                    <Icon className="w-4 h-4 shrink-0" />
+                    <Icon
+                      className={`w-4 h-4 shrink-0 ${
+                        isActive ? 'text-[var(--sarathi-mode-accent)]' : ''
+                      }`}
+                    />
                     <span>{item.label}</span>
                   </button>
                 );
               })}
             </nav>
-            <div className="p-4 border-t border-slate-200 dark:border-slate-800 space-y-2">
+            <div className="p-4 border-t border-slate-200 dark:border-[rgba(142,185,221,0.14)] space-y-2">
               <button
                 type="button"
                 onClick={() => {
                   setMobileMenuOpen(false);
                   setPaletteOpen(true);
                 }}
-                className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 dark:text-[#DCE6F3] bg-slate-100 dark:bg-[#101A29] border border-slate-200 dark:border-[rgba(142,185,221,0.16)] rounded-xl cursor-pointer"
               >
-                <Command className="w-3.5 h-3.5" />
+                <Command className="w-3.5 h-3.5 text-[var(--sarathi-mode-accent)]" />
                 <span>Commands</span>
               </button>
               <div className="flex items-center gap-1.5">
@@ -1163,16 +1482,16 @@ export function App() {
                   type="button"
                   onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
                   aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-                  className="flex-1 min-w-0 inline-flex items-center justify-center gap-1.5 px-2.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg cursor-pointer"
+                  className="flex-1 min-w-0 inline-flex items-center justify-center gap-1.5 px-2.5 py-2 text-xs font-medium text-slate-700 dark:text-[#DCE6F3] bg-slate-100 dark:bg-[#101A29] border border-slate-200 dark:border-[rgba(142,185,221,0.16)] rounded-xl cursor-pointer"
                 >
                   {theme === 'dark' ? (
                     <>
-                      <Sun className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+                      <Sun className="w-3.5 h-3.5 text-[#F7BC65] shrink-0" />
                       <span>Light</span>
                     </>
                   ) : (
                     <>
-                      <Moon className="w-3.5 h-3.5 shrink-0" />
+                      <Moon className="w-3.5 h-3.5 text-indigo-700 shrink-0" />
                       <span>Dark</span>
                     </>
                   )}
@@ -1190,54 +1509,132 @@ export function App() {
       )}
 
       {/* Main Content Shell */}
-      <div className="flex-1 flex flex-col min-w-0">
-        <header className="h-16 px-4 sm:px-8 bg-white dark:bg-[#0B1120] border-b border-slate-200 dark:border-slate-800/80 flex items-center justify-between gap-4 shrink-0">
-          <div className="flex items-center gap-3 min-w-0">
+      <div className="flex-1 flex flex-col min-w-0 min-h-0">
+        {/* Zone B: Slim Top Intelligence / Status Bar (~60px) */}
+        <header className="h-[60px] px-4 sm:px-6 flex items-center justify-between gap-3 shrink-0 border-b border-slate-200/75 dark:border-[rgba(142,185,221,0.14)] bg-white/75 dark:bg-[#05070E]/70 backdrop-blur-md">
+          <div className="flex items-center gap-2.5 min-w-0">
             <button
+              ref={mobileMenuBtnRef}
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open navigation menu"
-              className="lg:hidden p-2 -ml-2 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+              className="lg:hidden p-2 -ml-2 rounded-lg text-slate-600 dark:text-[#9AAEC5] hover:text-slate-900 dark:hover:text-[#F2F6FC] cursor-pointer"
             >
               <Menu className="w-5 h-5" />
             </button>
-            <span className="text-sm font-medium text-slate-700 dark:text-slate-300 truncate">
-              {currentNav.breadcrumb}
-            </span>
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="lg:hidden shrink-0">
+                <SarathiEmblem className="w-5 h-5" state={orbState} />
+              </span>
+              <span className="font-display font-semibold text-sm tracking-tight text-slate-900 dark:text-[#F2F6FC] whitespace-nowrap shrink-0">
+                SĀRATHI
+              </span>
+              <span className="hidden sm:inline text-slate-300 dark:text-[rgba(142,185,221,0.28)]" aria-hidden="true">
+                ·
+              </span>
+              <span className="hidden sm:inline text-xs font-medium text-slate-600 dark:text-[#9AAEC5] truncate">
+                {activeView === 'companion' ? (
+                  <>
+                    <span className="capitalize text-[var(--sarathi-mode-accent)]">{activeMode}</span>
+                    {activeMode === 'companion' ? ` / ${persona}` : ''}
+                  </>
+                ) : (
+                  currentNav.label
+                )}
+              </span>
+            </div>
           </div>
 
-          <div className="flex items-center gap-2.5 shrink-0">
-            <button
-              type="button"
-              onClick={() => setContextPanelOpen((prev) => !prev)}
-              aria-pressed={contextPanelOpen}
-              aria-label="Toggle contextual inspector rail"
-              className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                contextPanelOpen
-                  ? 'bg-indigo-50 text-indigo-900 border-indigo-200 dark:bg-indigo-500/15 dark:text-cyan-300 dark:border-indigo-500/40'
-                  : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800'
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+            {/* Single honest provider status (no duplication inside CompanionView) */}
+            <span
+              className={`hidden md:inline text-xs font-medium whitespace-nowrap ${
+                health === null
+                  ? 'text-slate-500 dark:text-[#9AAEC5]'
+                  : health.aiConfigured
+                    ? 'text-emerald-700 dark:text-[#35D49A]'
+                    : 'text-amber-700 dark:text-[#F7BC65]'
               }`}
             >
-              <PanelRight className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Context Rail</span>
+              {health === null
+                ? 'Checking status...'
+                : health.aiConfigured
+                  ? 'Cloud AI ready'
+                  : 'Provider unconfigured'}
+            </span>
+            <span
+              className="hidden md:inline h-3.5 w-px bg-slate-200 dark:bg-[rgba(142,185,221,0.18)]"
+              aria-hidden="true"
+            />
+
+            <button
+              type="button"
+              onClick={() => setFocusView((prev) => !prev)}
+              aria-pressed={focusView}
+              aria-label={focusView ? 'Exit focus view' : 'Enter focus view'}
+              title={focusView ? 'Exit Focus View (Esc)' : 'Focus View — hide dock & inspector'}
+              className={`hidden lg:inline-flex items-center justify-center gap-1.5 p-2 sm:px-2.5 sm:py-1.5 text-xs font-medium rounded-xl border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                focusView
+                  ? 'bg-[var(--sarathi-mode-soft)] text-[var(--sarathi-mode-accent)] border-[var(--sarathi-mode-border)]'
+                  : 'bg-white/70 dark:bg-[#101A29]/80 text-slate-600 dark:text-[#9AAEC5] border-slate-200/80 dark:border-[rgba(142,185,221,0.16)] hover:text-slate-900 dark:hover:text-[#F2F6FC] hover:bg-slate-100 dark:hover:bg-[#18263C]'
+              }`}
+            >
+              {focusView ? (
+                <Minimize2 className="w-3.5 h-3.5" />
+              ) : (
+                <Maximize2 className="w-3.5 h-3.5" />
+              )}
+              <span className="hidden xl:inline">{focusView ? 'Exit Focus' : 'Focus'}</span>
             </button>
 
+            <button
+              ref={contextRailBtnRef}
+              type="button"
+              onClick={() => {
+                if (focusView) setFocusView(false);
+                setContextPanelOpen((prev) => !prev);
+              }}
+              aria-pressed={contextPanelOpen && !focusView}
+              aria-label="Toggle contextual inspector rail"
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-xl border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                contextPanelOpen && !focusView
+                  ? 'bg-[var(--sarathi-mode-soft)] text-slate-900 dark:text-[#F2F6FC] border-[var(--sarathi-mode-border)]'
+                  : 'bg-white/70 dark:bg-[#101A29]/80 text-slate-700 dark:text-[#DCE6F3] border-slate-200/80 dark:border-[rgba(142,185,221,0.16)] hover:bg-slate-100 dark:hover:bg-[#18263C]'
+              }`}
+            >
+              <PanelRight
+                className={`w-3.5 h-3.5 ${
+                  contextPanelOpen && !focusView ? 'text-[var(--sarathi-mode-accent)]' : ''
+                }`}
+              />
+              <span className="hidden sm:inline">Inspector</span>
+            </button>
+
+            {/* Neutral primary action — never styled as destructive red/rose */}
             <button
               type="button"
               onClick={() => {
                 handleClearSession();
                 setActiveView('companion');
               }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-white bg-indigo-700 hover:bg-indigo-600 dark:bg-indigo-600 dark:hover:bg-indigo-500 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-slate-900 hover:bg-slate-800 dark:bg-[#152236] dark:hover:bg-[#1C2C45] dark:text-[#F2F6FC] dark:border dark:border-[rgba(142,185,221,0.22)] rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
-              <span>New Session</span>
+              <span className="hidden sm:inline">New Session</span>
+              <span className="sm:hidden">New</span>
             </button>
           </div>
         </header>
 
+        {/* Zone C + Zone D */}
         <div className="flex-1 flex min-h-0">
-          <main className="flex-1 overflow-y-auto min-w-0">
+          <main
+            className={`flex-1 min-w-0 min-h-0 ${
+              activeView === 'companion'
+                ? 'sarathi-ambient-canvas lg:overflow-hidden overflow-y-auto'
+                : 'overflow-y-auto'
+            }`}
+          >
             {activeView === 'companion' && (
               <CompanionView
                 messages={messages}
@@ -1267,6 +1664,10 @@ export function App() {
                 onTogglePermission={handleTogglePermission}
                 onAuditEvent={appendAudit}
                 onOpenPrivacyControls={() => setActiveView('governance')}
+                onToggleContextPanel={() => {
+                  if (focusView) setFocusView(false);
+                  setContextPanelOpen((prev) => !prev);
+                }}
                 composerDraft={composerDraft}
                 onChangeComposerDraft={setComposerDraft}
                 untrustedLabel={untrustedLabel}
@@ -1297,8 +1698,8 @@ export function App() {
             <Suspense
               fallback={
                 <div className="max-w-6xl mx-auto w-full px-4 sm:px-8 py-10 space-y-4">
-                  <div className="h-6 bg-slate-200 dark:bg-slate-800 rounded w-1/3 animate-pulse" />
-                  <div className="h-32 bg-slate-100 dark:bg-slate-900/70 rounded w-full animate-pulse" />
+                  <div className="h-6 bg-slate-200 dark:bg-[#101A29] rounded-lg w-1/3 animate-pulse" />
+                  <div className="h-32 bg-slate-100 dark:bg-[#101A29]/70 rounded-xl w-full animate-pulse" />
                 </div>
               }
             >
@@ -1322,155 +1723,41 @@ export function App() {
                   auditEntries={auditEntries}
                 />
               )}
+
+              {activeView === 'integrations' && (
+                <GoogleWorkspaceView onAuditEvent={appendAudit} />
+              )}
             </Suspense>
           </main>
 
-          {/* Toggleable Contextual Right-Side Panel */}
-          {contextPanelOpen && (
-            <aside
-              aria-label="Session context and policy inspector"
-              className="w-80 shrink-0 bg-white dark:bg-[#0B1120] border-l border-slate-200 dark:border-slate-800/80 p-5 overflow-y-auto hidden md:flex md:flex-col gap-6"
-            >
-              <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
-                <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  Session Context Rail
-                </h2>
-                <button
-                  type="button"
-                  onClick={() => setContextPanelOpen(false)}
-                  aria-label="Close contextual rail"
-                  className="p-1 text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 cursor-pointer"
-                >
-                  <X className="w-4 h-4" />
-                </button>
+          {/* Zone D: Glass Intelligence Inspector (Floating Desktop Rail + Mobile Slide-Over) */}
+          {contextPanelOpen && !focusView && (
+            <>
+              <aside
+                aria-label="Session context and policy inspector"
+                className="w-[316px] shrink-0 my-3 mr-3 rounded-2xl sarathi-glass border border-slate-200/80 dark:border-[rgba(142,185,221,0.16)] shadow-sm dark:shadow-[0_18px_44px_rgba(0,0,0,0.42)] p-5 overflow-y-auto hidden md:flex md:flex-col gap-4"
+              >
+                {contextRailBody}
+              </aside>
+              <div
+                className="fixed inset-0 z-40 md:hidden flex justify-end"
+                role="dialog"
+                aria-modal="true"
+                aria-label="Session context and policy inspector"
+              >
+                <div
+                  className="fixed inset-0 bg-[#05070E]/70 backdrop-blur-[3px]"
+                  onClick={() => {
+                    setContextPanelOpen(false);
+                    contextRailBtnRef.current?.focus();
+                  }}
+                  aria-hidden="true"
+                />
+                <aside className="relative z-50 w-[316px] max-w-[88vw] h-full bg-white dark:bg-[#0A111D] border-l border-slate-200 dark:border-[rgba(142,185,221,0.16)] p-5 overflow-y-auto flex flex-col gap-4">
+                  {contextRailBody}
+                </aside>
               </div>
-
-              <section className="space-y-2 text-xs">
-                <div className="font-semibold text-slate-900 dark:text-slate-100">
-                  Prototype Session Profile
-                </div>
-                <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Anonymous Ephemeral Session · Stored in JS &amp; Server RAM only · Synthetic Data Only
-                </p>
-                <div className="pt-1 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
-                  <span>Active Mode</span>
-                  <span className="font-medium text-indigo-700 dark:text-cyan-400 capitalize">
-                    {activeMode}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
-                  <span>Emblem State</span>
-                  <span className="font-mono">{orbState}</span>
-                </div>
-              </section>
-
-              <section className="space-y-2 text-xs pt-4 border-t border-slate-200 dark:border-slate-800">
-                <div className="font-semibold text-slate-900 dark:text-slate-100">
-                  Mode Security Boundary
-                </div>
-                <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
-                  {getModeBoundaryLabel(activeMode)}
-                </p>
-              </section>
-
-              <section className="space-y-2 text-xs pt-4 border-t border-slate-200 dark:border-slate-800">
-                <div className="flex items-center justify-between">
-                  <span className="font-semibold text-slate-900 dark:text-slate-100">
-                    Server Permissions
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setActiveView('governance')}
-                    className="text-[11px] text-indigo-700 dark:text-cyan-400 hover:underline cursor-pointer"
-                  >
-                    Manage
-                  </button>
-                </div>
-                <ul className="space-y-1.5">
-                  {permissions.map((p) => (
-                    <li key={p.id} className="flex items-center justify-between gap-2">
-                      <span className="text-slate-600 dark:text-slate-400 truncate">{p.label}</span>
-                      <span
-                        className={`font-medium shrink-0 ${
-                          p.id === 'workspace-actions'
-                            ? 'text-red-700 dark:text-red-400'
-                            : p.granted
-                              ? 'text-emerald-700 dark:text-emerald-400'
-                              : 'text-slate-500 dark:text-slate-400'
-                        }`}
-                      >
-                        {p.id === 'workspace-actions'
-                          ? 'Blocked'
-                          : p.granted
-                            ? 'Granted'
-                            : 'Revoked'}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-
-              <section className="space-y-2 text-xs pt-4 border-t border-slate-200 dark:border-slate-800">
-                <div className="flex items-center justify-between">
-                  <span className="font-semibold text-slate-900 dark:text-slate-100">
-                    Pinned Session Memory
-                  </span>
-                  <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
-                    {memoryPaused ? 'Paused' : `${pinnedMemories.length}/${memoryNotes.length}`}
-                  </span>
-                </div>
-                {memoryNotes.length === 0 ? (
-                  <p className="text-slate-500 dark:text-slate-400">No session notes yet.</p>
-                ) : (
-                  <ul className="space-y-1.5">
-                    {(pinnedMemories.length > 0 ? pinnedMemories : memoryNotes.slice(0, 3)).map(
-                      (note) => (
-                        <li
-                          key={note.id}
-                          className={`p-2 rounded bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 ${
-                            memoryPaused ? 'opacity-60 line-through' : ''
-                          }`}
-                        >
-                          <div className="text-[10px] font-mono text-indigo-700 dark:text-cyan-400">
-                            {note.category}
-                          </div>
-                          <div className="text-slate-800 dark:text-slate-200 mt-0.5">{note.label}</div>
-                        </li>
-                      ),
-                    )}
-                  </ul>
-                )}
-              </section>
-
-              <section className="space-y-2 text-xs pt-4 border-t border-slate-200 dark:border-slate-800">
-                <div className="font-semibold text-slate-900 dark:text-slate-100">
-                  Recent Policy Audit
-                </div>
-                {auditEntries.length === 0 ? (
-                  <p className="text-slate-500 dark:text-slate-400">
-                    No policy events in this session yet.
-                  </p>
-                ) : (
-                  <ul className="space-y-2">
-                    {auditEntries.slice(0, 5).map((entry) => (
-                      <li key={entry.id} className="space-y-0.5">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="font-medium text-slate-800 dark:text-slate-200 truncate">
-                            {entry.action}
-                          </span>
-                          <span className="font-mono text-[10px] text-slate-500 dark:text-slate-400 shrink-0">
-                            {entry.outcome}
-                          </span>
-                        </div>
-                        <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
-                          {entry.detail}
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </section>
-            </aside>
+            </>
           )}
         </div>
       </div>
@@ -1482,7 +1769,12 @@ export function App() {
         onSwitchMode={setActiveMode}
         onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
         onChangeAccentTheme={setAccentTheme}
-        onToggleContextPanel={() => setContextPanelOpen((prev) => !prev)}
+        onToggleContextPanel={() => {
+          if (focusView) setFocusView(false);
+          setContextPanelOpen((prev) => !prev);
+        }}
+        focusView={focusView}
+        onToggleFocusView={() => setFocusView((prev) => !prev)}
         onNewSession={() => {
           handleClearSession();
           setActiveView('companion');

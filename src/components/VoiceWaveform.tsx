@@ -59,13 +59,21 @@ export function VoiceWaveform({ analyser, isActive }: VoiceWaveformProps) {
       const rootStyles = getComputedStyle(document.documentElement);
       const gradient = ctx.createLinearGradient(0, cssHeight, 0, 0);
       if (isDark) {
-        const secondary = rootStyles.getPropertyValue('--color-cyan-400').trim() || '#22d3ee';
-        gradient.addColorStop(0, '#10b981');
-        gradient.addColorStop(1, secondary);
+        const success = rootStyles.getPropertyValue('--sarathi-success').trim() || '#35d49a';
+        const modeAccent =
+          rootStyles.getPropertyValue('--sarathi-teal').trim() ||
+          rootStyles.getPropertyValue('--color-cyan-400').trim() ||
+          '#20d9bf';
+        gradient.addColorStop(0, success);
+        gradient.addColorStop(1, modeAccent);
       } else {
-        const primary = rootStyles.getPropertyValue('--color-indigo-700').trim() || '#4338ca';
-        gradient.addColorStop(0, '#047857');
-        gradient.addColorStop(1, primary);
+        const success = rootStyles.getPropertyValue('--sarathi-success').trim() || '#047857';
+        const modeAccent =
+          rootStyles.getPropertyValue('--sarathi-teal').trim() ||
+          rootStyles.getPropertyValue('--color-indigo-700').trim() ||
+          '#0f766e';
+        gradient.addColorStop(0, success);
+        gradient.addColorStop(1, modeAccent);
       }
       ctx.fillStyle = gradient;
 

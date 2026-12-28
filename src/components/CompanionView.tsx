@@ -2,16 +2,19 @@ import { useCallback, useEffect, useRef, useState, type Dispatch, type SetStateA
 import {
   AlertCircle,
   ArrowUp,
+  ArrowUpRight,
   Ban,
   Bookmark,
   Check,
   CheckCircle2,
-  ChevronDown,
   ChevronUp,
+  BookOpen,
+  Compass,
   Copy,
   Download,
   FileSearch,
   ListChecks,
+  MessageCircle,
   Mic,
   MicOff,
   Pause,
@@ -24,6 +27,8 @@ import {
   Search,
   ShieldAlert,
   ShieldCheck,
+  SlidersHorizontal,
+  Sparkles,
   Square,
   Trash2,
   Upload,
@@ -45,7 +50,8 @@ import type {
   SarathiMode,
   SpeechLang,
 } from '../types/sarathi';
-import { SarathiEmblem } from './SarathiEmblem';
+import { MessageContent } from './MessageContent';
+import { SarathiCore, deriveCoreState, getCoreStateLabel } from './SarathiCore';
 import { VoiceWaveform } from './VoiceWaveform';
 import { computeExportMessagesHash } from '../utils/exportDigest';
 
@@ -136,6 +142,7 @@ interface CompanionViewProps {
   onTogglePermission: (id: string) => Promise<void>;
   onAuditEvent: (action: string, outcome: AuditEntry['outcome'], detail: string) => void;
   onOpenPrivacyControls: () => void;
+  onToggleContextPanel?: () => void;
   composerDraft: string;
   onChangeComposerDraft: Dispatch<SetStateAction<string>>;
   untrustedLabel: string;
@@ -164,32 +171,117 @@ interface CompanionViewProps {
   permissions: PermissionScope[];
 }
 
+interface StarterCard {
+  title: string;
+  description: string;
+  prompt: string;
+  icon: typeof Compass;
+}
+
 const MODE_CONFIG: Record<
   SarathiMode,
-  { label: string; boundary: string; prompts: string[] }
+  {
+    label: string;
+    environment: string;
+    boundary: string;
+    icon: typeof MessageCircle;
+    starters: StarterCard[];
+  }
 > = {
   companion: {
     label: 'Companion',
-    boundary: 'Personal dialogue & reflection · Rapport never grants action authority',
-    prompts: [
-      'Help me structure a focused daily learning routine without tool automation.',
-      'Summarize the difference between Companion support and Operator task authority.',
+    environment: 'Aurora',
+    boundary: 'Dialogue & reflection · Rapport never grants action authority',
+    icon: MessageCircle,
+    starters: [
+      {
+        title: 'Plan something',
+        description: 'Build a focused daily routine without automation.',
+        prompt: 'Help me structure a focused daily learning routine without tool automation.',
+        icon: Compass,
+      },
+      {
+        title: 'Explore a question',
+        description: 'Compare Companion support and Operator authority.',
+        prompt: 'Summarize the difference between Companion support and Operator task authority.',
+        icon: Sparkles,
+      },
+      {
+        title: 'Learn a concept',
+        description: 'Break down a technical topic in clear steps.',
+        prompt: 'Explain how a server-side policy plane separates AI reasoning from action execution.',
+        icon: BookOpen,
+      },
+      {
+        title: 'Reflect and organize',
+        description: 'Turn scattered priorities into calm next steps.',
+        prompt: 'Help me organize today’s scattered priorities into three calm, realistic focus blocks.',
+        icon: ListChecks,
+      },
     ],
   },
   operator: {
     label: 'Operator',
-    boundary: 'Planner only · Policy plane, origin allowlists & human confirmation required',
-    prompts: [
-      'Decompose a bounded research-to-brief workflow with approval gates and takeover checks.',
-      'Explain how SEC-005 confirmation gates sending, purchasing, or deleting actions.',
+    environment: 'Command',
+    boundary: 'Planner only · Policy plane & human confirmation required',
+    icon: ListChecks,
+    starters: [
+      {
+        title: 'Plan something',
+        description: 'Decompose a bounded workflow with approval gates.',
+        prompt: 'Decompose a bounded research-to-brief workflow with approval gates and takeover checks.',
+        icon: Compass,
+      },
+      {
+        title: 'Explore a question',
+        description: 'Inspect SEC-005 confirmation gates on actions.',
+        prompt: 'Explain how SEC-005 confirmation gates sending, purchasing, or deleting actions.',
+        icon: Sparkles,
+      },
+      {
+        title: 'Learn a concept',
+        description: 'See how digest-bound proposals prevent tampering.',
+        prompt: 'Walk through how SHA-256 parameter digests protect human approval confirmations.',
+        icon: BookOpen,
+      },
+      {
+        title: 'Reflect and organize',
+        description: 'Draft a checklist with human takeover points.',
+        prompt: 'Draft a five-step project review checklist with clear human takeover checkpoints.',
+        icon: ListChecks,
+      },
     ],
   },
   research: {
     label: 'Research',
-    boundary: 'Evidence-grounded synthesis · External excerpts treated as untrusted input',
-    prompts: [
-      'Compare SAR-ARCH-001 (Flutter + FastAPI) against the M0–M5 prototype boundaries.',
-      'Evaluate the pasted untrusted excerpt and list verifiable claims versus uncertainties.',
+    environment: 'Prism',
+    boundary: 'Evidence synthesis · External excerpts treated as untrusted input',
+    icon: FileSearch,
+    starters: [
+      {
+        title: 'Plan something',
+        description: 'Structure an evidence audit across source docs.',
+        prompt: 'Create a structured evidence audit plan comparing claims, gaps, and contradictions.',
+        icon: Compass,
+      },
+      {
+        title: 'Explore a question',
+        description: 'Compare SAR-ARCH-001 to M0–M5 boundaries.',
+        prompt: 'Compare SAR-ARCH-001 (Flutter + FastAPI) against the M0–M5 prototype boundaries.',
+        icon: Sparkles,
+      },
+      {
+        title: 'Learn a concept',
+        description: 'Review how untrusted excerpt isolation works.',
+        prompt: 'Explain why external documents are isolated inside untrusted delimiters during synthesis.',
+        icon: BookOpen,
+      },
+      {
+        title: 'Reflect and organize',
+        description: 'Separate claims from gaps in a pasted excerpt.',
+        prompt: 'Evaluate the pasted untrusted excerpt and list verifiable claims versus uncertainties.',
+        icon: FileSearch,
+      },
     ],
   },
 };
@@ -236,6 +328,7 @@ export function CompanionView({
   onTogglePermission,
   onAuditEvent,
   onOpenPrivacyControls,
+  onToggleContextPanel,
   composerDraft: input,
   onChangeComposerDraft: setInput,
   untrustedLabel,
@@ -275,6 +368,7 @@ export function CompanionView({
   const [showMemoryDrawer, setShowMemoryDrawer] = useState(false);
 
   const [showUntrustedBox, setShowUntrustedBox] = useState(false);
+  const [composerSettingsOpen, setComposerSettingsOpen] = useState(false);
 
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
@@ -306,13 +400,16 @@ export function CompanionView({
   const speechBaseTextRef = useRef('');
   const lastSpokenMsgIdRef = useRef<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const scrollViewportRef = useRef<HTMLDivElement | null>(null);
   const scrollEndRef = useRef<HTMLDivElement | null>(null);
+  const isNearBottomRef = useRef(true);
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+  const settingsPopoverRef = useRef<HTMLDivElement | null>(null);
 
   const isSpeechSupported = getSpeechRecognitionConstructor() !== null;
   const isTtsSupported = typeof window !== 'undefined' && 'speechSynthesis' in window;
   const voicePermission = permissions.find((p) => p.id === 'voice-microphone')?.granted ?? false;
   const exportPermission = permissions.find((p) => p.id === 'session-export')?.granted ?? false;
-  const grantedList = permissions.filter((p) => p.granted).map((p) => p.label);
 
   const stopAudioAnalyser = useCallback(() => {
     audioSessionIdRef.current += 1;
@@ -414,9 +511,55 @@ export function CompanionView({
     onListeningChange(isListening);
   }, [isListening, onListeningChange]);
 
+  // Smart scroll: auto-scroll only when the user is already near the bottom
   useEffect(() => {
-    scrollEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [messages, isLoading, errorState]);
+    if (messages.length === 0) return;
+    if (!isNearBottomRef.current) return;
+    scrollEndRef.current?.scrollIntoView({ behavior: isStreamingReply ? 'auto' : 'smooth' });
+  }, [messages, isLoading, isStreamingReply, errorState]);
+
+  // Auto-grow command capsule textarea cleanly up to 144px
+  useEffect(() => {
+    const el = textareaRef.current;
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = `${Math.min(el.scrollHeight, 144)}px`;
+  }, [input]);
+
+  // Close composer settings popover on outside click or Escape
+  useEffect(() => {
+    if (!composerSettingsOpen) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (settingsPopoverRef.current && !settingsPopoverRef.current.contains(e.target as Node)) {
+        setComposerSettingsOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setComposerSettingsOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [composerSettingsOpen]);
+
+  // Escape dismisses active Voice Presence HUD (stops real listening or TTS playback)
+  useEffect(() => {
+    if (!isListening && speakingMsgId === null) return;
+    const onVoiceEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        if (isListening) stopVoiceRecognition();
+        if (speakingMsgId !== null) stopSpeaking();
+      }
+    };
+    window.addEventListener('keydown', onVoiceEscape);
+    return () => window.removeEventListener('keydown', onVoiceEscape);
+  }, [isListening, speakingMsgId, stopVoiceRecognition, stopSpeaking]);
 
   useEffect(() => {
     let mounted = true;
@@ -638,6 +781,7 @@ export function CompanionView({
     if (!trimmed || isLoading) return;
     setInput('');
     setSpeechError(null);
+    isNearBottomRef.current = true;
     await onSendMessage(
       trimmed,
       activeMode === 'research' && untrustedText.trim()
@@ -764,123 +908,74 @@ export function CompanionView({
     }
   }
 
+  const coreState = deriveCoreState({
+    orbState,
+    isListening,
+    isLoading,
+    isStreamingReply,
+    isSpeaking: speakingMsgId !== null,
+    hasError: Boolean(errorState),
+    aiConfigured: health?.aiConfigured ?? null,
+    micDisabled: !voicePermission || browserMicPermission === 'denied',
+  });
+
+  const handleCycleMode = () => {
+    const order: SarathiMode[] = ['companion', 'operator', 'research'];
+    const next = order[(order.indexOf(activeMode) + 1) % order.length];
+    onChangeMode(next);
+  };
+
+  const handleViewportScroll = () => {
+    const el = scrollViewportRef.current;
+    if (!el) return;
+    const distanceFromBottom = el.scrollHeight - el.scrollTop - el.clientHeight;
+    isNearBottomRef.current = distanceFromBottom <= 120;
+  };
+
+  const showVoiceHud = isListening || speakingMsgId !== null;
+
   return (
-    <div className="flex flex-col h-[calc(100vh-4rem)] max-w-5xl mx-auto w-full px-4 sm:px-8 py-6">
-      {/* Quiet inline session governance strip + Mode segmented control */}
-      <div className="flex flex-col gap-3 pb-4 border-b border-slate-200 dark:border-slate-800/80">
-        <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-slate-600 dark:text-slate-400">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span className="font-medium text-slate-900 dark:text-slate-100">
-              AI Studio Web Prototype
-            </span>
-            <span aria-hidden="true">·</span>
-            <span>Cloud AI Candidate ({health?.model || 'gemini-4-hydrogen'})</span>
-            <span aria-hidden="true">·</span>
-            <span>Synthetic Test Data Only</span>
-            <span aria-hidden="true">·</span>
-            <span>
-              {health?.aiConfigured === false
-                ? 'Provider key missing in Settings > Secrets'
-                : `${grantedList.length} server permission${grantedList.length === 1 ? '' : 's'} active`}
-            </span>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
-            <button
-              type="button"
-              onClick={() => setShowMemoryDrawer((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-indigo-700 dark:hover:text-cyan-400 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <Bookmark className="w-3.5 h-3.5" />
-              <span>Memory ({memoryPaused ? 'Paused' : `${memoryNotes.length}`})</span>
-            </button>
-
-            {activeMode === 'research' && (
-              <>
-                <span className="text-slate-300 dark:text-slate-700" aria-hidden="true">
-                  |
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setShowUntrustedBox((prev) => !prev)}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-indigo-700 dark:hover:text-cyan-400 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  <FileSearch className="w-3.5 h-3.5" />
-                  <span>Source Excerpt {untrustedText.trim() ? '(Loaded)' : ''}</span>
-                </button>
-              </>
-            )}
-
-            {messages.length > 0 && (
-              <>
-                <span className="text-slate-300 dark:text-slate-700" aria-hidden="true">
-                  |
-                </span>
-                <button
-                  type="button"
-                  disabled={isLoading}
-                  onClick={() => void handleSummarizeSession()}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-indigo-700 dark:hover:text-cyan-400 disabled:opacity-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  <ListChecks className="w-3.5 h-3.5" />
-                  Summarize
-                </button>
-                <span className="text-slate-300 dark:text-slate-700" aria-hidden="true">
-                  |
-                </span>
-                <button
-                  type="button"
-                  onClick={() => void handleOpenExportConfirm()}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-indigo-700 dark:hover:text-cyan-400 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  <Download className="w-3.5 h-3.5" />
-                  Export Brief
-                </button>
-                <span className="text-slate-300 dark:text-slate-700" aria-hidden="true">
-                  |
-                </span>
-                <button
-                  type="button"
-                  onClick={onRequestClearSession}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-red-700 dark:hover:text-red-400 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  <Trash2 className="w-3.5 h-3.5" />
-                  Clear Session
-                </button>
-              </>
-            )}
-          </div>
-        </div>
-
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-3">
+    <div className="flex flex-col h-full min-h-0 max-w-5xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+      {/* Compact top control row: mode switcher when chatting, or lightweight session actions */}
+      {(messages.length > 0 || showMemoryDrawer || (activeMode === 'research' && showUntrustedBox)) && (
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-1 border-b border-slate-200/70 dark:border-[rgba(142,185,221,0.14)] shrink-0">
+          <div className="flex flex-wrap items-center gap-2">
             <div
               role="tablist"
               aria-label="Sārathi interaction mode"
-              className="inline-flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg"
+              className="inline-flex items-center gap-0.5 p-0.5 bg-slate-100/85 dark:bg-[#0A111D]/85 border border-slate-200/80 dark:border-[rgba(142,185,221,0.16)] rounded-xl"
             >
-              {(['companion', 'operator', 'research'] as const).map((mode) => (
-                <button
-                  key={mode}
-                  type="button"
-                  role="tab"
-                  aria-selected={activeMode === mode}
-                  onClick={() => onChangeMode(mode)}
-                  className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    activeMode === mode
-                      ? 'bg-white dark:bg-indigo-600 text-slate-900 dark:text-white shadow-xs'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
-                  }`}
-                >
-                  {MODE_CONFIG[mode].label}
-                </button>
-              ))}
+              {(['companion', 'operator', 'research'] as const).map((mode) => {
+                const ModeIcon = MODE_CONFIG[mode].icon;
+                const selected = activeMode === mode;
+                return (
+                  <button
+                    key={mode}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    onClick={() => onChangeMode(mode)}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      selected
+                        ? 'bg-white dark:bg-[var(--sarathi-mode-soft)] text-slate-900 dark:text-[#F2F6FC] ring-1 ring-inset ring-slate-200 dark:ring-[var(--sarathi-mode-border)]'
+                        : 'text-slate-600 dark:text-[#9AAEC5] hover:text-slate-900 dark:hover:text-[#F2F6FC]'
+                    }`}
+                  >
+                    <ModeIcon
+                      className={`w-3.5 h-3.5 shrink-0 ${
+                        selected ? 'text-[var(--sarathi-mode-accent)]' : ''
+                      }`}
+                    />
+                    <span>{MODE_CONFIG[mode].label}</span>
+                  </button>
+                );
+              })}
             </div>
 
             {activeMode === 'companion' && (
               <div
                 aria-label="Companion persona tone"
-                className="inline-flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg"
+                className="inline-flex items-center gap-0.5 p-0.5 bg-slate-100/85 dark:bg-[#0A111D]/85 border border-slate-200/80 dark:border-[rgba(142,185,221,0.16)] rounded-xl"
               >
                 {PERSONAS.map((p) => (
                   <button
@@ -888,10 +983,10 @@ export function CompanionView({
                     type="button"
                     aria-pressed={persona === p.id}
                     onClick={() => onChangePersona(p.id)}
-                    className={`px-2.5 py-1 text-[11px] font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    className={`px-2 py-1 text-[11px] font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       persona === p.id
-                        ? 'bg-white dark:bg-slate-800 text-indigo-800 dark:text-cyan-300 shadow-xs'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                        ? 'bg-white dark:bg-[#152236] text-[var(--sarathi-mode-accent)] ring-1 ring-inset ring-slate-200 dark:ring-[rgba(142,185,221,0.2)]'
+                        : 'text-slate-600 dark:text-[#9AAEC5] hover:text-slate-900 dark:hover:text-[#F2F6FC]'
                     }`}
                   >
                     {p.label}
@@ -901,36 +996,90 @@ export function CompanionView({
             )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5 text-xs shrink-0">
             {messages.length > 1 && (
               <div className="relative">
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-3.5 h-3.5 text-slate-400 dark:text-[#9AAEC5] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="search"
                   value={messageSearch}
                   onChange={(e) => setMessageSearch(e.target.value)}
-                  placeholder="Search conversation..."
+                  placeholder="Search session..."
                   aria-label="Search conversation messages"
-                  className="pl-8 pr-2.5 py-1 text-xs bg-white dark:bg-[#0D1322] text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-md focus:outline-none focus:border-indigo-600 dark:focus:border-cyan-500 w-44 sm:w-52"
+                  className="pl-7 pr-2.5 py-1 text-xs bg-white/85 dark:bg-[#0A111D]/90 text-slate-900 dark:text-[#F2F6FC] placeholder:text-slate-400 dark:placeholder:text-[#9AAEC5]/65 border border-slate-200 dark:border-[rgba(142,185,221,0.16)] rounded-lg focus:outline-none focus:border-[var(--sarathi-mode-accent)] w-36 sm:w-44"
                 />
               </div>
             )}
-            <span className="text-xs text-slate-500 dark:text-slate-400">
-              {MODE_CONFIG[activeMode].boundary}
-            </span>
+            <button
+              type="button"
+              onClick={() => setShowMemoryDrawer((prev) => !prev)}
+              className={`inline-flex items-center gap-1 font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                showMemoryDrawer
+                  ? 'text-[var(--sarathi-mode-accent)]'
+                  : 'text-slate-600 dark:text-[#9AAEC5] hover:text-[var(--sarathi-mode-accent)]'
+              }`}
+            >
+              <Bookmark className="w-3.5 h-3.5" />
+              <span>Memory ({memoryPaused ? 'Paused' : memoryNotes.length})</span>
+            </button>
+
+            {activeMode === 'research' && (
+              <button
+                type="button"
+                onClick={() => setShowUntrustedBox((prev) => !prev)}
+                className={`inline-flex items-center gap-1 font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  showUntrustedBox
+                    ? 'text-[var(--sarathi-mode-accent)]'
+                    : 'text-slate-600 dark:text-[#9AAEC5] hover:text-[var(--sarathi-mode-accent)]'
+                }`}
+              >
+                <FileSearch className="w-3.5 h-3.5" />
+                <span>Excerpt{untrustedText.trim() ? ' (Loaded)' : ''}</span>
+              </button>
+            )}
+
+            {messages.length > 0 && (
+              <>
+                <button
+                  type="button"
+                  disabled={isLoading}
+                  onClick={() => void handleSummarizeSession()}
+                  className="hidden sm:inline-flex items-center gap-1 font-medium text-slate-600 dark:text-[#9AAEC5] hover:text-[var(--sarathi-mode-accent)] disabled:opacity-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <ListChecks className="w-3.5 h-3.5" />
+                  <span>Summarize</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void handleOpenExportConfirm()}
+                  className="hidden sm:inline-flex items-center gap-1 font-medium text-slate-600 dark:text-[#9AAEC5] hover:text-[var(--sarathi-mode-accent)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Export</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={onRequestClearSession}
+                  className="inline-flex items-center gap-1 font-medium text-slate-500 dark:text-[#9AAEC5] hover:text-rose-700 dark:hover:text-[#FC7185] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">Clear</span>
+                </button>
+              </>
+            )}
           </div>
         </div>
-      </div>
+      )}
 
       {/* Inspectable, Editable, Categorizable, Pinnable & Pausable Session Memory Panel (Safeguard #6) */}
       {showMemoryDrawer && (
         <section
           aria-label="Session Memory Controls"
-          className="mt-4 p-4 bg-white dark:bg-[#0D1322] border border-slate-200 dark:border-slate-800 rounded-lg space-y-3"
+          className="mt-2 mb-2 p-4 sarathi-glass border border-slate-200/80 dark:border-[rgba(142,185,221,0.16)] rounded-2xl space-y-3 shrink-0 max-h-[38vh] overflow-y-auto"
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-xs font-semibold text-slate-900 dark:text-slate-100">
+              <h2 className="text-xs font-semibold text-slate-900 dark:text-[#F2F6FC]">
                 Session Memory Controls · Ephemeral Browser Session · Not Long-Term DB
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -1180,11 +1329,11 @@ export function CompanionView({
       {activeMode === 'research' && showUntrustedBox && (
         <section
           aria-label="Untrusted source excerpt analyzer"
-          className="mt-4 p-4 bg-white dark:bg-[#0D1322] border border-slate-200 dark:border-slate-800 rounded-lg space-y-3"
+          className="mt-2 mb-2 p-4 sarathi-glass border border-slate-200/80 dark:border-[rgba(142,185,221,0.16)] rounded-2xl space-y-3 shrink-0"
         >
           <div className="flex items-center justify-between gap-3">
             <div>
-              <h2 className="text-xs font-semibold text-slate-900 dark:text-slate-100">
+              <h2 className="text-xs font-semibold text-slate-900 dark:text-[#F2F6FC]">
                 Untrusted Document / Excerpt Input (Safeguard #5)
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -1273,7 +1422,7 @@ export function CompanionView({
         <div
           role="dialog"
           aria-label="Confirm session export"
-          className="mt-4 p-4 bg-white dark:bg-[#0D1322] border border-slate-300 dark:border-indigo-500/40 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          className="mt-4 p-4 bg-white dark:bg-[#101722] border border-slate-300 dark:border-[#243449] rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4"
         >
           <div className="flex items-start gap-3">
             <ShieldAlert className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
@@ -1332,66 +1481,230 @@ export function CompanionView({
       )}
 
       {/* Conversation Viewport */}
-      <div className="flex-1 overflow-y-auto py-6 space-y-6">
+      <div
+        ref={scrollViewportRef}
+        onScroll={handleViewportScroll}
+        className={`flex-1 min-h-0 ${
+          messages.length === 0
+            ? 'overflow-y-auto lg:overflow-hidden flex flex-col justify-center py-2 sm:py-3'
+            : 'overflow-y-auto py-4 sm:py-5'
+        }`}
+      >
         {messages.length === 0 ? (
-          <div className="h-full flex flex-col justify-center max-w-2xl mx-auto py-8">
-            <div className="flex items-center gap-3 mb-4">
-              <SarathiEmblem className="w-9 h-9" state={orbState} />
-              <span className="text-xs font-medium tracking-wide text-slate-600 dark:text-cyan-300/90">
-                Your Intelligence. Your World. Your Companion.
-              </span>
-            </div>
-            <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 dark:text-slate-50 leading-tight">
-              Sārathi Cloud Companion
-            </h1>
-            <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl">
-              Integrated three-mode AI Studio web prototype routed through a server-side Policy
-              Plane and Gemini endpoint. Conversation state remains ephemeral in your browser
-              session; live external workspace execution stays blocked until canonical M9–M11 gates.
-            </p>
+          <div className="flex flex-col items-center justify-center w-full max-w-4xl mx-auto px-1">
+            {/* Holographic Nexus Core with 4 interactive orbit anchors */}
+            <div className="relative flex items-center justify-center w-full max-w-[460px] py-1">
+              {/* Top-left Orbit Anchor: Mode */}
+              <button
+                type="button"
+                onClick={handleCycleMode}
+                title="Cycle mode (Companion · Operator · Research)"
+                aria-label={`Active mode: ${MODE_CONFIG[activeMode].label}. Click to cycle mode.`}
+                className="hidden sm:inline-flex items-center gap-1.5 absolute left-0 top-[22%] px-2.5 py-1.5 text-[11px] font-medium rounded-xl sarathi-glass border border-slate-200/80 dark:border-[rgba(142,185,221,0.16)] hover:border-[var(--sarathi-mode-border)] text-slate-700 dark:text-[#DCE6F3] transition-colors cursor-pointer"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--sarathi-mode-accent)]" aria-hidden="true" />
+                <span>Mode</span>
+                <span className="font-mono text-[10px] text-[var(--sarathi-mode-accent)]">
+                  {MODE_CONFIG[activeMode].label}
+                </span>
+              </button>
 
-            {activeMode === 'research' && !showUntrustedBox && (
-              <div className="mt-5">
+              {/* Top-right Orbit Anchor: Voice */}
+              <button
+                type="button"
+                onClick={() => void handleToggleVoiceInput()}
+                disabled={!isSpeechSupported || isLoading}
+                title={
+                  !isSpeechSupported
+                    ? 'Speech recognition unavailable in this browser'
+                    : !voicePermission
+                      ? 'Voice microphone permission revoked'
+                      : isListening
+                        ? 'Stop voice input'
+                        : 'Start voice input'
+                }
+                aria-label={isListening ? 'Stop voice input' : 'Start voice input'}
+                className={`hidden sm:inline-flex items-center gap-1.5 absolute right-0 top-[22%] px-2.5 py-1.5 text-[11px] font-medium rounded-xl sarathi-glass border transition-colors ${
+                  !isSpeechSupported || isLoading
+                    ? 'border-slate-200/60 dark:border-[rgba(142,185,221,0.1)] text-slate-400 dark:text-[#9AAEC5]/50 cursor-not-allowed'
+                    : isListening
+                      ? 'border-emerald-400/60 text-emerald-700 dark:text-[#35D49A] cursor-pointer'
+                      : 'border-slate-200/80 dark:border-[rgba(142,185,221,0.16)] hover:border-[var(--sarathi-mode-border)] text-slate-700 dark:text-[#DCE6F3] cursor-pointer'
+                }`}
+              >
+                {isListening ? (
+                  <MicOff className="w-3 h-3" />
+                ) : (
+                  <Mic className="w-3 h-3 text-[var(--sarathi-mode-accent)]" />
+                )}
+                <span>Voice</span>
+              </button>
+
+              {/* Bottom-left Orbit Anchor: Session */}
+              <button
+                type="button"
+                onClick={() => setShowMemoryDrawer((prev) => !prev)}
+                aria-expanded={showMemoryDrawer}
+                title="Open ephemeral session memory controls"
+                className="hidden sm:inline-flex items-center gap-1.5 absolute left-2 bottom-[20%] px-2.5 py-1.5 text-[11px] font-medium rounded-xl sarathi-glass border border-slate-200/80 dark:border-[rgba(142,185,221,0.16)] hover:border-[var(--sarathi-mode-border)] text-slate-700 dark:text-[#DCE6F3] transition-colors cursor-pointer"
+              >
+                <Bookmark className="w-3 h-3 text-[var(--sarathi-mode-accent)]" />
+                <span>Session</span>
+                <span className="font-mono text-[10px] text-slate-500 dark:text-[#9AAEC5]">
+                  {memoryPaused ? 'off' : memoryNotes.length}
+                </span>
+              </button>
+
+              {/* Bottom-right Orbit Anchor: Context */}
+              <button
+                type="button"
+                onClick={() => onToggleContextPanel?.()}
+                title="Open intelligence inspector rail"
+                className="hidden sm:inline-flex items-center gap-1.5 absolute right-2 bottom-[20%] px-2.5 py-1.5 text-[11px] font-medium rounded-xl sarathi-glass border border-slate-200/80 dark:border-[rgba(142,185,221,0.16)] hover:border-[var(--sarathi-mode-border)] text-slate-700 dark:text-[#DCE6F3] transition-colors cursor-pointer"
+              >
+                <ShieldCheck className="w-3 h-3 text-[var(--sarathi-mode-accent)]" />
+                <span>Context</span>
+              </button>
+
+              <SarathiCore state={coreState} mode={activeMode} size="hero" />
+            </div>
+
+            <div className="text-center max-w-2xl mt-1.5 sm:mt-2">
+              <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[var(--sarathi-mode-accent)]">
+                {MODE_CONFIG[activeMode].environment} · {getCoreStateLabel(coreState)}
+              </p>
+              <h1 className="mt-1.5 font-display text-[1.75rem] sm:text-[2.35rem] font-semibold tracking-tight text-slate-900 dark:text-[#F2F6FC] leading-[1.12]">
+                Your intelligence. Your possibilities.
+              </h1>
+              <p className="mt-1.5 text-[13px] sm:text-sm text-slate-600 dark:text-[#9AAEC5] leading-relaxed">
+                Companion, Operator and Research, together in one workspace.
+              </p>
+            </div>
+
+            {/* Accessible mode switcher directly below welcome copy */}
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+              <div
+                role="tablist"
+                aria-label="Sārathi interaction mode"
+                className="inline-flex items-center gap-0.5 p-1 sarathi-glass border border-slate-200/85 dark:border-[rgba(142,185,221,0.16)] rounded-xl"
+              >
+                {(['companion', 'operator', 'research'] as const).map((mode) => {
+                  const ModeIcon = MODE_CONFIG[mode].icon;
+                  const selected = activeMode === mode;
+                  return (
+                    <button
+                      key={mode}
+                      type="button"
+                      role="tab"
+                      aria-selected={selected}
+                      onClick={() => onChangeMode(mode)}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        selected
+                          ? 'bg-white dark:bg-[var(--sarathi-mode-soft)] text-slate-900 dark:text-[#F2F6FC] ring-1 ring-inset ring-slate-200 dark:ring-[var(--sarathi-mode-border)]'
+                          : 'text-slate-600 dark:text-[#9AAEC5] hover:text-slate-900 dark:hover:text-[#F2F6FC]'
+                      }`}
+                    >
+                      <ModeIcon
+                        className={`w-3.5 h-3.5 shrink-0 ${
+                          selected ? 'text-[var(--sarathi-mode-accent)]' : ''
+                        }`}
+                      />
+                      <span>{MODE_CONFIG[mode].label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {activeMode === 'companion' && (
+                <div
+                  aria-label="Companion persona tone"
+                  className="inline-flex items-center gap-0.5 p-1 sarathi-glass border border-slate-200/85 dark:border-[rgba(142,185,221,0.16)] rounded-xl"
+                >
+                  {PERSONAS.map((p) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      aria-pressed={persona === p.id}
+                      onClick={() => onChangePersona(p.id)}
+                      className={`px-2.5 py-1.5 text-[11px] font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        persona === p.id
+                          ? 'bg-white dark:bg-[#152236] text-[var(--sarathi-mode-accent)] ring-1 ring-inset ring-slate-200 dark:ring-[rgba(142,185,221,0.2)]'
+                          : 'text-slate-600 dark:text-[#9AAEC5] hover:text-slate-900 dark:hover:text-[#F2F6FC]'
+                      }`}
+                    >
+                      {p.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {activeMode === 'research' && !showUntrustedBox && (
                 <button
                   type="button"
                   onClick={() => setShowUntrustedBox(true)}
-                  className="inline-flex items-center gap-2 text-xs font-medium text-indigo-700 dark:text-cyan-400 hover:underline cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[var(--sarathi-mode-accent)] hover:underline cursor-pointer"
                 >
-                  <ChevronDown className="w-3.5 h-3.5" />
-                  <span>Attach untrusted external excerpt for Research evaluation</span>
+                  <FileSearch className="w-3.5 h-3.5" />
+                  <span>Attach Excerpt</span>
                 </button>
-              </div>
-            )}
+              )}
+            </div>
 
-            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {MODE_CONFIG[activeMode].prompts.map((prompt) => (
-                <button
-                  key={prompt}
-                  type="button"
-                  onClick={() =>
-                    void onSendMessage(
-                      prompt,
-                      activeMode === 'research' && untrustedText.trim()
-                        ? { label: untrustedLabel, text: untrustedText }
-                        : undefined,
-                    )
-                  }
-                  disabled={isLoading}
-                  className="text-left p-4 bg-white dark:bg-[#0D1322] border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-cyan-500/60 hover:bg-slate-50/70 dark:hover:bg-[#11192D] rounded-lg transition-colors cursor-pointer group"
-                >
-                  <p className="text-sm font-medium text-slate-800 dark:text-slate-200 group-hover:text-indigo-950 dark:group-hover:text-cyan-200 leading-snug">
-                    {prompt}
-                  </p>
-                </button>
-              ))}
+            {/* Four refined compact starter action cards */}
+            <div className="mt-5 w-full grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+              {MODE_CONFIG[activeMode].starters.map((starter) => {
+                const StarterIcon = starter.icon;
+                return (
+                  <button
+                    key={starter.prompt}
+                    type="button"
+                    onClick={() => {
+                      isNearBottomRef.current = true;
+                      void onSendMessage(
+                        starter.prompt,
+                        activeMode === 'research' && untrustedText.trim()
+                          ? { label: untrustedLabel, text: untrustedText }
+                          : undefined,
+                      );
+                    }}
+                    disabled={isLoading}
+                    className="text-left p-3 sm:p-3.5 bg-white/85 dark:bg-[#101A29]/78 backdrop-blur-sm border border-slate-200/85 dark:border-[rgba(142,185,221,0.16)] hover:border-[var(--sarathi-mode-border)] hover:bg-white dark:hover:bg-[#152236]/90 rounded-2xl transition-colors disabled:opacity-50 cursor-pointer group flex flex-col gap-1.5"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <StarterIcon className="w-4 h-4 text-[var(--sarathi-mode-accent)] shrink-0" />
+                      <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 dark:text-[#9AAEC5]/60 group-hover:text-[var(--sarathi-mode-accent)] transition-colors shrink-0" />
+                    </div>
+                    <div className="text-[12.5px] sm:text-[13px] font-semibold text-slate-900 dark:text-[#F2F6FC] leading-snug">
+                      {starter.title}
+                    </div>
+                    <p className="text-[11px] sm:text-[11.5px] text-slate-600 dark:text-[#9AAEC5] leading-snug">
+                      {starter.description}
+                    </p>
+                  </button>
+                );
+              })}
             </div>
           </div>
         ) : visibleMessages.length === 0 ? (
-          <div className="max-w-3xl mx-auto py-12 text-center text-xs text-slate-500 dark:text-slate-400">
+          <div className="max-w-3xl mx-auto py-12 text-center text-xs text-slate-500 dark:text-[#9AAEC5]">
             No messages match &quot;{messageSearch}&quot;.
           </div>
         ) : (
-          <div className="space-y-6 max-w-3xl mx-auto w-full">
+          <div className="space-y-6 max-w-3xl mx-auto w-full pb-2">
+            {/* Compact Core header during active conversation */}
+            <div className="flex items-center gap-3 pb-3 border-b border-slate-200/70 dark:border-[rgba(142,185,221,0.14)]">
+              <SarathiCore state={coreState} mode={activeMode} size="compact" />
+              <div className="min-w-0">
+                <div className="text-xs font-semibold text-slate-900 dark:text-[#F2F6FC] capitalize">
+                  {activeMode} Session
+                  {activeMode === 'companion' ? ` · ${persona}` : ''}
+                </div>
+                <div className="text-[11px] text-slate-500 dark:text-[#9AAEC5]">
+                  {getCoreStateLabel(coreState)} · Ephemeral memory only
+                </div>
+              </div>
+            </div>
+
             {visibleMessages.map((msg, visibleIdx) => {
               const opProposal = operatorProposals[msg.id];
               const isLastOverall = messages[messages.length - 1]?.id === msg.id;
@@ -1404,8 +1717,8 @@ export function CompanionView({
                     msg.role === 'user' ? 'items-end' : 'items-start'
                   }`}
                 >
-                  <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-1.5">
-                    <span className="font-medium text-slate-700 dark:text-slate-200">
+                  <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-[#9AAEC5] mb-1.5">
+                    <span className="font-medium text-slate-700 dark:text-[#DCE6F3]">
                       {msg.role === 'user' ? 'You' : 'Sārathi'}
                     </span>
                     {msg.mode && (
@@ -1425,19 +1738,19 @@ export function CompanionView({
                   </div>
 
                   {isEditingThisUserMsg ? (
-                    <div className="w-full max-w-[92%] sm:max-w-[84%] p-3 bg-white dark:bg-[#0D1322] border border-indigo-500 rounded-lg space-y-2">
+                    <div className="w-full max-w-[92%] sm:max-w-[84%] p-3 bg-white dark:bg-[#101A29] border border-[var(--sarathi-mode-border)] rounded-2xl space-y-2">
                       <textarea
                         rows={3}
                         value={editingMsgText}
                         onChange={(e) => setEditingMsgText(e.target.value)}
                         aria-label="Edit message prompt"
-                        className="w-full px-2.5 py-1.5 text-sm bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded focus:outline-none"
+                        className="w-full px-2.5 py-1.5 text-sm bg-slate-50 dark:bg-[#0A111D] text-slate-900 dark:text-[#F2F6FC] border border-slate-200 dark:border-[rgba(142,185,221,0.16)] rounded-lg focus:outline-none focus:border-[var(--sarathi-mode-accent)]"
                       />
                       <div className="flex items-center justify-end gap-2">
                         <button
                           type="button"
                           onClick={() => setEditingMsgId(null)}
-                          className="px-2.5 py-1 text-xs text-slate-600 dark:text-slate-300 hover:underline cursor-pointer"
+                          className="px-2.5 py-1 text-xs text-slate-600 dark:text-[#9AAEC5] hover:underline cursor-pointer"
                         >
                           Cancel
                         </button>
@@ -1449,7 +1762,7 @@ export function CompanionView({
                             setEditingMsgId(null);
                             if (updated) void onEditUserMessage(msg.id, updated);
                           }}
-                          className="px-3 py-1 text-xs font-medium text-white bg-indigo-700 hover:bg-indigo-600 rounded cursor-pointer"
+                          className="px-3 py-1 text-xs font-medium text-white bg-slate-900 hover:bg-slate-800 dark:bg-[#1C304A] dark:hover:bg-[#243D5E] rounded-lg cursor-pointer"
                         >
                           Save &amp; Resend
                         </button>
@@ -1457,19 +1770,19 @@ export function CompanionView({
                     </div>
                   ) : (
                     <div
-                      className={`max-w-[92%] sm:max-w-[84%] rounded-lg px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap ${
+                      className={`max-w-[92%] sm:max-w-[85%] rounded-2xl px-4 py-3.5 text-sm leading-relaxed ${
                         msg.role === 'user'
-                          ? 'bg-indigo-700 dark:bg-indigo-600 text-white'
-                          : 'bg-white dark:bg-[#0D1322] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100'
+                          ? 'bg-slate-900 dark:bg-[#16273F] dark:border dark:border-[rgba(142,185,221,0.22)] text-white'
+                          : 'bg-white/90 dark:bg-[#101A29]/88 border border-slate-200/85 dark:border-[rgba(142,185,221,0.16)] text-slate-800 dark:text-[#F2F6FC]'
                       }`}
                     >
-                      {msg.text}
+                      <MessageContent text={msg.text} isUser={msg.role === 'user'} />
 
                       {/* Structured Operator Plan Timeline + M3 Simulation & Emergency Stop */}
                       {msg.role === 'assistant' &&
                         msg.structured?.steps &&
                         msg.structured.steps.length > 0 && (
-                          <div className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 space-y-3 whitespace-normal">
+                          <div className="mt-4 pt-3.5 border-t border-slate-200 dark:border-[#243449] space-y-3 whitespace-normal">
                             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                               <div>
                                 <span className="font-semibold text-slate-900 dark:text-cyan-300">
@@ -1521,7 +1834,7 @@ export function CompanionView({
                                 return (
                                   <li
                                     key={`${msg.id}-step-${idx}`}
-                                    className="p-2.5 rounded-md bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 text-xs space-y-1.5"
+                                    className="p-3 rounded-xl bg-slate-50 dark:bg-[#151F2E] border border-slate-200 dark:border-[#243449] text-xs space-y-1.5"
                                   >
                                     <div className="flex flex-wrap items-center justify-between gap-2">
                                       <span className="font-semibold text-slate-900 dark:text-slate-100">
@@ -1636,7 +1949,7 @@ export function CompanionView({
                                   </span>
                                 </button>
                               ) : (
-                                <div className="p-3 rounded-md bg-slate-50 dark:bg-[#090F1D] border border-indigo-200 dark:border-indigo-500/40 text-xs space-y-2">
+                                <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#080B12] border border-slate-200 dark:border-[#243449] text-xs space-y-2">
                                   <div className="flex flex-wrap items-center justify-between gap-2">
                                     <span className="font-semibold text-slate-900 dark:text-slate-100">
                                       Prototype Policy Gate · Simulated Only
@@ -1714,7 +2027,7 @@ export function CompanionView({
                               {msg.structured.findings.map((finding, idx) => (
                                 <li
                                   key={`${msg.id}-finding-${idx}`}
-                                  className="p-2.5 rounded-md bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 text-xs space-y-1"
+                                  className="p-3 rounded-xl bg-slate-50 dark:bg-[#151F2E] border border-slate-200 dark:border-[#243449] text-xs space-y-1"
                                 >
                                   <div className="font-medium text-slate-900 dark:text-slate-100">
                                     {finding.claim}
@@ -1825,14 +2138,14 @@ export function CompanionView({
 
             {isLoading && !isStreamingReply && (
               <div className="flex items-start flex-col">
-                <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-1.5">
-                  <span className="font-medium text-slate-700 dark:text-slate-200">Sārathi</span>
+                <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-[#A8B6C9] mb-1.5">
+                  <span className="font-medium text-slate-700 dark:text-[#F1F5F9]">Sārathi</span>
                   <span aria-hidden="true">·</span>
                   <span>Contacting Cloud AI...</span>
                 </div>
-                <div className="w-full max-w-md p-4 bg-white dark:bg-[#0D1322] border border-slate-200 dark:border-slate-800 rounded-lg space-y-2.5">
-                  <div className="h-3 bg-slate-200/80 dark:bg-slate-800 rounded w-3/4 animate-pulse" />
-                  <div className="h-3 bg-slate-200/70 dark:bg-slate-800/80 rounded w-1/2 animate-pulse" />
+                <div className="w-full max-w-md p-4 bg-white dark:bg-[#101722] border border-slate-200 dark:border-[#243449] rounded-2xl space-y-2.5">
+                  <div className="h-3 bg-slate-200/80 dark:bg-[#151F2E] rounded w-3/4 animate-pulse" />
+                  <div className="h-3 bg-slate-200/70 dark:bg-[#151F2E]/80 rounded w-1/2 animate-pulse" />
                 </div>
               </div>
             )}
@@ -1840,24 +2153,49 @@ export function CompanionView({
             {errorState && (
               <div
                 role="alert"
-                className="p-4 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/60 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                className={`p-4 rounded-2xl border flex flex-col sm:flex-row sm:items-start justify-between gap-3 ${
+                  errorState.code === 'MISSING_API_KEY'
+                    ? 'bg-amber-50/90 dark:bg-[#151F2E] border-amber-200 dark:border-[#F7BC65]/35'
+                    : 'bg-rose-50/90 dark:bg-[#151F2E] border-rose-200 dark:border-[#FC7185]/35'
+                }`}
               >
-                <div className="flex items-start gap-2.5">
-                  <AlertCircle className="w-4 h-4 text-red-700 dark:text-red-400 shrink-0 mt-0.5" />
-                  <div>
-                    <p className="text-xs font-semibold text-red-900 dark:text-red-200">
-                      Cloud AI Request Error{errorState.code ? ` · ${errorState.code}` : ''}
+                <div className="flex items-start gap-2.5 min-w-0">
+                  <AlertCircle
+                    className={`w-4 h-4 shrink-0 mt-0.5 ${
+                      errorState.code === 'MISSING_API_KEY'
+                        ? 'text-amber-700 dark:text-[#F7BC65]'
+                        : 'text-rose-700 dark:text-[#FC7185]'
+                    }`}
+                  />
+                  <div className="space-y-1 min-w-0">
+                    <p className="text-xs font-semibold text-slate-900 dark:text-[#F1F5F9]">
+                      {errorState.code === 'MISSING_API_KEY'
+                        ? 'Cloud AI provider is not configured yet'
+                        : 'Unable to complete request'}
                     </p>
-                    <p className="text-xs text-red-800 dark:text-red-300 mt-0.5 leading-relaxed">
-                      {errorState.message}
+                    <p className="text-xs text-slate-700 dark:text-[#A8B6C9] leading-relaxed">
+                      {errorState.code === 'MISSING_API_KEY'
+                        ? 'Your message draft stays safely in the composer below. Once the server-side provider secret is configured in your environment, click Retry Request.'
+                        : errorState.message}
                     </p>
+                    {errorState.code && (
+                      <details className="pt-0.5 text-[11px] text-slate-500 dark:text-[#A8B6C9]">
+                        <summary className="cursor-pointer select-none hover:text-slate-800 dark:hover:text-[#F1F5F9]">
+                          Technical details
+                        </summary>
+                        <div className="mt-1 font-mono text-[11px]">
+                          Code: {errorState.code}
+                          {errorState.code === 'MISSING_API_KEY' ? ` · ${errorState.message}` : ''}
+                        </div>
+                      </details>
+                    )}
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => void onRetryLast()}
                   disabled={isLoading}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-red-900 dark:text-red-100 bg-white dark:bg-red-900/40 border border-red-300 dark:border-red-700 hover:bg-red-100 dark:hover:bg-red-900/70 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-900 dark:text-[#F1F5F9] bg-white dark:bg-[#101722] border border-slate-300 dark:border-[#243449] hover:bg-slate-50 dark:hover:bg-[#1C283B] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
                   Retry Request
@@ -1870,15 +2208,15 @@ export function CompanionView({
         )}
       </div>
 
-      {/* Composer */}
+      {/* Anchored Command Capsule Composer + Active Voice Presence HUD */}
       <form
         onSubmit={(e) => void handleSubmit(e)}
-        className="pt-3 border-t border-slate-200 dark:border-slate-800/80 max-w-3xl mx-auto w-full"
+        className="pt-2.5 max-w-3xl mx-auto w-full shrink-0"
       >
         {speechError && (
           <div
             role="status"
-            className="mb-2 px-3 py-2 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 rounded-md text-xs text-amber-900 dark:text-amber-200 flex flex-wrap items-center justify-between gap-2"
+            className="mb-2 px-3 py-2 bg-amber-50 dark:bg-[#101A29] border border-amber-200 dark:border-[#F7BC65]/40 rounded-xl text-xs text-amber-900 dark:text-[#F7BC65] flex flex-wrap items-center justify-between gap-2"
           >
             <span>{speechError}</span>
             <div className="flex items-center gap-3 shrink-0">
@@ -1891,7 +2229,7 @@ export function CompanionView({
                       setSpeechErrorIsPolicy(false);
                     });
                   }}
-                  className="text-indigo-800 dark:text-cyan-300 font-semibold hover:underline cursor-pointer"
+                  className="text-[var(--sarathi-mode-accent)] font-semibold hover:underline cursor-pointer"
                 >
                   Grant Mic Permission
                 </button>
@@ -1899,7 +2237,7 @@ export function CompanionView({
               <button
                 type="button"
                 onClick={onOpenPrivacyControls}
-                className="text-slate-700 dark:text-slate-300 hover:underline cursor-pointer"
+                className="text-slate-700 dark:text-[#DCE6F3] hover:underline cursor-pointer"
               >
                 Privacy Controls
               </button>
@@ -1909,7 +2247,7 @@ export function CompanionView({
                   setSpeechError(null);
                   setSpeechErrorIsPolicy(false);
                 }}
-                className="text-amber-800 dark:text-amber-300 hover:underline font-medium cursor-pointer"
+                className="text-amber-800 dark:text-[#F7BC65] hover:underline font-medium cursor-pointer"
               >
                 Dismiss
               </button>
@@ -1917,87 +2255,189 @@ export function CompanionView({
           </div>
         )}
 
-        {isListening && (
+        {/* Voice Presence HUD — rendered only during real listening or active TTS playback */}
+        {showVoiceHud && (
           <div
             aria-live="polite"
-            className="mb-2 px-3 py-2 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 rounded-md flex items-center justify-between gap-3 text-xs text-emerald-800 dark:text-emerald-300"
+            className="mb-2 px-3.5 py-2 sarathi-glass border border-[var(--sarathi-mode-border)] rounded-xl flex items-center justify-between gap-3 text-xs text-slate-800 dark:text-[#F2F6FC]"
           >
-            <span className="truncate">
-              Voice dictation active ({speechLang}) · Speak clearly to transcribe before sending
-            </span>
-            <VoiceWaveform analyser={analyserNode} isActive={isListening} />
-          </div>
-        )}
-
-        {/* Voice Controls Strip */}
-        <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600 dark:text-slate-400">
-          <div className="flex flex-wrap items-center gap-2">
-            <label htmlFor="sarathi-speech-lang" className="text-slate-500 dark:text-slate-400">
-              Voice Lang:
-            </label>
-            <select
-              id="sarathi-speech-lang"
-              value={speechLang}
-              onChange={(e) => setSpeechLang(e.target.value as SpeechLang)}
-              disabled={isListening}
-              aria-label="Speech recognition and playback language"
-              className="px-2 py-1 text-[11px] bg-white dark:bg-[#0D1322] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded focus:outline-none focus:border-indigo-600 dark:focus:border-cyan-500"
-            >
-              {SPEECH_LANGUAGES.map((lang) => (
-                <option key={lang.id} value={lang.id}>
-                  {lang.label}
-                </option>
-              ))}
-            </select>
-
-            {isTtsSupported && (
+            <div className="flex items-center gap-2.5 min-w-0">
+              {isListening ? (
+                <Mic className="w-3.5 h-3.5 text-emerald-600 dark:text-[#35D49A] shrink-0" />
+              ) : (
+                <Volume2 className="w-3.5 h-3.5 text-[var(--sarathi-mode-accent)] shrink-0" />
+              )}
+              <span className="truncate font-medium">
+                {isListening
+                  ? `Listening (${speechLang})`
+                  : `Reading aloud (${speechLang})`}
+              </span>
+              {ttsClippedNotice && !isListening && (
+                <span className="hidden sm:inline text-[11px] text-amber-700 dark:text-[#F7BC65]">
+                  · capped at 1,200 chars
+                </span>
+              )}
+            </div>
+            <div className="flex items-center gap-3 shrink-0">
+              {isListening && <VoiceWaveform analyser={analyserNode} isActive={isListening} />}
               <button
                 type="button"
                 onClick={() => {
-                  if (voiceOutputEnabled) stopSpeaking();
-                  setVoiceOutputEnabled((prev) => !prev);
+                  if (isListening) stopVoiceRecognition();
+                  if (speakingMsgId !== null) stopSpeaking();
                 }}
-                aria-pressed={voiceOutputEnabled}
-                className={`inline-flex items-center gap-1 px-2 py-1 text-[11px] font-medium rounded border transition-colors cursor-pointer ${
-                  voiceOutputEnabled
-                    ? 'bg-indigo-50 dark:bg-indigo-500/15 text-indigo-800 dark:text-cyan-300 border-indigo-200 dark:border-indigo-500/40'
-                    : 'bg-white dark:bg-[#0D1322] text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700 hover:text-slate-900 dark:hover:text-slate-200'
-                }`}
+                className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium rounded-lg bg-slate-100 dark:bg-[#152236] hover:bg-slate-200 dark:hover:bg-[#1C2E49] text-slate-800 dark:text-[#F2F6FC] cursor-pointer"
               >
-                {voiceOutputEnabled ? (
-                  <Volume2 className="w-3 h-3" />
-                ) : (
-                  <VolumeX className="w-3 h-3" />
-                )}
-                <span>Auto Voice Reply: {voiceOutputEnabled ? 'On' : 'Off'}</span>
+                <Square className="w-3 h-3" />
+                <span>Stop</span>
               </button>
+            </div>
+          </div>
+        )}
+
+        <div className="relative flex items-end gap-1.5 sm:gap-2 sarathi-glass border border-slate-200/90 dark:border-[rgba(142,185,221,0.18)] focus-within:border-[var(--sarathi-mode-accent)] focus-within:ring-2 focus-within:ring-[var(--sarathi-mode-soft)] rounded-2xl p-2 sm:p-2.5 shadow-sm dark:shadow-[0_14px_36px_rgba(0,0,0,0.42)] transition-[border-color,box-shadow]">
+          {/* Accessible Composer Settings Popover (Voice Lang, Auto Reply, Memory, Excerpt) */}
+          <div ref={settingsPopoverRef} className="relative shrink-0">
+            <button
+              type="button"
+              onClick={() => setComposerSettingsOpen((prev) => !prev)}
+              aria-haspopup="menu"
+              aria-expanded={composerSettingsOpen}
+              aria-label="Composer voice and context settings"
+              title="Voice & context settings"
+              className={`p-2 rounded-xl border transition-colors cursor-pointer ${
+                composerSettingsOpen
+                  ? 'bg-[var(--sarathi-mode-soft)] text-[var(--sarathi-mode-accent)] border-[var(--sarathi-mode-border)]'
+                  : 'bg-slate-50/80 dark:bg-[#0A111D]/80 text-slate-600 dark:text-[#9AAEC5] border-slate-200/80 dark:border-[rgba(142,185,221,0.16)] hover:text-slate-900 dark:hover:text-[#F2F6FC] hover:bg-slate-100 dark:hover:bg-[#152236]'
+              }`}
+            >
+              <SlidersHorizontal className="w-4 h-4" />
+            </button>
+
+            {composerSettingsOpen && (
+              <div
+                role="dialog"
+                aria-label="Voice and session controls"
+                className="sarathi-dialog-enter absolute bottom-full left-0 mb-2 z-40 w-64 bg-white dark:bg-[#0A111D] border border-slate-200 dark:border-[rgba(142,185,221,0.18)] rounded-2xl shadow-xl dark:shadow-[0_20px_50px_rgba(0,0,0,0.55)] p-3.5 space-y-3 text-xs"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-[10.5px] font-semibold uppercase tracking-[0.09em] text-slate-500 dark:text-[#9AAEC5]">
+                    Composer Controls
+                  </span>
+                  <span
+                    className={`text-[10.5px] font-medium ${
+                      !voicePermission || browserMicPermission === 'denied'
+                        ? 'text-amber-700 dark:text-[#F7BC65]'
+                        : 'text-emerald-700 dark:text-[#35D49A]'
+                    }`}
+                  >
+                    {!voicePermission
+                      ? 'Mic Revoked'
+                      : browserMicPermission === 'denied'
+                        ? 'Mic Denied'
+                        : 'Mic Ready'}
+                  </span>
+                </div>
+
+                <div className="space-y-1">
+                  <label
+                    htmlFor="sarathi-speech-lang"
+                    className="block text-[11px] font-medium text-slate-700 dark:text-[#DCE6F3]"
+                  >
+                    Voice Language
+                  </label>
+                  <select
+                    id="sarathi-speech-lang"
+                    value={speechLang}
+                    onChange={(e) => setSpeechLang(e.target.value as SpeechLang)}
+                    disabled={isListening}
+                    aria-label="Speech recognition and playback language"
+                    className="w-full px-2.5 py-1.5 text-xs bg-slate-50 dark:bg-[#101A29] text-slate-900 dark:text-[#F2F6FC] border border-slate-200 dark:border-[rgba(142,185,221,0.16)] rounded-xl focus:outline-none focus:border-[var(--sarathi-mode-accent)]"
+                  >
+                    {SPEECH_LANGUAGES.map((lang) => (
+                      <option key={lang.id} value={lang.id}>
+                        {lang.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {isTtsSupported && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (voiceOutputEnabled) stopSpeaking();
+                      setVoiceOutputEnabled((prev) => !prev);
+                    }}
+                    aria-pressed={voiceOutputEnabled}
+                    className={`w-full flex items-center justify-between gap-2 px-3 py-2 text-xs font-medium rounded-xl border transition-colors cursor-pointer ${
+                      voiceOutputEnabled
+                        ? 'bg-[var(--sarathi-mode-soft)] text-[var(--sarathi-mode-accent)] border-[var(--sarathi-mode-border)]'
+                        : 'bg-slate-50 dark:bg-[#101A29] text-slate-700 dark:text-[#DCE6F3] border-slate-200 dark:border-[rgba(142,185,221,0.16)]'
+                    }`}
+                  >
+                    <span className="inline-flex items-center gap-1.5">
+                      {voiceOutputEnabled ? (
+                        <Volume2 className="w-3.5 h-3.5" />
+                      ) : (
+                        <VolumeX className="w-3.5 h-3.5" />
+                      )}
+                      <span>Auto Voice Reply</span>
+                    </span>
+                    <span className="font-mono text-[10px]">
+                      {voiceOutputEnabled ? 'On' : 'Off'}
+                    </span>
+                  </button>
+                )}
+
+                <div className="pt-2 border-t border-slate-200/80 dark:border-[rgba(142,185,221,0.14)] space-y-1.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowMemoryDrawer((prev) => !prev);
+                      setComposerSettingsOpen(false);
+                    }}
+                    className="w-full flex items-center justify-between gap-2 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-[#DCE6F3] hover:bg-slate-100 dark:hover:bg-[#152236] rounded-xl transition-colors cursor-pointer"
+                  >
+                    <span className="inline-flex items-center gap-1.5">
+                      <Bookmark className="w-3.5 h-3.5 text-[var(--sarathi-mode-accent)]" />
+                      <span>Session Memory</span>
+                    </span>
+                    <span className="font-mono text-[10px] text-slate-500 dark:text-[#9AAEC5]">
+                      {memoryPaused ? 'Paused' : memoryNotes.length}
+                    </span>
+                  </button>
+
+                  {activeMode === 'research' && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setShowUntrustedBox((prev) => !prev);
+                        setComposerSettingsOpen(false);
+                      }}
+                      className="w-full flex items-center justify-between gap-2 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-[#DCE6F3] hover:bg-slate-100 dark:hover:bg-[#152236] rounded-xl transition-colors cursor-pointer"
+                    >
+                      <span className="inline-flex items-center gap-1.5">
+                        <FileSearch className="w-3.5 h-3.5 text-[var(--sarathi-mode-accent)]" />
+                        <span>Source Excerpt</span>
+                      </span>
+                      <span className="font-mono text-[10px] text-slate-500 dark:text-[#9AAEC5]">
+                        {untrustedText.trim() ? 'Loaded' : 'Empty'}
+                      </span>
+                    </button>
+                  )}
+                </div>
+              </div>
             )}
           </div>
 
-          <span
-            className={
-              !voicePermission || browserMicPermission === 'denied'
-                ? 'text-amber-700 dark:text-amber-300 font-medium'
-                : 'text-slate-500 dark:text-slate-400'
-            }
-          >
-            {!voicePermission
-              ? 'Mic Policy: Revoked'
-              : browserMicPermission === 'denied'
-                ? 'Browser Mic: Denied'
-                : browserMicPermission === 'granted'
-                  ? 'Mic Ready (Server + Browser)'
-                  : 'Mic Policy: Allowed'}
-          </span>
-        </div>
-
-        <div className="flex items-end gap-2 sm:gap-3 bg-white dark:bg-[#0D1322] border border-slate-300 dark:border-slate-700 focus-within:border-indigo-600 dark:focus-within:border-cyan-500 focus-within:ring-2 focus-within:ring-indigo-100 dark:focus-within:ring-cyan-500/20 rounded-lg p-2.5 transition-shadow">
           <label htmlFor="sarathi-prompt" className="sr-only">
             Message Sārathi
           </label>
           <textarea
+            ref={textareaRef}
             id="sarathi-prompt"
-            rows={2}
+            rows={1}
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => {
@@ -2010,14 +2450,14 @@ export function CompanionView({
             }}
             placeholder={
               isListening
-                ? 'Listening... speak clearly to transcribe into this input box'
+                ? 'Listening... speak clearly to transcribe'
                 : activeMode === 'operator'
-                  ? 'Describe a task to decompose into bounded plan steps & approval gates...'
+                  ? 'Describe a task to decompose into bounded plan steps...'
                   : activeMode === 'research'
-                    ? 'Ask Sārathi to evaluate evidence, specs, or your pasted excerpt...'
-                    : 'Ask Sārathi about daily focus, architecture boundaries, or Gate 0...'
+                    ? 'Ask Sārathi to evaluate evidence, specs, or an excerpt...'
+                    : 'Ask Sārathi anything...'
             }
-            className="flex-1 resize-none bg-transparent text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none px-1.5 py-1"
+            className="flex-1 resize-none bg-transparent text-sm leading-relaxed text-slate-900 dark:text-[#F2F6FC] placeholder:text-slate-400 dark:placeholder:text-[#9AAEC5]/60 focus:outline-none px-1.5 py-2 max-h-36 overflow-y-auto"
           />
 
           <button
@@ -2043,20 +2483,20 @@ export function CompanionView({
                     ? 'Stop voice transcription'
                     : 'Transcribe voice to text'
             }
-            className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-md border transition-colors whitespace-nowrap shrink-0 ${
+            className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 text-xs font-medium rounded-xl border transition-colors whitespace-nowrap shrink-0 ${
               !isSpeechSupported || isLoading
-                ? 'bg-slate-100 dark:bg-slate-900 text-slate-400 dark:text-slate-600 border-slate-200 dark:border-slate-800 cursor-not-allowed'
+                ? 'bg-slate-100 dark:bg-[#0A111D] text-slate-400 dark:text-[#9AAEC5]/40 border-slate-200 dark:border-[rgba(142,185,221,0.12)] cursor-not-allowed'
                 : !voicePermission || browserMicPermission === 'denied'
-                  ? 'bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-700 hover:bg-amber-100 dark:hover:bg-amber-900/50 cursor-pointer'
+                  ? 'bg-amber-50 dark:bg-[#0A111D] text-amber-800 dark:text-[#F7BC65] border-amber-300 dark:border-[#F7BC65]/40 hover:bg-amber-100 dark:hover:bg-[#152236] cursor-pointer'
                   : isListening
-                    ? 'bg-red-50 dark:bg-red-950/60 text-red-800 dark:text-red-300 border-red-300 dark:border-red-700 hover:bg-red-100 dark:hover:bg-red-900/60 cursor-pointer'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer'
+                    ? 'bg-emerald-50 dark:bg-[#0A111D] text-emerald-700 dark:text-[#35D49A] border-emerald-300 dark:border-[#35D49A]/50 hover:bg-emerald-100 dark:hover:bg-[#152236] cursor-pointer'
+                    : 'bg-slate-50/80 dark:bg-[#0A111D]/80 text-slate-700 dark:text-[#DCE6F3] border-slate-200/80 dark:border-[rgba(142,185,221,0.16)] hover:bg-slate-100 dark:hover:bg-[#152236] cursor-pointer'
             }`}
           >
             {isListening ? (
               <>
                 <MicOff className="w-3.5 h-3.5" />
-                <span>Listening</span>
+                <span className="hidden sm:inline">Stop</span>
               </>
             ) : !voicePermission ? (
               <>
@@ -2075,25 +2515,25 @@ export function CompanionView({
             <button
               type="button"
               onClick={onCancelRequest}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-slate-800 dark:text-slate-100 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-slate-800 dark:text-[#F2F6FC] bg-slate-100 dark:bg-[#152236] hover:bg-slate-200 dark:hover:bg-[#1C2E49] border border-slate-200 dark:border-[rgba(142,185,221,0.2)] rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Square className="w-3.5 h-3.5" />
-              Stop
+              <span>Stop</span>
             </button>
           ) : (
             <button
               type="submit"
               disabled={!input.trim()}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-white bg-indigo-700 hover:bg-indigo-600 disabled:bg-slate-300 dark:disabled:bg-slate-800 dark:disabled:text-slate-500 disabled:cursor-not-allowed rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-white bg-slate-900 hover:bg-slate-800 dark:bg-[var(--sarathi-mode-soft)] dark:text-[#F2F6FC] dark:border dark:border-[var(--sarathi-mode-border)] dark:hover:brightness-110 disabled:bg-slate-300 dark:disabled:bg-[#0A111D] dark:disabled:border-[rgba(142,185,221,0.12)] dark:disabled:text-[#9AAEC5]/40 disabled:cursor-not-allowed rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>Send</span>
               <ArrowUp className="w-3.5 h-3.5" />
             </button>
           )}
         </div>
-        <p className="mt-2 text-[11px] text-slate-500 dark:text-slate-400 flex flex-wrap items-center justify-between gap-2">
-          <span>Enter to send · Shift+Enter for new line · Permission-checked Web Speech + TTS active</span>
-          <span>Requests routed server-side · Zero browser key exposure</span>
+        <p className="mt-1.5 text-[10.5px] text-slate-500 dark:text-[#9AAEC5]/80 flex items-center justify-between gap-2 px-1.5">
+          <span>Enter to send · Shift+Enter for new line</span>
+          <span className="hidden sm:inline">Ephemeral session · Synthetic data only</span>
         </p>
       </form>
     </div>

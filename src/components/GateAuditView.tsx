@@ -34,15 +34,15 @@ export function GateAuditView({
   return (
     <div className="max-w-6xl mx-auto w-full px-4 sm:px-8 py-8 space-y-10">
       {/* Header Summary */}
-      <section className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-slate-200 dark:border-slate-800">
+      <section className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-slate-200 dark:border-[rgba(142,185,221,0.16)]">
         <div>
-          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+          <p className="text-xs font-medium text-slate-500 dark:text-[#9AAEC5]">
             Audit Baseline · 08 December 2026 · SAR-DOC-001 & SAR-DOC-002
           </p>
-          <h1 className="text-2xl sm:text-3xl font-semibold text-slate-900 dark:text-slate-50 mt-1">
+          <h1 className="text-2xl sm:text-3xl font-semibold text-slate-900 dark:text-[#F2F6FC] mt-1">
             Gate 0 & Repository Audit
           </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400 mt-2 max-w-2xl leading-relaxed">
+          <p className="text-sm text-slate-600 dark:text-[#9AAEC5] mt-2 max-w-2xl leading-relaxed">
             Product Charter v1.0 is approved, while PRD v1.0 (198 requirements across 16 modules)
             and candidate v1.1 await reconciliation. Use this register to review Gate 0 readiness
             and inspect the source specification files directly.
@@ -50,7 +50,7 @@ export function GateAuditView({
         </div>
 
         <div className="text-left md:text-right shrink-0">
-          <div className="text-xs text-slate-500 dark:text-slate-400">Local Review Progress</div>
+          <div className="text-xs text-slate-500 dark:text-[#9AAEC5]">Local Review Progress</div>
           <div className="text-2xl font-semibold font-mono tabular-nums text-slate-900 dark:text-cyan-300 mt-0.5">
             {checkedStartIds.length} / {GATE_ZERO_ITEMS.length}
           </div>
@@ -60,7 +60,7 @@ export function GateAuditView({
       {/* Gate 0 Table */}
       <section aria-labelledby="gate0-heading" className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <h2 id="gate0-heading" className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+          <h2 id="gate0-heading" className="text-lg font-semibold text-slate-900 dark:text-[#F2F6FC]">
             01. Gate 0 Pre-Implementation Checklist
           </h2>
           <div className="relative w-full sm:w-72">
@@ -71,16 +71,16 @@ export function GateAuditView({
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Filter requirements..."
               aria-label="Filter Gate 0 requirements"
-              className="w-full pl-9 pr-3 py-1.5 text-sm bg-white dark:bg-[#0D1322] text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-md focus:outline-none focus:border-indigo-600 dark:focus:border-cyan-500"
+              className="w-full pl-9 pr-3 py-1.5 text-sm bg-white dark:bg-[#101A29]/85 text-slate-900 dark:text-[#F2F6FC] border border-slate-200 dark:border-slate-700 rounded-md focus:outline-none focus:border-indigo-600 dark:focus:border-cyan-500"
             />
           </div>
         </div>
 
-        <div className="bg-white dark:bg-[#0D1322] border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden">
+        <div className="bg-white dark:bg-[#101A29]/85 border border-slate-200 dark:border-[rgba(142,185,221,0.16)] rounded-xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#090F1D] text-xs font-medium text-slate-600 dark:text-slate-400">
+                <tr className="border-b border-slate-200 dark:border-[rgba(142,185,221,0.16)] bg-slate-50 dark:bg-[#0A111D] text-xs font-medium text-slate-600 dark:text-[#9AAEC5]">
                   <th className="py-3 px-4 w-12">Check</th>
                   <th className="py-3 px-4 w-28">ID</th>
                   <th className="py-3 px-4">Requirement</th>
@@ -88,10 +88,10 @@ export function GateAuditView({
                   <th className="py-3 px-4 w-52">Recorded Audit Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200 dark:divide-slate-800 text-sm">
+              <tbody className="divide-y divide-slate-200 dark:divide-[rgba(142,185,221,0.14)] text-sm">
                 {filteredGateItems.length === 0 ? (
                   <tr>
-                    <td colSpan={5} className="py-8 px-4 text-center text-slate-500 dark:text-slate-400">
+                    <td colSpan={5} className="py-8 px-4 text-center text-slate-500 dark:text-[#9AAEC5]">
                       No Gate 0 requirements match "{searchQuery}".
                     </td>
                   </tr>
@@ -117,10 +117,10 @@ export function GateAuditView({
                         <td className="py-3 px-4 align-top font-mono tabular-nums text-xs font-medium text-slate-700 dark:text-slate-300">
                           {item.id}
                         </td>
-                        <td className="py-3 px-4 align-top text-slate-900 dark:text-slate-100 font-medium">
+                        <td className="py-3 px-4 align-top text-slate-900 dark:text-[#F2F6FC] font-medium">
                           {item.requirement}
                         </td>
-                        <td className="py-3 px-4 align-top text-slate-600 dark:text-slate-400">
+                        <td className="py-3 px-4 align-top text-slate-600 dark:text-[#9AAEC5]">
                           {item.evidenceNeeded}
                         </td>
                         <td className="py-3 px-4 align-top text-xs text-slate-700 dark:text-slate-300">
@@ -139,10 +139,10 @@ export function GateAuditView({
       {/* Live Repository Documentation Reader */}
       <section aria-labelledby="repo-docs-heading" className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <h2 id="repo-docs-heading" className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+          <h2 id="repo-docs-heading" className="text-lg font-semibold text-slate-900 dark:text-[#F2F6FC]">
             02. Source Repository Documents
           </h2>
-          <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg">
+          <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-[rgba(142,185,221,0.16)] rounded-xl">
             {docs.map((doc) => (
               <button
                 key={doc.id}
@@ -151,7 +151,7 @@ export function GateAuditView({
                 className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   (activeDoc?.id ?? selectedDocId) === doc.id
                     ? 'bg-white dark:bg-indigo-600 text-slate-900 dark:text-white shadow-xs'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+                    : 'text-slate-600 dark:text-[#9AAEC5] hover:text-slate-900 dark:hover:text-slate-100'
                 }`}
               >
                 {doc.path}
@@ -160,7 +160,7 @@ export function GateAuditView({
           </div>
         </div>
 
-        <div className="bg-white dark:bg-[#0D1322] border border-slate-200 dark:border-slate-800 rounded-lg p-6">
+        <div className="bg-white dark:bg-[#101A29]/85 border border-slate-200 dark:border-[rgba(142,185,221,0.16)] rounded-xl p-6">
           {docsLoading ? (
             <div className="space-y-3">
               <div className="h-4 bg-slate-200 dark:bg-slate-800 rounded w-1/3 animate-pulse" />
@@ -169,9 +169,9 @@ export function GateAuditView({
             </div>
           ) : activeDoc ? (
             <div>
-              <div className="flex items-center gap-2 pb-4 mb-4 border-b border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400">
+              <div className="flex items-center gap-2 pb-4 mb-4 border-b border-slate-200 dark:border-[rgba(142,185,221,0.16)] text-xs text-slate-600 dark:text-[#9AAEC5]">
                 <FileText className="w-4 h-4 text-slate-500 dark:text-cyan-400" />
-                <span className="font-semibold text-slate-900 dark:text-slate-100">
+                <span className="font-semibold text-slate-900 dark:text-[#F2F6FC]">
                   {activeDoc.title}
                 </span>
                 <span aria-hidden="true">·</span>
@@ -182,7 +182,7 @@ export function GateAuditView({
               </pre>
             </div>
           ) : (
-            <p className="text-sm text-slate-500 dark:text-slate-400">
+            <p className="text-sm text-slate-500 dark:text-[#9AAEC5]">
               No repository documentation loaded.
             </p>
           )}
@@ -192,19 +192,19 @@ export function GateAuditView({
       {/* M0 Founder & Architecture Decision Log */}
       <section aria-labelledby="adr-log-heading" className="space-y-4">
         <div>
-          <h2 id="adr-log-heading" className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+          <h2 id="adr-log-heading" className="text-lg font-semibold text-slate-900 dark:text-[#F2F6FC]">
             03. Architecture &amp; Founder Decision Log (M0 ADRs)
           </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+          <p className="text-xs text-slate-500 dark:text-[#9AAEC5] mt-1">
             Tracks START-006 open questions and separates prototype enforcement from canonical architecture decisions.
           </p>
         </div>
 
-        <div className="bg-white dark:bg-[#0D1322] border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden">
+        <div className="bg-white dark:bg-[#101A29]/85 border border-slate-200 dark:border-[rgba(142,185,221,0.16)] rounded-xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#090F1D] text-xs font-medium text-slate-600 dark:text-slate-400">
+                <tr className="border-b border-slate-200 dark:border-[rgba(142,185,221,0.16)] bg-slate-50 dark:bg-[#0A111D] text-xs font-medium text-slate-600 dark:text-[#9AAEC5]">
                   <th className="py-3 px-4 w-24">ADR ID</th>
                   <th className="py-3 px-4 w-52">Topic</th>
                   <th className="py-3 px-4">Options &amp; Scope</th>
@@ -213,22 +213,22 @@ export function GateAuditView({
                   <th className="py-3 px-4 w-40">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200 dark:divide-slate-800 text-xs sm:text-sm">
+              <tbody className="divide-y divide-slate-200 dark:divide-[rgba(142,185,221,0.14)] text-xs sm:text-sm">
                 {FOUNDER_DECISIONS.map((adr) => (
                   <tr key={adr.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors">
                     <td className="py-3 px-4 align-top font-mono tabular-nums text-xs font-medium text-indigo-800 dark:text-cyan-400">
                       {adr.id}
                     </td>
-                    <td className="py-3 px-4 align-top font-medium text-slate-900 dark:text-slate-100">
+                    <td className="py-3 px-4 align-top font-medium text-slate-900 dark:text-[#F2F6FC]">
                       {adr.topic}
                     </td>
-                    <td className="py-3 px-4 align-top text-slate-600 dark:text-slate-400">
+                    <td className="py-3 px-4 align-top text-slate-600 dark:text-[#9AAEC5]">
                       {adr.options}
                     </td>
                     <td className="py-3 px-4 align-top text-slate-700 dark:text-slate-300">
                       {adr.recordedDisposition}
                     </td>
-                    <td className="py-3 px-4 align-top text-xs text-slate-600 dark:text-slate-400">
+                    <td className="py-3 px-4 align-top text-xs text-slate-600 dark:text-[#9AAEC5]">
                       {adr.owner}
                     </td>
                     <td

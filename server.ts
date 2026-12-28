@@ -612,10 +612,12 @@ export function createApp(options?: {
   // Security headers (preserve iframe embedding in AI Studio; no X-Frame-Options)
   app.use((_req: Request, res: Response, next: NextFunction) => {
     const isProd = process.env.NODE_ENV === 'production';
-    const scriptSrc = isProd ? "'self'" : "'self' 'unsafe-inline'";
+    const scriptSrc = isProd
+      ? "'self' https://apis.google.com"
+      : "'self' 'unsafe-inline' https://apis.google.com";
     res.setHeader(
       'Content-Security-Policy',
-      `default-src 'self'; script-src ${scriptSrc}; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'`,
+      `default-src 'self'; script-src ${scriptSrc}; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://lh3.googleusercontent.com; frame-src 'self' https://gen-lang-client-0416201902.firebaseapp.com https://accounts.google.com; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://sheets.googleapis.com https://gmail.googleapis.com https://tasks.googleapis.com https://meet.googleapis.com https://people.googleapis.com https://drive.googleapis.com; object-src 'none'; base-uri 'self'`,
     );
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'no-referrer');

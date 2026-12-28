@@ -7,7 +7,7 @@
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
-/* Customizable interface accent palettes (default "indigo" uses built-in Tailwind tokens) */
+/* Customizable user shell accent palettes (independent from mode-accent tokens) */
 :root[data-accent="emerald"] {
   --color-indigo-50: #ecfdf5;
   --color-indigo-100: #d1fae5;
@@ -103,9 +103,129 @@
   --color-cyan-600: #ea580c;
 }
 
+/* SĀRATHI NEXUS 2030 Spatial Design Tokens */
+/* Light Mode — Soft Porcelain */
+:root {
+  color-scheme: light;
+  --sarathi-canvas: #f3f6fa;
+  --sarathi-elevated-canvas: #eef2f8;
+  --sarathi-surface: #ffffff;
+  --sarathi-elevated: #eaf0f7;
+  --sarathi-glass: rgba(255, 255, 255, 0.86);
+  --sarathi-border: rgba(15, 23, 42, 0.11);
+  --sarathi-border-strong: rgba(15, 23, 42, 0.2);
+  --sarathi-text: #0f172a;
+  --sarathi-text-secondary: #475569;
+  --sarathi-teal: #0f766e;
+  --sarathi-companion: #0d9488;
+  --sarathi-operator: #2563eb;
+  --sarathi-research: #7c3aed;
+  --sarathi-success: #047857;
+  --sarathi-warning: #b45309;
+  --sarathi-error: #be123c;
+  --sarathi-mode-accent: var(--sarathi-companion);
+  --sarathi-mode-secondary: #0891b2;
+  --sarathi-mode-soft: rgba(13, 148, 136, 0.1);
+  --sarathi-mode-border: rgba(13, 148, 136, 0.28);
+  --sarathi-halo: rgba(13, 148, 136, 0.15);
+  --sarathi-halo-secondary: rgba(8, 145, 178, 0.08);
+  --sarathi-scrollbar-thumb: rgba(71, 85, 105, 0.28);
+  --sarathi-scrollbar-thumb-hover: rgba(71, 85, 105, 0.45);
+}
+
+/* Dark Mode — Midnight Obsidian */
+.dark {
+  color-scheme: dark;
+  --sarathi-canvas: #05070e;
+  --sarathi-elevated-canvas: #0a111d;
+  --sarathi-surface: #101a29;
+  --sarathi-elevated: #152236;
+  --sarathi-glass: rgba(19, 32, 49, 0.82);
+  --sarathi-border: rgba(142, 185, 221, 0.16);
+  --sarathi-border-strong: rgba(142, 185, 221, 0.28);
+  --sarathi-text: #f2f6fc;
+  --sarathi-text-secondary: #9aaec5;
+  --sarathi-teal: #2ef6ce;
+  --sarathi-companion: #2ef6ce;
+  --sarathi-operator: #7699ff;
+  --sarathi-research: #bd9cff;
+  --sarathi-success: #35d49a;
+  --sarathi-warning: #f7bc65;
+  --sarathi-error: #fc7185;
+  --sarathi-mode-accent: var(--sarathi-companion);
+  --sarathi-mode-secondary: #38bdf8;
+  --sarathi-mode-soft: rgba(46, 246, 206, 0.11);
+  --sarathi-mode-border: rgba(46, 246, 206, 0.34);
+  --sarathi-halo: rgba(46, 246, 206, 0.2);
+  --sarathi-halo-secondary: rgba(56, 189, 248, 0.08);
+  --sarathi-scrollbar-thumb: rgba(142, 185, 221, 0.22);
+  --sarathi-scrollbar-thumb-hover: rgba(142, 185, 221, 0.38);
+}
+
+/* Mode environments — Aurora (Companion), Command (Operator), Prism (Research) */
+[data-mode="companion"] {
+  --sarathi-mode-accent: var(--sarathi-companion);
+  --sarathi-mode-secondary: #0891b2;
+  --sarathi-mode-soft: rgba(13, 148, 136, 0.1);
+  --sarathi-mode-border: rgba(13, 148, 136, 0.3);
+  --sarathi-halo: rgba(13, 148, 136, 0.15);
+  --sarathi-halo-secondary: rgba(8, 145, 178, 0.08);
+}
+
+.dark [data-mode="companion"] {
+  --sarathi-mode-accent: var(--sarathi-companion);
+  --sarathi-mode-secondary: #22d3ee;
+  --sarathi-mode-soft: rgba(46, 246, 206, 0.11);
+  --sarathi-mode-border: rgba(46, 246, 206, 0.35);
+  --sarathi-halo: rgba(46, 246, 206, 0.2);
+  --sarathi-halo-secondary: rgba(34, 211, 238, 0.09);
+}
+
+[data-mode="operator"] {
+  --sarathi-mode-accent: var(--sarathi-operator);
+  --sarathi-mode-secondary: #0284c7;
+  --sarathi-mode-soft: rgba(37, 99, 235, 0.09);
+  --sarathi-mode-border: rgba(37, 99, 235, 0.28);
+  --sarathi-halo: rgba(37, 99, 235, 0.14);
+  --sarathi-halo-secondary: rgba(2, 132, 199, 0.08);
+}
+
+.dark [data-mode="operator"] {
+  --sarathi-mode-accent: var(--sarathi-operator);
+  --sarathi-mode-secondary: #60a5fa;
+  --sarathi-mode-soft: rgba(118, 153, 255, 0.12);
+  --sarathi-mode-border: rgba(118, 153, 255, 0.36);
+  --sarathi-halo: rgba(118, 153, 255, 0.21);
+  --sarathi-halo-secondary: rgba(96, 165, 250, 0.09);
+}
+
+[data-mode="research"] {
+  --sarathi-mode-accent: var(--sarathi-research);
+  --sarathi-mode-secondary: #0284c7;
+  --sarathi-mode-soft: rgba(124, 58, 237, 0.09);
+  --sarathi-mode-border: rgba(124, 58, 237, 0.28);
+  --sarathi-halo: rgba(124, 58, 237, 0.14);
+  --sarathi-halo-secondary: rgba(2, 132, 199, 0.07);
+}
+
+.dark [data-mode="research"] {
+  --sarathi-mode-accent: var(--sarathi-research);
+  --sarathi-mode-secondary: #7dd3fc;
+  --sarathi-mode-soft: rgba(189, 156, 255, 0.12);
+  --sarathi-mode-border: rgba(189, 156, 255, 0.36);
+  --sarathi-halo: rgba(189, 156, 255, 0.2);
+  --sarathi-halo-secondary: rgba(125, 211, 252, 0.09);
+}
+
 @layer base {
   body {
     font-family: var(--font-sans);
+    background-color: var(--sarathi-canvas);
+    color: var(--sarathi-text);
+  }
+
+  .dark body {
+    letter-spacing: 0.005em;
   }
 
   h1, h2, h3, .font-display {
@@ -116,16 +236,96 @@
   .tabular-nums {
     font-variant-numeric: tabular-nums;
   }
+
+  /* Custom subtle scrollbars — removes glaring white browser scrollbars in dark mode */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--sarathi-scrollbar-thumb) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--sarathi-scrollbar-thumb);
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--sarathi-scrollbar-thumb-hover);
+  }
 }
 
+/* Spatial glass surface helper (restricted to floating chrome and inspector) */
+.sarathi-glass {
+  background-color: var(--sarathi-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Layer 0 ambient environment backdrops per mode */
+.sarathi-ambient-canvas {
+  position: relative;
+  transition: background-image 250ms cubic-bezier(0.16, 1, 0.3, 1);
+  background-image:
+    radial-gradient(ellipse 58% 44% at 50% 18%, var(--sarathi-halo) 0%, transparent 68%),
+    radial-gradient(ellipse 46% 36% at 82% 84%, var(--sarathi-halo-secondary) 0%, transparent 72%);
+}
+
+[data-mode="operator"] .sarathi-ambient-canvas {
+  background-image:
+    radial-gradient(ellipse 54% 40% at 50% 18%, var(--sarathi-halo) 0%, transparent 68%),
+    linear-gradient(to right, rgba(142, 185, 221, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(142, 185, 221, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 44px 44px, 44px 44px;
+}
+
+:root:not(.dark) [data-mode="operator"] .sarathi-ambient-canvas {
+  background-image:
+    radial-gradient(ellipse 54% 40% at 50% 18%, var(--sarathi-halo) 0%, transparent 68%),
+    linear-gradient(to right, rgba(37, 99, 235, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 44px 44px, 44px 44px;
+}
+
+[data-mode="research"] .sarathi-ambient-canvas {
+  background-image:
+    radial-gradient(ellipse 56% 42% at 50% 16%, var(--sarathi-halo) 0%, transparent 68%),
+    radial-gradient(ellipse 40% 38% at 16% 78%, var(--sarathi-halo-secondary) 0%, transparent 70%),
+    conic-gradient(from 210deg at 50% 24%, transparent 0deg, rgba(189, 156, 255, 0.045) 40deg, transparent 90deg, rgba(125, 211, 252, 0.04) 150deg, transparent 220deg);
+}
+
+/* Dialog subtle scale/fade entry */
+@keyframes sarathi-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.sarathi-dialog-enter {
+  animation: sarathi-dialog-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* SĀRATHI NEXUS Core compositor-only motion */
 @keyframes sarathi-breathe {
   0%, 100% {
     opacity: 0.72;
-    transform: scale(1);
+    transform: scale(0.98);
   }
   50% {
     opacity: 1;
-    transform: scale(1.04);
+    transform: scale(1.035);
   }
 }
 
@@ -138,12 +338,140 @@
   }
 }
 
+@keyframes sarathi-orbit-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes sarathi-core-pulse {
+  0%, 100% {
+    opacity: 0.56;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.98;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes sarathi-core-respond {
+  0%, 100% {
+    opacity: 0.7;
+    transform: scale(0.985);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes sarathi-ripple-down {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.76);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes sarathi-tilt-orbit-a {
+  from {
+    transform: rotateX(68deg) rotateY(-18deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(68deg) rotateY(-18deg) rotateZ(360deg);
+  }
+}
+
+@keyframes sarathi-tilt-orbit-b {
+  from {
+    transform: rotateX(66deg) rotateY(24deg) rotateZ(360deg);
+  }
+  to {
+    transform: rotateX(66deg) rotateY(24deg) rotateZ(0deg);
+  }
+}
+
 .sarathi-orb-idle {
-  animation: sarathi-breathe 4.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  animation: sarathi-breathe 5.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
 
 .sarathi-orb-thinking {
-  animation: sarathi-orbit 3s linear infinite;
+  animation: sarathi-orbit 3.2s linear infinite;
+}
+
+.sarathi-core-perspective {
+  perspective: 680px;
+}
+
+.sarathi-core-tilt-a {
+  transform: rotateX(68deg) rotateY(-18deg) rotateZ(0deg);
+}
+
+.sarathi-core-tilt-b {
+  transform: rotateX(66deg) rotateY(24deg) rotateZ(0deg);
+}
+
+.sarathi-core-tilt-a-spin {
+  animation: sarathi-tilt-orbit-a 18s linear infinite;
+}
+
+.sarathi-core-tilt-a-fast {
+  animation: sarathi-tilt-orbit-a 5.4s linear infinite;
+}
+
+.sarathi-core-tilt-b-spin {
+  animation: sarathi-tilt-orbit-b 24s linear infinite;
+}
+
+.sarathi-core-tilt-b-fast {
+  animation: sarathi-tilt-orbit-b 7.2s linear infinite;
+}
+
+.sarathi-core-ring-slow {
+  transform-origin: center;
+  animation: sarathi-orbit 30s linear infinite;
+}
+
+.sarathi-core-ring-reverse {
+  transform-origin: center;
+  animation: sarathi-orbit-reverse 22s linear infinite;
+}
+
+.sarathi-core-ring-active {
+  transform-origin: center;
+  animation: sarathi-orbit 5.2s linear infinite;
+}
+
+.sarathi-core-halo-idle {
+  transform-origin: center;
+  animation: sarathi-breathe 5.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.sarathi-core-halo-listening {
+  transform-origin: center;
+  animation: sarathi-core-pulse 1.8s ease-in-out infinite;
+}
+
+.sarathi-core-halo-responding {
+  transform-origin: center;
+  animation: sarathi-core-respond 2.1s ease-in-out infinite;
+}
+
+.sarathi-core-ripple {
+  transform-origin: center;
+  animation: sarathi-ripple-down 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.sarathi-paused,
+.sarathi-paused * {
+  animation-play-state: paused !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -151,5 +479,6 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

@@ -20,6 +20,8 @@ interface CommandPaletteProps {
   onToggleTheme: () => void;
   onChangeAccentTheme: (accent: AccentTheme) => void;
   onToggleContextPanel: () => void;
+  focusView: boolean;
+  onToggleFocusView: () => void;
   onNewSession: () => void;
 }
 
@@ -31,6 +33,8 @@ export function CommandPalette({
   onToggleTheme,
   onChangeAccentTheme,
   onToggleContextPanel,
+  focusView,
+  onToggleFocusView,
   onNewSession,
 }: CommandPaletteProps) {
   const [query, setQuery] = useState('');
@@ -85,6 +89,13 @@ export function CommandPalette({
       perform: () => onNavigate('governance'),
     },
     {
+      id: 'nav-integrations',
+      label: 'Open Google Workspace (Drive, Sheets, Gmail, Calendar, Tasks, Meet, Contacts)',
+      category: 'Navigation',
+      searchKeywords: 'google drive sheets gmail email calendar tasks meet contacts people oauth',
+      perform: () => onNavigate('integrations'),
+    },
+    {
       id: 'mode-companion',
       label: 'Switch to Companion Mode',
       category: 'Modes',
@@ -113,9 +124,16 @@ export function CommandPalette({
     },
     {
       id: 'toggle-context-panel',
-      label: 'Toggle Contextual Session Rail',
+      label: 'Toggle Intelligence Inspector Rail',
       category: 'Workspace',
       perform: onToggleContextPanel,
+    },
+    {
+      id: 'toggle-focus-view',
+      label: focusView ? 'Exit Focus View' : 'Enter Focus View',
+      category: 'Workspace',
+      searchKeywords: 'focus zen fullscreen hide dock inspector',
+      perform: onToggleFocusView,
     },
     {
       id: 'toggle-theme',
@@ -159,18 +177,18 @@ export function CommandPalette({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-slate-950/60 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-[#05070E]/65 backdrop-blur-[3px]"
       role="dialog"
       aria-modal="true"
       aria-label="Command palette"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg bg-white dark:bg-[#0D1322] border border-slate-200 dark:border-slate-800 rounded-xl shadow-2xl overflow-hidden"
+        className="sarathi-dialog-enter w-full max-w-lg bg-white dark:bg-[#0A111D] border border-slate-200 dark:border-[rgba(142,185,221,0.18)] rounded-2xl shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 px-4 py-3 border-b border-slate-200 dark:border-slate-800">
-          <Search className="w-4 h-4 text-slate-400 shrink-0" />
+        <div className="flex items-center gap-3 px-4 py-3 border-b border-slate-200 dark:border-[rgba(142,185,221,0.14)]">
+          <Search className="w-4 h-4 text-slate-400 dark:text-[#9AAEC5] shrink-0" />
           <input
             type="text"
             autoFocus
@@ -178,21 +196,21 @@ export function CommandPalette({
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Jump to workspace, switch mode, or search CAP-01–CAP-16..."
             aria-label="Search commands and capabilities"
-            className="flex-1 bg-transparent text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none"
+            className="flex-1 bg-transparent text-sm text-slate-900 dark:text-[#F2F6FC] placeholder:text-slate-400 dark:placeholder:text-[#9AAEC5]/65 focus:outline-none"
           />
           <button
             type="button"
             onClick={onClose}
             aria-label="Close command palette"
-            className="p-1 text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 cursor-pointer"
+            className="p-1 text-slate-400 hover:text-slate-900 dark:hover:text-[#F2F6FC] cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <ul className="max-h-80 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/80">
+        <ul className="max-h-80 overflow-y-auto divide-y divide-slate-100 dark:divide-[rgba(142,185,221,0.1)]">
           {filtered.length === 0 ? (
-            <li className="px-4 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
+            <li className="px-4 py-6 text-center text-xs text-slate-500 dark:text-[#9AAEC5]">
               No matching commands or capabilities found.
             </li>
           ) : (
@@ -204,12 +222,12 @@ export function CommandPalette({
                     action.perform();
                     onClose();
                   }}
-                  className="w-full px-4 py-3 flex items-center justify-between gap-4 text-left hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors cursor-pointer"
+                  className="w-full px-4 py-3 flex items-center justify-between gap-4 text-left hover:bg-slate-50 dark:hover:bg-[#101A29] transition-colors cursor-pointer"
                 >
-                  <span className="text-sm font-medium text-slate-800 dark:text-slate-100 truncate">
+                  <span className="text-sm font-medium text-slate-800 dark:text-[#F2F6FC] truncate">
                     {action.label}
                   </span>
-                  <span className="text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap shrink-0">
+                  <span className="text-xs text-slate-500 dark:text-[#9AAEC5] whitespace-nowrap shrink-0">
                     {action.category}
                   </span>
                 </button>
@@ -218,9 +236,9 @@ export function CommandPalette({
           )}
         </ul>
 
-        <div className="px-4 py-2.5 bg-slate-50 dark:bg-[#090E1A] border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+        <div className="px-4 py-2.5 bg-slate-50 dark:bg-[#05070E] border-t border-slate-200 dark:border-[rgba(142,185,221,0.14)] flex items-center justify-between text-[11px] text-slate-500 dark:text-[#9AAEC5]">
           <span className="inline-flex items-center gap-1">
-            <Command className="w-3 h-3" />
+            <Command className="w-3 h-3 text-[var(--sarathi-mode-accent)]" />
             <span>K to toggle · Type to search CAP-01–CAP-16</span>
           </span>
           <span>Esc to close</span>
