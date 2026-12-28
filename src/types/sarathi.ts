@@ -1,4 +1,5 @@
 export type WorkspaceView = 'companion' | 'capabilities' | 'gate0' | 'roadmap' | 'governance';
+export type AccentTheme = 'indigo' | 'emerald' | 'ocean' | 'violet' | 'rose' | 'amber';
 
 export type SarathiMode = 'companion' | 'operator' | 'research';
 export type CompanionPersona = 'calm' | 'concise' | 'reflective';

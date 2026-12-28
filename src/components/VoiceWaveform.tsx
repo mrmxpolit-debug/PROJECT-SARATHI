@@ -56,13 +56,16 @@ export function VoiceWaveform({ analyser, isActive }: VoiceWaveformProps) {
       }
 
       const isDark = document.documentElement.classList.contains('dark');
+      const rootStyles = getComputedStyle(document.documentElement);
       const gradient = ctx.createLinearGradient(0, cssHeight, 0, 0);
       if (isDark) {
+        const secondary = rootStyles.getPropertyValue('--color-cyan-400').trim() || '#22d3ee';
         gradient.addColorStop(0, '#10b981');
-        gradient.addColorStop(1, '#22d3ee');
+        gradient.addColorStop(1, secondary);
       } else {
+        const primary = rootStyles.getPropertyValue('--color-indigo-700').trim() || '#4338ca';
         gradient.addColorStop(0, '#047857');
-        gradient.addColorStop(1, '#4338ca');
+        gradient.addColorStop(1, primary);
       }
       ctx.fillStyle = gradient;
 

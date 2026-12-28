@@ -15,6 +15,7 @@ import {
   Sun,
   X,
 } from 'lucide-react';
+import { AccentThemeSelector, VALID_ACCENT_THEMES } from './components/AccentThemeSelector';
 import { CommandPalette } from './components/CommandPalette';
 import { CompanionView } from './components/CompanionView';
 import { SarathiEmblem } from './components/SarathiEmblem';
@@ -41,6 +42,7 @@ const RoadmapView = lazy(() =>
   })),
 );
 import type {
+  AccentTheme,
   ActionProposalClient,
   AuditEntry,
   ChatMessage,
@@ -60,6 +62,7 @@ import type {
 
 const CHECKED_STORAGE_KEY = 'sarathi_gate0_local_review_v1';
 const THEME_STORAGE_KEY = 'sarathi_theme_v1';
+const ACCENT_THEME_STORAGE_KEY = 'sarathi_accent_theme_v1';
 
 const NAV_ITEMS: Array<{
   id: WorkspaceView;
@@ -120,6 +123,14 @@ export function App() {
       return 'dark';
     }
   });
+  const [accentTheme, setAccentTheme] = useState<AccentTheme>(() => {
+    try {
+      const stored = localStorage.getItem(ACCENT_THEME_STORAGE_KEY);
+      return stored && VALID_ACCENT_THEMES.has(stored) ? (stored as AccentTheme) : 'indigo';
+    } catch {
+      return 'indigo';
+    }
+  });
 
   const [health, setHealth] = useState<HealthStatus | null>(null);
   const [docs, setDocs] = useState<RepoDoc[]>([]);
@@ -175,6 +186,19 @@ export function App() {
       // Ignore storage availability errors
     }
   }, [theme]);
+
+  useEffect(() => {
+    if (accentTheme === 'indigo') {
+      document.documentElement.removeAttribute('data-accent');
+    } else {
+      document.documentElement.setAttribute('data-accent', accentTheme);
+    }
+    try {
+      localStorage.setItem(ACCENT_THEME_STORAGE_KEY, accentTheme);
+    } catch {
+      // Ignore storage availability errors
+    }
+  }, [accentTheme]);
 
   useEffect(() => {
     function handleGlobalKeyDown(e: KeyboardEvent) {
@@ -1011,36 +1035,56 @@ export function App() {
                   <Moon className="w-4 h-4 text-indigo-700" />
                 )}
               </button>
+              <AccentThemeSelector
+                accentTheme={accentTheme}
+                onChangeAccentTheme={setAccentTheme}
+                align="left"
+                orientation="column"
+              />
             </div>
           ) : (
             <>
-              <div className="flex items-center gap-2">
+              <div className="space-y-2">
                 <button
                   type="button"
                   onClick={() => setPaletteOpen(true)}
-                  className="flex-1 inline-flex items-center justify-between gap-2 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-900/90 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-lg transition-colors cursor-pointer"
+                  className="w-full inline-flex items-center justify-between gap-2 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-900/90 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-lg transition-colors cursor-pointer"
                 >
                   <span className="inline-flex items-center gap-1.5">
-                    <Command className="w-3.5 h-3.5 text-slate-500 dark:text-cyan-400" />
+                    <Command className="w-3.5 h-3.5 text-slate-500 dark:text-cyan-400 shrink-0" />
                     <span>Commands</span>
                   </span>
-                  <kbd className="font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                  <kbd className="font-mono text-[10px] text-slate-500 dark:text-slate-400 shrink-0">
                     ⌘K
                   </kbd>
                 </button>
-                <button
-                  type="button"
-                  onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
-                  aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-                  title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-                  className="p-2 text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-900/90 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-lg transition-colors cursor-pointer"
-                >
-                  {theme === 'dark' ? (
-                    <Sun className="w-4 h-4 text-amber-300" />
-                  ) : (
-                    <Moon className="w-4 h-4 text-indigo-700" />
-                  )}
-                </button>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+                    aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+                    title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+                    className="flex-1 min-w-0 inline-flex items-center justify-center gap-1.5 px-2.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-900/90 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-lg transition-colors cursor-pointer"
+                  >
+                    {theme === 'dark' ? (
+                      <>
+                        <Sun className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+                        <span className="truncate">Light</span>
+                      </>
+                    ) : (
+                      <>
+                        <Moon className="w-3.5 h-3.5 text-indigo-700 shrink-0" />
+                        <span className="truncate">Dark</span>
+                      </>
+                    )}
+                  </button>
+                  <AccentThemeSelector
+                    accentTheme={accentTheme}
+                    onChangeAccentTheme={setAccentTheme}
+                    align="right"
+                    orientation="row"
+                  />
+                </div>
               </div>
               <div className="text-xs text-slate-500 dark:text-slate-400 space-y-1 px-1">
                 <div className="font-medium text-slate-700 dark:text-slate-300">
@@ -1102,30 +1146,44 @@ export function App() {
                 );
               })}
             </nav>
-            <div className="p-4 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2">
+            <div className="p-4 border-t border-slate-200 dark:border-slate-800 space-y-2">
               <button
                 type="button"
                 onClick={() => {
                   setMobileMenuOpen(false);
                   setPaletteOpen(true);
                 }}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg cursor-pointer"
               >
                 <Command className="w-3.5 h-3.5" />
                 <span>Commands</span>
               </button>
-              <button
-                type="button"
-                onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
-                aria-label="Toggle theme"
-                className="p-2 text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg cursor-pointer"
-              >
-                {theme === 'dark' ? (
-                  <Sun className="w-4 h-4 text-amber-300" />
-                ) : (
-                  <Moon className="w-4 h-4" />
-                )}
-              </button>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+                  aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+                  className="flex-1 min-w-0 inline-flex items-center justify-center gap-1.5 px-2.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg cursor-pointer"
+                >
+                  {theme === 'dark' ? (
+                    <>
+                      <Sun className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+                      <span>Light</span>
+                    </>
+                  ) : (
+                    <>
+                      <Moon className="w-3.5 h-3.5 shrink-0" />
+                      <span>Dark</span>
+                    </>
+                  )}
+                </button>
+                <AccentThemeSelector
+                  accentTheme={accentTheme}
+                  onChangeAccentTheme={setAccentTheme}
+                  align="right"
+                  orientation="row"
+                />
+              </div>
             </div>
           </aside>
         </div>
@@ -1423,6 +1481,7 @@ export function App() {
         onNavigate={setActiveView}
         onSwitchMode={setActiveMode}
         onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+        onChangeAccentTheme={setAccentTheme}
         onToggleContextPanel={() => setContextPanelOpen((prev) => !prev)}
         onNewSession={() => {
           handleClearSession();

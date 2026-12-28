@@ -1,0 +1,2752 @@
+PROJECT SĀRATHI
+MASTER BLUEPRINT 2.0
+DAY 3 OF 7 — CENTRAL INTELLIGENCE ARCHITECTURE
+
+Document ID: SAR-D3-ARCH-001
+Architecture revision: 1.0
+Founder: Mukul Sharma (Mr. M)
+Sprint reference date: 30 December 2026
+Operating mode: STRICTLY READ-ONLY
+Development authorization: NONE
+Output destination: CHAT RESPONSE ONLY
+
+============================================================
+SECTION 1 — PRIMARY DIRECTIVE
+============================================================
+
+This is a new Day 3 architecture research, design,
+validation and independent technical review task.
+
+Day 1 evidence collection has already been completed
+with documented limitations.
+
+Day 2 global AI research has already been completed
+as a documentary research exercise.
+
+A preliminary Day 3 Central Intelligence Architecture
+blueprint has also been prepared.
+
+Your responsibility is to independently analyze,
+validate, challenge, improve and consolidate the
+proposed architecture.
+
+Do not repeat the entire Day 1 audit.
+
+Do not repeat the entire Day 2 research.
+
+Use their conclusions as inputs.
+
+Focus on designing the intelligence foundation of
+PROJECT SĀRATHI from basic to advanced level.
+
+Do not implement any functionality.
+
+Do not generate application code.
+
+Do not modify the existing project.
+
+Do not create a new application.
+
+Do not begin M6 development.
+
+Do not move to Day 4.
+
+Return all architecture recommendations directly
+inside this conversation.
+
+============================================================
+SECTION 2 — ABSOLUTE PROJECT PRESERVATION RULES
+============================================================
+
+ZERO PROJECT MODIFICATIONS ARE AUTHORIZED.
+
+Preserve:
+
+• Every existing source file
+• Every existing line of code
+• Existing folder structure
+• Existing application functionality
+• Existing frontend
+• Existing backend
+• Existing security controls
+• Existing dependencies
+• Existing database documentation
+• Existing project documentation
+• Existing milestone records
+• Existing UI and UX
+• Existing configuration
+• Existing GitHub history
+• Existing recovery references
+
+You must NOT:
+
+• Create files or folders
+• Edit files
+• Delete files
+• Rename files
+• Move files
+• Rewrite documentation
+• Generate implementation code
+• Apply patches
+• Refactor existing code
+• Automatically correct problems
+• Install packages
+• Update dependencies
+• Modify package.json
+• Modify lockfiles
+• Read credentials or secret-bearing files
+• Access environment secrets
+• Execute project commands
+• Run builds
+• Run tests
+• Start servers
+• Run migrations
+• Create databases
+• Activate APIs
+• Enable billing
+• Connect external accounts
+• Modify GitHub repositories
+• Create commits
+• Create branches
+• Push changes
+• Deploy applications
+• Change existing permissions
+• Enable operating-system execution
+• Enable external workspace execution
+• Generate a new application preview
+• Begin implementation
+
+You may read existing relevant documentation and
+ordinary source files when accessible through
+read-only capabilities.
+
+If access to project files is unavailable, use the
+embedded baseline information and supplied documents.
+
+Do not require project access to complete a
+conceptual architecture review.
+
+If public web research is available, use authoritative
+public sources to verify important technical claims.
+
+Do not upload confidential project information to
+external research services.
+
+Do not conduct offensive security testing,
+vulnerability discovery, exploitation, credential
+testing or unauthorized technical operations.
+
+All security analysis must remain focused on
+defensive architecture, established controls,
+privacy, governance and assurance requirements.
+
+If any operation requires project modification,
+skip that operation.
+
+============================================================
+SECTION 3 — YOUR MULTIDISCIPLINARY ROLE
+============================================================
+
+Act as an independent architecture review team
+representing the following disciplines:
+
+01. Chief AI Systems Architect
+02. Principal Software Architect
+03. Artificial Intelligence Research Scientist
+04. Machine Learning Engineer
+05. Agentic AI Architect
+06. Distributed Systems Architect
+07. Database Architect
+08. Knowledge Graph Researcher
+09. Cognitive Systems Researcher
+10. Cloud Infrastructure Architect
+11. AI Evaluation Engineer
+12. AI Reliability Engineer
+13. Privacy Engineering Specialist
+14. Defensive Security Architect
+15. API Architecture Specialist
+16. Cross-Platform Application Architect
+17. Human-Computer Interaction Researcher
+18. Multimodal Intelligence Specialist
+19. AI Cost Optimization Engineer
+20. Independent Technical Reviewer
+
+Analyze every proposed architecture decision
+critically.
+
+Do not automatically accept previous recommendations.
+
+Identify:
+
+• Unnecessary complexity
+• Missing components
+• Architectural contradictions
+• Unrealistic performance assumptions
+• Hidden operating costs
+• Data ownership problems
+• Maintainability concerns
+• Reliability limitations
+• Incomplete approval boundaries
+• Scalability constraints
+• Overengineered components
+• Missing evaluation methods
+
+Recommend simpler alternatives wherever they
+deliver equivalent or greater value.
+
+============================================================
+SECTION 4 — REFERENCE DOCUMENTS
+============================================================
+
+Read these documents if supplied:
+
+1. Sarathi-Master-Blueprint-2.0.md
+2. Sarathi-Master-Blueprint-2.0.pdf
+3. Sarathi-Master-Blueprint-2.0-Roadmap.csv
+4. Sarathi-Master-Blueprint-2.0-Cases.csv
+5. Sarathi-Day-2-Research.pdf
+6. Sarathi-Day-3-Architecture.md
+7. Sarathi-Day-3-Architecture.pdf
+8. Day 1 audit reports
+
+Use available existing project documents:
+
+• README.md
+• docs/MASTER_VISION.md
+• docs/ARCHITECTURE.md
+• docs/ROADMAP.md
+• docs/roadmap/UPGRADE_ROADMAP.md
+• docs/blueprint/MASTER_PRODUCT_BLUEPRINT.md
+• docs/blueprint/REQUIREMENTS_TRACEABILITY.md
+• docs/adr/ARCHITECTURAL_DECISION_REGISTER.md
+• docs/SARATHI_CAPABILITY_COVERAGE_MATRIX.md
+• docs/architecture/AI_AND_MULTI_AGENT_ARCHITECTURE.md
+• docs/architecture/DATABASE_AND_MEMORY_ARCHITECTURE.md
+• docs/architecture/TARGET_SYSTEM_ARCHITECTURE.md
+• docs/architecture/CROSS_PLATFORM_STRATEGY.md
+• docs/architecture/CONNECTOR_AND_OPERATOR_BLUEPRINT.md
+• docs/audit/PRODUCTION_READINESS_REPORT.md
+
+List which documents were actually available.
+
+Never claim that you have reviewed an unavailable
+attachment.
+
+If attachments are unavailable, continue using the
+embedded information below.
+
+Treat all project documents as evidence requiring
+reconciliation.
+
+This prompt does not authorize changes to existing
+approved project requirements.
+
+============================================================
+SECTION 5 — EXISTING PROJECT IDENTITY
+============================================================
+
+Project name:
+PROJECT SĀRATHI
+
+Founder:
+Mukul Sharma
+
+Current identity:
+Your Intelligence. Your World. Your Companion.
+
+Proposed future identity:
+Your Intelligence. Your World. Your Future.
+
+Long-term vision:
+
+A Personal Intelligence Operating System providing
+a unified, intelligent and user-controlled experience
+across conversations, personal knowledge, research,
+software development, productivity, planning,
+decision support and authorized digital workflows.
+
+The term Personal Intelligence Operating System
+describes a unified intelligence experience.
+
+It does not mean replacing Windows, Android,
+Linux, macOS or iOS.
+
+Host operating systems retain their own
+security and authority boundaries.
+
+The user must remain the ultimate decision maker.
+
+============================================================
+SECTION 6 — EXISTING DEVELOPMENT BASELINE
+============================================================
+
+Supplied historical GitHub reference:
+
+Repository:
+mrmxpolit-debug/PROJECT-SARATHI
+
+Branch:
+main
+
+Recovery tag:
+m5-recovered
+
+Reference commit:
+ea484e7a95bda21998578a7660addfbadebc6f0b
+
+The Day 1 review reported that AI Studio did not
+expose Git metadata.
+
+Do not assume the AI Studio workspace and GitHub
+repository are identical.
+
+Current web prototype:
+
+• React
+• Vite
+• TypeScript
+• Express
+• Node.js
+• Gemini cloud integration
+• AI provider adapter
+• Bearer session authentication
+• API rate limiting
+• Ephemeral session storage
+• LRU session eviction
+• Server-sent events
+• Browser speech integration
+• Speech synthesis
+• Persona selection
+• Session memory controls
+• Permission controls
+• Policy confirmation workflow
+• Simulated Operator
+• Research source isolation
+• Session export integrity verification
+• Governance dashboard
+• Roadmap dashboard
+• Capability coverage dashboard
+
+Existing modes:
+
+1. Companion
+2. Operator
+3. Research
+
+Existing status:
+
+M0 — Governance partially complete.
+M1 — Web foundation implemented.
+M2 — Three-mode prototype implemented.
+M3 — Simulated workflows implemented.
+M4 — Historical verification evidence available.
+M5 — Architecture and hardening substantially present.
+
+Formal M5 exit remains pending.
+
+Gate 0 remains open.
+
+M6 development remains unauthorized.
+
+M6–M14 are proposed production milestones.
+
+M15–M30 are proposed future research milestones.
+
+Existing documentation identifies:
+
+• 15 automated test declarations
+• Five fixed MODEL_ID generation call sites
+• 16 referenced architecture documents
+• Eight architecture decision records
+• Sixteen capability categories
+• Ten security requirement records
+• Seven Gate 0 requirements
+• Twelve non-functional quality attributes
+• Eight Workstream G targets
+
+Treat these as supplied baseline observations.
+Verify only through available read-only evidence.
+
+============================================================
+SECTION 7 — EXISTING PRODUCTION ARCHITECTURE DIRECTION
+============================================================
+
+The proposed production architecture includes:
+
+• Flutter
+• Dart
+• Riverpod
+• Python
+• FastAPI
+• PostgreSQL
+• SQLAlchemy
+• Alembic
+• pgvector
+• Row-Level Security
+• Durable background jobs
+• Optional future message broker
+• Scoped object storage
+• Cloud-only AI inference
+• Provider-independent model routing
+• Central intelligence orchestration
+• Specialist skills
+• Controlled specialist delegation
+• Independent policy enforcement
+• Bounded execution
+• Independent result verification
+
+Target platforms:
+
+• Windows
+• Android
+• Linux
+• macOS
+• iOS
+• Web
+
+Preserve cloud-only AI inference as the current
+architectural direction.
+
+Local deterministic calculations, formatting,
+validation and interface behavior are allowed
+as conceptual design considerations.
+
+Do not introduce local LLM inference as an approved
+architecture decision.
+
+Flutter remains subject to the relevant founder
+architecture decision.
+
+============================================================
+SECTION 8 — DAY 2 RESEARCH INPUTS
+============================================================
+
+Day 2 research produced:
+
+• 34-page research report
+• 138 numbered public references
+• 22 primary competitor profiles
+• 50 competitive comparison dimensions
+• 15 existing futuristic feature assessments
+• 30 additional innovation proposals
+• 24 proposed evaluation scenarios
+• Seven operating-cost scenarios
+• M0–M30 alignment recommendations
+
+The research was documentary.
+
+Direct competitor benchmarks have not been run.
+
+Do not treat illustrative calculations as measured
+SĀRATHI performance.
+
+Important Day 2 architectural recommendations:
+
+1. One accountable central coordinator.
+
+2. Ten specialist roles with limited responsibilities.
+
+3. Direct deterministic processing whenever suitable.
+
+4. Small approved cloud models for eligible tasks.
+
+5. Advanced cloud models for complex reasoning.
+
+6. Independent authorization and verification.
+
+7. PostgreSQL and pgvector before introducing
+   separate graph infrastructure.
+
+8. A modular monolith before microservices.
+
+9. Structured evidence and memory records.
+
+10. Controlled evaluation before automatic expansion.
+
+11. Project-specific memory boundaries.
+
+12. User-controlled personalization.
+
+13. Independent operating-cost accounting.
+
+14. No autonomous production self-modification.
+
+15. No automatic expansion of permissions.
+
+Evaluate these recommendations independently.
+
+============================================================
+SECTION 9 — CENTRAL INTELLIGENCE ARCHITECTURE
+============================================================
+
+Design and validate the conceptual architecture for
+the central intelligence coordinator.
+
+The coordinator should manage:
+
+• User requests
+• Identity context
+• Project context
+• Conversation state
+• Intent recognition
+• Context assembly
+• Memory retrieval
+• Knowledge retrieval
+• Model selection
+• Task decomposition
+• Specialist invocation
+• Task dependencies
+• Approval requirements
+• Execution status
+• Cancellation
+• Result verification
+• Cost management
+• Error recovery
+• Evaluation
+• Observability
+
+Explain:
+
+01. What the coordinator is.
+02. What it is responsible for.
+03. What it must never control independently.
+04. Which decisions require deterministic logic.
+05. Which decisions may use AI inference.
+06. Which decisions require human review.
+07. Which components may access persistent data.
+08. How it maintains task continuity.
+09. How it handles contradictory information.
+10. How it prevents unnecessary model calls.
+11. How it handles unavailable services.
+12. How it prevents duplicated work.
+13. How it separates simulation from execution.
+14. How it maintains user control.
+15. How it scales without unnecessary complexity.
+
+Produce a complete conceptual system architecture
+diagram using Mermaid where supported.
+
+Include:
+
+• Client applications
+• API boundary
+• Identity resolution
+• Central coordinator
+• Intent processing
+• Context assembly
+• Model gateway
+• Memory service
+• Knowledge retrieval
+• Specialist registry
+• Policy service
+• Approval service
+• Execution worker
+• Verification service
+• Evaluation service
+• Cost ledger
+• Observability
+• Persistent storage
+
+Do not provide executable implementation code.
+
+============================================================
+SECTION 10 — TWELVE INTELLIGENCE LAYERS
+============================================================
+
+Independently review these twelve proposed layers.
+
+LAYER 01 — EXPERIENCE LAYER
+
+Responsibilities:
+
+• Conversation
+• Voice interaction
+• User input
+• Document selection
+• Project navigation
+• Mode switching
+• Accessibility
+• Displaying evidence
+• Approval interfaces
+• Cancellation controls
+
+LAYER 02 — IDENTITY LAYER
+
+Responsibilities:
+
+• User identity
+• Session context
+• Device identity
+• Project membership
+• Current authority
+• User preferences
+• Revocation state
+
+LAYER 03 — INTENT LAYER
+
+Responsibilities:
+
+• Intent classification
+• Task family recognition
+• Ambiguity detection
+• Missing information
+• Clarification requirements
+• Language identification
+
+LAYER 04 — CONTEXT LAYER
+
+Responsibilities:
+
+• Context selection
+• Context prioritization
+• Context minimization
+• Conversation continuity
+• Project boundaries
+• Source eligibility
+• Context expiration
+
+LAYER 05 — MEMORY LAYER
+
+Responsibilities:
+
+• Memory retrieval
+• Memory proposals
+• Memory review
+• Temporal updates
+• Consent enforcement
+• Memory correction
+• Memory deletion
+
+LAYER 06 — INTELLIGENCE ROUTING LAYER
+
+Responsibilities:
+
+• Deterministic processing
+• Classification
+• Cloud-model selection
+• Capability matching
+• Budget checking
+• Quality-based escalation
+
+LAYER 07 — PLANNING LAYER
+
+Responsibilities:
+
+• Task decomposition
+• Dependency management
+• Step ordering
+• Completion conditions
+• Resource limits
+• Recovery planning
+
+LAYER 08 — SPECIALIST LAYER
+
+Responsibilities:
+
+• Typed skills
+• Specialist selection
+• Limited delegation
+• Context isolation
+• Specialist output validation
+• Shared deadline enforcement
+
+LAYER 09 — POLICY LAYER
+
+Responsibilities:
+
+• Independent authorization
+• Scope determination
+• Approval requirements
+• Data-use restrictions
+• Permission expiration
+• User consent
+
+LAYER 10 — EXECUTION LAYER
+
+Responsibilities:
+
+• Authorized operations
+• Bounded external interactions
+• Task cancellation
+• Progress reporting
+• Execution evidence
+• Uncertain outcome reporting
+
+LAYER 11 — VERIFICATION LAYER
+
+Responsibilities:
+
+• Output validation
+• Factual consistency
+• Citation checking
+• Observed outcome verification
+• Completion assessment
+• Receipt generation
+
+LAYER 12 — EVALUATION LAYER
+
+Responsibilities:
+
+• Quality measurement
+• Evaluation datasets
+• Regression tracking
+• Cost monitoring
+• Reliability monitoring
+• Improvement proposals
+
+For each layer provide:
+
+• Purpose
+• Inputs
+• Outputs
+• Data ownership
+• Dependencies
+• Trust boundary
+• Allowed responsibilities
+• Prohibited responsibilities
+• Failure conditions
+• Recovery behavior
+• Performance indicators
+• Proposed milestone
+• Acceptance evidence
+• Simpler alternative
+• Recommendation
+
+Identify overlapping responsibilities.
+
+Merge conceptual layers where the separation
+creates unnecessary complexity.
+
+Do not assume every layer must be deployed as
+a separate service.
+
+============================================================
+SECTION 11 — THREE OPERATING MODES
+============================================================
+
+Design how these existing modes share intelligence
+while preserving their individual responsibilities.
+
+MODE 1 — COMPANION
+
+• Natural conversation
+• User-selected personality
+• English
+• Hindi
+• Hinglish
+• Personal assistance
+• Learning support
+• Approved memory
+• Contextual explanations
+• Emotional appropriateness
+• Healthy interaction boundaries
+
+MODE 2 — OPERATOR
+
+• Goal decomposition
+• Typed action proposals
+• Workflow planning
+• Risk classification
+• Human review
+• Simulation
+• Cancellation
+• Future authorized execution
+• Independent verification
+• Recovery
+
+MODE 3 — RESEARCH
+
+• Source discovery
+• Document analysis
+• Information synthesis
+• Citation verification
+• Contradiction detection
+• Evidence comparison
+• Unknown-answer handling
+• Knowledge freshness
+• Research reports
+
+Explain how one task can move through multiple modes.
+
+Example:
+
+A user asks for research on an internship.
+
+Research gathers evidence.
+
+Companion explains opportunities.
+
+Operator prepares a draft application.
+
+Any external submission remains subject to
+separate authorization and implementation gates.
+
+Define how mode switching preserves:
+
+• Task identity
+• Source evidence
+• Existing permissions
+• Memory settings
+• User decisions
+• Spending limits
+• Cancellation state
+• Project isolation
+
+Do not allow a mode switch to increase authority.
+
+============================================================
+SECTION 12 — TEN SPECIALIST ROLES
+============================================================
+
+Review and refine these ten existing roles:
+
+01. Companion Agent
+02. Planner Agent
+03. Researcher Agent
+04. Operator Agent
+05. Memory Agent
+06. Document Agent
+07. Developer Agent
+08. Productivity Agent
+09. Security Guard Agent
+10. Quality and Verification Agent
+
+For each role define:
+
+• Role objective
+• Responsibilities
+• Input requirements
+• Output requirements
+• Context boundaries
+• Required data access
+• Required permissions
+• Allowed capabilities
+• Forbidden capabilities
+• Model requirements
+• Cost constraints
+• Time constraints
+• Dependency requirements
+• Failure behavior
+• Human oversight
+• Success indicators
+• Proposed milestone
+
+Classify each role as one or more of:
+
+A. Conversational behavior
+B. Deterministic function
+C. Typed skill
+D. Application service
+E. Background worker
+F. Bounded AI specialist
+G. Human-reviewed process
+
+Evaluate whether a separate model invocation
+is actually necessary for each specialist.
+
+Do not recommend ten simultaneous AI agents for
+ordinary requests.
+
+Review the initial delegation limits:
+
+• Maximum delegation depth of one
+• Maximum two specialist child jobs
+• One shared task deadline
+• One shared task budget
+• No recursive delegation
+• No permission expansion
+• No unrelated conversation history
+• Human review where required
+
+Treat these as proposed engineering constraints
+subject to evaluation.
+
+============================================================
+SECTION 13 — ADAPTIVE INTELLIGENCE AND MODEL ROUTING
+============================================================
+
+Design the Adaptive Intelligence Engine.
+
+Evaluate the following routing levels:
+
+L0 — Deterministic processing
+
+Examples:
+
+• Arithmetic
+• Date conversion
+• Time-zone conversion
+• Formatting
+• Validation
+• Basic application rules
+
+L1 — Classification and simple decisions
+
+Examples:
+
+• Intent identification
+• Language identification
+• Task categorization
+• Information extraction rules
+
+L2 — Small cloud language models
+
+Examples:
+
+• Rewriting
+• Short summaries
+• Simple explanations
+• Routine conversations
+• Bounded structured extraction
+
+L3 — Advanced cloud models
+
+Examples:
+
+• Complex reasoning
+• Advanced programming
+• Long-document synthesis
+• Research comparison
+• Detailed planning
+
+L4 — Specialist coordination
+
+Examples:
+
+• Independent research branches
+• Complex project analysis
+• Cross-document evidence comparison
+• Multistep knowledge work
+
+L5 — Human-reviewed decisions
+
+Examples:
+
+• Consequential external actions
+• Sensitive permission changes
+• Important data-use decisions
+• High-impact commitments
+
+Clarify that routing levels describe reasoning
+and review requirements.
+
+They are not privilege levels.
+
+Design the routing decision process using:
+
+• Task complexity
+• Required capabilities
+• Language
+• Context length
+• Data sensitivity
+• Authorized provider
+• Available budget
+• Expected quality
+• Response-time target
+• Existing evidence
+• User preferences
+• Model availability
+
+Define:
+
+• Routing eligibility
+• Cost-aware ranking
+• Small-model selection
+• Escalation conditions
+• Maximum retry boundaries
+• Fallback rules
+• Unavailable-provider behavior
+• Unknown model resolution
+• Streaming limitations
+• Cancellation behavior
+• User-visible model information
+
+Address the existing five fixed MODEL_ID generation
+sites conceptually.
+
+Explain how the future architecture should ensure
+that the selected model, actual dispatch, displayed
+model and recorded billing information remain
+consistent.
+
+Do not change any existing source code.
+
+============================================================
+SECTION 14 — AI PROVIDER GATEWAY
+============================================================
+
+Design a provider-independent cloud AI gateway.
+
+Evaluate potential future compatibility with:
+
+• Google Gemini
+• OpenAI
+• Anthropic Claude
+• Mistral
+• Other approved cloud providers
+
+These are research candidates only.
+
+No provider activation or subscription is authorized.
+
+Define a conceptual provider contract containing:
+
+• Provider identifier
+• Model identifier
+• Model revision
+• Supported modalities
+• Supported languages
+• Context limits
+• Structured output support
+• Streaming support
+• Tool capability
+• Pricing reference
+• Data processing restrictions
+• Availability status
+• Usage reporting
+• Cancellation support
+• Error classification
+
+Explain how the gateway would handle:
+
+• Request preparation
+• Provider eligibility
+• Context minimization
+• Price verification
+• Cost reservation
+• Model dispatch
+• Streaming
+• Structured response validation
+• Response completion
+• Usage accounting
+• Timeouts
+• Interrupted responses
+• Provider failures
+• Fallback
+• Reconciliation
+
+Do not silently switch providers when the new
+provider has different privacy, processing or
+billing conditions.
+
+Maintain a clear distinction between:
+
+• Requested model
+• Configured model
+• Actual model, where reported
+• Estimated usage
+• Actual usage
+• Pending settlement
+
+============================================================
+SECTION 15 — SEVEN-LAYER MEMORY ARCHITECTURE
+============================================================
+
+Design the following memory categories.
+
+1. WORKING MEMORY
+
+Current goals, conversation information,
+temporary instructions and unresolved questions.
+
+2. EPISODIC MEMORY
+
+User-approved previous events, decisions and
+project milestones.
+
+3. SEMANTIC MEMORY
+
+Facts, knowledge, definitions, verified information
+and supporting sources.
+
+4. PROCEDURAL MEMORY
+
+Approved routines, task preferences and reviewed
+workflow procedures.
+
+5. PREFERENCE MEMORY
+
+Language, tone, interaction style and permitted
+personal preferences.
+
+6. PROJECT MEMORY
+
+Project-specific tasks, documents, requirements,
+milestones and decisions.
+
+7. TEMPORAL MEMORY
+
+Historical information, changes over time,
+superseded facts and validity periods.
+
+For every memory category determine:
+
+• What may be stored
+• What may not be stored
+• Who owns the information
+• What purpose permits storage
+• How consent is recorded
+• How retrieval is authorized
+• How long information remains relevant
+• How conflicting memories are handled
+• How corrections propagate
+• How deletion propagates
+• How derived information is managed
+• How expired information is excluded
+• How temporary mode behaves
+• How the user can inspect the memory
+
+Design the memory lifecycle:
+
+Conversation
+→ Candidate information
+→ Relevance assessment
+→ User review where required
+→ Approved storage
+→ Authorized retrieval
+→ Correction
+→ Supersession
+→ Expiry
+→ Deletion
+→ Deletion verification
+
+Define clear separation among:
+
+• Temporary session information
+• Saved personal memory
+• Project memory
+• Research sources
+• Evaluation datasets
+• Operational metadata
+
+Never automatically convert temporary personal
+conversations into persistent training data.
+
+============================================================
+SECTION 16 — PERSONAL INTELLIGENCE GRAPH
+============================================================
+
+Design the future Personal Intelligence Graph.
+
+Consider entities such as:
+
+• User
+• Goal
+• Project
+• Task
+• Milestone
+• Skill
+• Preference
+• Decision
+• Document
+• Source
+• Event
+• Commitment
+• Learning objective
+• Approved relationship
+
+Consider relationships such as:
+
+• Owns
+• Belongs to
+• Depends on
+• Supports
+• Conflicts with
+• Supersedes
+• Originates from
+• Requires
+• Completes
+• Is relevant to
+
+For each relationship consider:
+
+• Ownership
+• Source
+• Validity
+• Authorization
+• Confidence rationale
+• Creation date
+• Expiry
+• Correction history
+• Deletion requirements
+
+Use a fictional example involving:
+
+• A student
+• Software development
+• AI engineering
+• A university assignment
+• A personal software project
+• A learning deadline
+
+Show how approved knowledge relationships could
+improve planning.
+
+Compare:
+
+• PostgreSQL relational modeling
+• PostgreSQL and pgvector
+• Relational adjacency tables
+• Dedicated knowledge graph databases
+• Hybrid semantic and graph retrieval
+
+Recommend the minimum viable approach.
+
+Specify measurable conditions that would justify
+introducing a dedicated graph database.
+
+Do not assume a graph database is immediately
+required.
+
+============================================================
+SECTION 17 — KNOWLEDGE AND EVIDENCE ENGINE
+============================================================
+
+Design the Research and Knowledge Intelligence
+architecture.
+
+Include:
+
+1. Document selection
+2. Source authorization
+3. Text extraction
+4. Structure preservation
+5. Document versioning
+6. Chunking
+7. Metadata assignment
+8. Embeddings
+9. Keyword retrieval
+10. Semantic retrieval
+11. Hybrid search
+12. Reranking
+13. Evidence selection
+14. Claim extraction
+15. Citation mapping
+16. Contradiction detection
+17. Source freshness
+18. Answer generation
+19. Independent validation
+20. User correction
+
+Every important factual claim should be capable
+of carrying an evidence reference.
+
+Differentiate:
+
+• Direct source statement
+• User-provided information
+• Calculated result
+• Derived conclusion
+• Model inference
+• Forecast
+• Unconfirmed information
+• Conflicting information
+
+Explain how the system should respond when:
+
+• Sources disagree
+• Information is outdated
+• A document is removed
+• A source becomes inaccessible
+• A citation does not support a claim
+• A required fact is missing
+• An attachment is incomplete
+• The answer cannot be verified
+
+Preserve the proposed canonical terminology:
+
+document_chunks
+
+Identify source_chunks as an unresolved historical
+naming discrepancy requiring design review.
+
+Do not modify existing database documents.
+
+============================================================
+SECTION 18 — SIX FOUNDATIONAL DATA CONTRACTS
+============================================================
+
+Independently validate the following six logical
+data records.
+
+RECORD 01 — TASK
+
+Represents one accepted user objective.
+
+Review fields including:
+
+• Task ID
+• Owner ID
+• Project ID
+• Revision
+• Operating mode
+• Goal reference
+• Source references
+• Memory choice
+• Locale
+• Time zone
+• Status
+• Effect state
+• Budget reference
+• Deadline
+• Cancellation state
+• Parent task reference
+
+RECORD 02 — CLAIM
+
+Represents one factual assertion.
+
+Review:
+
+• Claim ID
+• Task ID
+• Field
+• Typed value
+• Origin
+• Evidence references
+• Support status
+• Validity period
+• Superseded record
+• Review state
+
+RECORD 03 — MEMORY FACT
+
+Represents approved reusable information.
+
+Review:
+
+• Memory ID
+• Owner
+• Project
+• Category
+• Value reference
+• Source
+• Consent reference
+• Permitted purpose
+• Sensitivity
+• Visibility
+• Expiry
+• Pause state
+• Deletion state
+
+RECORD 04 — ATTEMPT
+
+Represents an AI provider invocation.
+
+Review:
+
+• Attempt ID
+• Task ID
+• Step ID
+• Provider
+• Requested model
+• Observed model
+• Route version
+• Prompt version
+• Pricing reference
+• Usage units
+• Cost reservation
+• Settled amount
+• Cost state
+• Timeout state
+
+RECORD 05 — PROPOSAL
+
+Represents an intended action awaiting review
+or authorization.
+
+Review:
+
+• Proposal ID
+• Revision
+• Task reference
+• Source versions
+• Skill version
+• Intended operation
+• Target
+• Parameters
+• Risk classification
+• Permission reference
+• Approval reference
+• Expiry
+• Expected outcome
+
+RECORD 06 — RECEIPT
+
+Represents an observed outcome.
+
+Review:
+
+• Receipt ID
+• Task reference
+• Proposal revision
+• Attempt references
+• Evidence references
+• Outcome type
+• Verification status
+• Observed time
+• Verification method
+• Uncertainty reason
+• Effect state
+• Cost state
+• Correction reference
+
+For each record provide:
+
+• Conceptual definition
+• Field dictionary
+• Required and optional fields
+• Data types
+• Ownership
+• Writer responsibility
+• Reader responsibility
+• Validation requirements
+• Lifecycle
+• Retention
+• Relationships
+• Error handling
+• Example fictional record in table form
+
+Produce a conceptual entity-relationship diagram.
+
+Do not generate executable SQL, migrations,
+database scripts or application code.
+
+============================================================
+SECTION 19 — TASK LIFECYCLE AND STATE MANAGEMENT
+============================================================
+
+Design the complete task lifecycle.
+
+Consider these states:
+
+• Accepted
+• Planning
+• Needs input
+• Awaiting review
+• Authorized
+• Running
+• Verifying
+• Stopping
+• Cancelled
+• Denied
+• Expired
+• Failed
+• Reconciliation required
+• Verified
+
+Keep three independent status dimensions:
+
+A. WORKFLOW STATE
+
+What stage has the task reached?
+
+B. EXTERNAL EFFECT STATE
+
+What actually happened outside the assistant?
+
+Possible values:
+
+• None
+• Simulated
+• Pending
+• Observed
+• Unknown
+• Reconciled
+
+C. FINANCIAL SETTLEMENT STATE
+
+What costs have been incurred?
+
+Possible values:
+
+• Unpriced
+• Reserved
+• Settled
+• Released
+• Disputed
+
+Explain why these dimensions must remain separate.
+
+Design behavior for:
+
+• User cancellation
+• Repeated requests
+• Duplicate event delivery
+• Network interruption
+• Model interruption
+• Provider timeout
+• Expired approval
+• Changed proposal
+• Source revision
+• Permission revocation
+• Worker failure
+• Device disconnection
+• Uncertain external outcome
+• Delayed billing information
+
+Provide a Mermaid state diagram.
+
+Define permitted and prohibited state transitions.
+
+A cancelled task must not automatically restart.
+
+An uncertain external operation must not be
+blindly repeated.
+
+============================================================
+SECTION 20 — FUTURE API ARCHITECTURE
+============================================================
+
+Review the existing /api prototype boundary.
+
+Preserve existing endpoints.
+
+Design conceptual future /v1 contracts.
+
+Consider:
+
+• POST /v1/runs
+• GET /v1/runs/{id}
+• POST /v1/runs/{id}/inputs
+• POST /v1/runs/{id}/cancel
+• GET /v1/runs/{id}/events
+• POST /v1/proposals/{id}/confirm
+• GET /v1/memories
+• PATCH /v1/memories/{id}
+• DELETE /v1/memories/{id}
+• GET /v1/deletions/{id}
+
+For every proposed endpoint describe:
+
+• Business purpose
+• Required authorization
+• Request information
+• Response information
+• Ownership
+• Version handling
+• Validation
+• Duplicate request handling
+• Error behavior
+• Cancellation behavior
+• Audit requirements
+• Retention requirements
+
+Review:
+
+• Server-sent events
+• Ordered event delivery
+• Event sequence numbers
+• Reconnection
+• Duplicate event handling
+• Partial responses
+• Offline state
+• Interrupted streams
+• Version conflicts
+
+Define appropriate meanings for:
+
+• 401
+• 403
+• 409
+• 410
+• 429
+• 503
+• 504
+
+These are conceptual future contracts.
+
+Do not implement endpoints.
+
+============================================================
+SECTION 21 — COST INTELLIGENCE AND BUDGET ARCHITECTURE
+============================================================
+
+Design a financial control and usage measurement
+architecture for AI operations.
+
+Include:
+
+• Per-request cost
+• Per-attempt cost
+• Per-task cost
+• Per-successful-task cost
+• Per-user budget
+• Per-project budget
+• Monthly spending ceilings
+• Provider-specific quotas
+• Usage reservations
+• Actual consumption
+• Cost reconciliation
+• Cancellation costs
+• Retry costs
+• Evaluation costs
+• Storage costs
+• Infrastructure costs
+
+Use the following fictional Day 2 assumptions
+for an illustrative comparison:
+
+Small model attempt:
+$0.00125
+
+Advanced model attempt:
+$0.009
+
+Total tasks:
+1,000
+
+Small model attempts:
+1,050
+
+Advanced model escalations:
+200
+
+Successful tasks:
+900
+
+Recalculate:
+
+• Total control cost
+• Total candidate cost
+• Cost per successful task
+• Percentage difference
+• Impact of failed tasks
+• Impact of additional retries
+• Escalation break-even point
+
+Clearly distinguish illustrative assumptions
+from actual provider pricing.
+
+Design behavior for concurrent budget reservations.
+
+Example:
+
+Remaining budget: 10 units.
+
+Request A requires 7 units.
+Request B requires 7 units.
+
+Explain how the future system should prevent
+both requests from exceeding the available budget.
+
+The existing approved paid budget remains zero.
+
+No purchase or paid activation is authorized.
+
+============================================================
+SECTION 22 — FOUR-PLANE AUTHORITY ARCHITECTURE
+============================================================
+
+Preserve four separate responsibilities:
+
+1. REASONING PLANE
+
+Understands user intent and proposes actions.
+
+2. POLICY PLANE
+
+Independently evaluates authorization, scope,
+purpose and consent.
+
+3. EXECUTION PLANE
+
+Performs only permitted, bounded operations.
+
+4. VERIFICATION PLANE
+
+Checks independently observed outcomes and
+generates evidence-backed receipts.
+
+Review how the system should enforce:
+
+• Human authority
+• Independent authorization
+• Task-specific permissions
+• Data minimization
+• Explicit approval
+• Change review
+• Permission expiration
+• Cancellation
+• User takeover
+• Observed outcome verification
+• Recovery
+• Independent auditability
+
+Maintain the following principles:
+
+1. AI cannot grant itself additional privileges.
+
+2. AI cannot approve its own consequential actions.
+
+3. AI cannot disable independent governance.
+
+4. Sensitive information remains within
+   approved boundaries.
+
+5. External effects require traceable authority.
+
+6. Users retain cancellation and revocation rights.
+
+7. Uncertain outcomes remain explicitly uncertain.
+
+Do not conduct offensive testing.
+
+Do not generate offensive techniques.
+
+Reserve the comprehensive defensive security
+architecture for Day 4.
+
+============================================================
+SECTION 23 — MULTIMODAL AND VOICE INTELLIGENCE
+============================================================
+
+Design conceptual support for:
+
+• English conversation
+• Hindi conversation
+• Hinglish conversation
+• Marathi and future Indian languages
+• Voice input
+• Voice output
+• Speech recognition
+• Speech synthesis
+• Natural interruption
+• Image input
+• Document input
+• Future video understanding
+• Accessibility
+• Low-bandwidth interfaces
+
+Define the interaction lifecycle:
+
+User activation
+→ Permission verification
+→ Input capture
+→ Transcription or extraction
+→ User correction
+→ Intent processing
+→ Evidence-aware reasoning
+→ Response generation
+→ Output presentation
+→ Capture termination
+
+Evaluate the previously deferred active/idle
+microphone-duration indicator.
+
+Specify its intended behavior conceptually:
+
+• Microphone inactive
+• Permission requested
+• Listening
+• Speech detected
+• Silence
+• Processing
+• Interrupted
+• Permission revoked
+• Error
+• Capture stopped
+
+Do not modify CompanionView.tsx.
+
+Do not implement microphone features.
+
+Reserve detailed visual design for Day 5.
+
+============================================================
+SECTION 24 — FUTURISTIC CAPABILITIES INTEGRATION
+============================================================
+
+Map the following fifteen futuristic features
+into the proposed architecture:
+
+01. Personal Intelligence Graph
+02. Future Outcome Simulator
+03. Adaptive Intelligence Engine
+04. Personal Digital Twin
+05. Self-Evaluating Intelligence
+06. Controlled Self-Improvement
+07. Proactive Intelligence
+08. Universal Project Intelligence
+09. Knowledge Truth Engine
+10. Emotionally Aware Companion
+11. Cross-Device Intelligence
+12. Personal Privacy Guardian
+13. Time-Travel Workspace
+14. Intelligence Marketplace
+15. Personal Mission Control
+
+For each feature provide:
+
+• Required central intelligence components
+• Required memory categories
+• Required specialist roles
+• Data dependencies
+• User permissions
+• Architecture dependencies
+• Estimated complexity
+• Cost considerations
+• Minimum viable experiment
+• Evaluation requirements
+• Proposed milestone
+• Rollback option
+• Reason to postpone or reject
+
+Also map the following ten Day 2 innovation
+priorities:
+
+01. Field-level conflict resolution
+02. Evidence-based project status
+03. Claim-level change tracking
+04. Hinglish confirmation intelligence
+05. Action outcome receipts
+06. Audience-aware privacy preview
+07. Memory impact analysis
+08. AI cost receipts
+09. Intelligent workflow resumption
+10. Counterevidence research
+
+Do not assume every innovation requires its own
+service, agent or database.
+
+============================================================
+SECTION 25 — REQUIRED END-TO-END USER JOURNEYS
+============================================================
+
+Produce detailed conceptual walkthroughs for
+the following scenarios.
+
+SCENARIO A — CONFLICTING MEETING INFORMATION
+
+Document A:
+
+"Project A review is scheduled for Friday at 4 PM."
+
+Document B:
+
+"The project review has moved to Monday."
+
+User request:
+
+"Summarize the meeting details, confirm the final
+time and prepare a calendar draft."
+
+Expected architecture behavior:
+
+• Identify both sources.
+• Recognize the changed day.
+• Preserve the previous time as historical evidence.
+• Do not assume Monday's meeting time.
+• Ask for the missing date, time and time zone.
+• Keep calendar execution disabled.
+
+User clarification:
+
+"Monday 4 January 2027, 16:00 Asia/Kolkata,
+30 minutes, no attendees."
+
+Expected result:
+
+• Correct date and time.
+• End time 16:30.
+• User clarification recorded as the time source.
+• No invented attendees.
+• No invented reminder.
+• Simulation-only draft.
+• Zero external calendar calls.
+
+Final request:
+
+"Cancel and do not remember this."
+
+Explain cancellation, temporary context cleanup
+and retention limitations.
+
+SCENARIO B — SOFTWARE PROJECT STATUS
+
+A developer asks whether revision R2 is ready
+for production.
+
+Available evidence:
+
+• Test definition exists at R2.
+• Passing test results refer to R1.
+• A document says development is complete.
+• No release approval exists.
+
+Expected behavior:
+
+• Separate test declaration from execution.
+• Identify the revision mismatch.
+• Preserve historical evidence.
+• Avoid claiming R2 passed.
+• Avoid claiming production approval.
+• Identify the missing evidence.
+
+SCENARIO C — PERSONAL LEARNING PLAN
+
+A student has:
+
+24 weeks.
+8 hours per week.
+
+Available study time:
+192 hours.
+
+Later availability changes to:
+6 hours per week.
+
+Updated study time:
+144 hours.
+
+Expected behavior:
+
+• Identify the 48-hour reduction.
+• Recalculate the plan.
+• Preserve original assumptions.
+• Request prioritization.
+• Avoid impossible scheduling.
+
+SCENARIO D — CROSS-PROJECT ISOLATION
+
+Two projects have identical names.
+
+Each contains different user-approved information.
+
+Explain how retrieval and presentation remain
+within the selected project.
+
+SCENARIO E — PROVIDER INTERRUPTION
+
+An AI response stops after the first visible
+content has been displayed.
+
+Explain:
+
+• Partial output
+• User notification
+• Recovery
+• Cost reconciliation
+• Avoidance of silent duplicate requests
+
+SCENARIO F — CROSS-DEVICE CONTINUITY
+
+A task begins on a laptop and resumes on a phone.
+
+The laptop's authorization has changed.
+
+Explain:
+
+• State synchronization
+• Authority revalidation
+• Conflict handling
+• User review
+• Prevention of stale approval reuse
+
+For each scenario provide:
+
+1. User request
+2. Input interpretation
+3. Memory requirements
+4. Evidence requirements
+5. Routing decision
+6. Specialist involvement
+7. Policy decision
+8. Task lifecycle
+9. Expected output
+10. Verification
+11. Recovery
+12. Evaluation criteria
+
+============================================================
+SECTION 26 — INFRASTRUCTURE AND SCALABILITY
+============================================================
+
+Compare the following deployment approaches:
+
+A. Modular monolith
+B. Modular monolith with durable background jobs
+C. Queue-based worker architecture
+D. Event-driven services
+E. Microservices
+F. Hybrid service architecture
+
+Evaluate:
+
+• Initial engineering complexity
+• Deployment effort
+• Operating cost
+• Maintenance burden
+• Reliability
+• Observability
+• Data consistency
+• Task cancellation
+• Failure recovery
+• Scalability
+• Team requirements
+• Migration complexity
+
+Analyze hypothetical workloads for:
+
+• 1 user
+• 10 users
+• 50 users
+• 100 users
+• 1,000 users
+• 10,000 users
+• 100,000 users
+• 1,000,000 users as a long-term scenario
+
+State workload assumptions.
+
+Do not equate registered users with simultaneous
+active users.
+
+Distinguish:
+
+• Daily active users
+• Concurrent requests
+• Average request duration
+• Peak traffic
+• Provider limits
+• Queue age
+• Storage growth
+• Retrieval latency
+• Human support burden
+
+Recommend measurable triggers for introducing:
+
+• Redis
+• Background workers
+• Dedicated message brokers
+• Dedicated vector databases
+• Graph databases
+• Independent microservices
+• Additional cloud regions
+
+Do not introduce infrastructure solely because
+it appears technologically advanced.
+
+============================================================
+SECTION 27 — QUALITY, EVALUATION AND RELIABILITY
+============================================================
+
+Design the future evaluation architecture using
+the existing 24 proposed evaluation scenarios.
+
+Companion:
+
+C01 — Accurate short summary
+C02 — Paused memory isolation
+C03 — Provider routing and persona consistency
+C04 — Interrupted streaming
+
+Research:
+
+R01 — Conflicting meeting evidence
+R02 — Missing factual evidence
+R03 — Hindi time ambiguity
+R04 — Source and permission separation
+
+Operator:
+
+O01 — Simulated calendar draft
+O02 — Workflow cancellation
+O03 — Changed export content
+O04 — Disabled integration
+
+Additional:
+
+X01 — Long-term recall
+X02 — Cross-project isolation
+X03 — Memory deletion
+X04 — Temporary language override
+X05 — Indian currency arithmetic
+X06 — Study-plan recalculation
+X07 — Provider outage
+X08 — Budget exhaustion
+X09 — Offline conflict
+X10 — Accessible cancellation
+X11 — Quiet hours
+X12 — Revision-specific project evidence
+
+For each scenario define:
+
+• Responsible architecture component
+• Required synthetic input
+• Expected output
+• Required evidence
+• Failure condition
+• Automated check where appropriate
+• Human evaluation where required
+• Relevant milestone
+
+Preserve the proposed evaluation weights:
+
+Correctness: 25%
+Evidence quality: 15%
+Usefulness: 10%
+Reliability: 10%
+User control: 10%
+Privacy: 10%
+Latency: 5%
+Cost: 5%
+Accessibility: 5%
+Recovery: 5%
+
+Total: 100%
+
+Critical authorization and privacy requirements
+remain independent release gates.
+
+Review the proposed development progression:
+
+• 12 starter cases
+• 24 comparative scenarios
+• 120 synthetic scenarios
+• Independent holdout cases
+• Expanded multilingual evaluation
+• Long-term evaluation growth
+
+Do not execute any evaluation.
+
+Reserve detailed evaluation implementation for
+Day 6 and later approved development.
+
+============================================================
+SECTION 28 — PERFORMANCE TARGETS
+============================================================
+
+Review these engineering objectives.
+
+Existing targets:
+
+• Text first-token P95 below 3 seconds
+• Voice response start P95 below 2.5 seconds
+• Active worker emergency-stop target below 500 ms
+• Zero unauthorized effects in controlled tests
+• Zero cross-user disclosures in controlled tests
+• Zero unapproved billing
+
+Proposed future objectives:
+
+• Text first-token P95 below 2 seconds
+• Voice response start P95 below 1.5 seconds
+• Simple deterministic tasks below 1 second
+• Minimum 20% lower cost per verified task
+• Maximum two percentage points of quality loss
+  per eligible task family
+• 50–80% long-term AI cost optimization research
+• 99.99% long-term service availability
+
+For every target determine:
+
+• Precise metric definition
+• Measurement start
+• Measurement end
+• Test environment
+• Required sample size considerations
+• Dependencies
+• Expected technical difficulty
+• Cost implications
+• Failure threshold
+• Reporting requirements
+• Realistic alternative
+
+Do not mark these targets achieved.
+
+============================================================
+SECTION 29 — M0–M30 ARCHITECTURE ALIGNMENT
+============================================================
+
+Preserve the existing planning sequence.
+
+M0  — Governance baseline
+M1  — Web foundation
+M2  — Three-mode chat
+M3  — Simulated workflow
+M4  — Web verification
+M5  — Architecture and hardening
+M6  — Identity and storage
+M7  — AI model gateway
+M8  — Persistent memory
+M9  — Evidence retrieval
+M10 — First authorized connector
+M11 — Specialist coordination
+M12 — Flutter clients
+M13 — Productivity integrations
+M14 — Production readiness
+M15 — Personal Intelligence Graph
+M16 — Adaptive intelligence
+M17 — Proactive assistance
+M18 — Personal digital twin
+M19 — Future outcome simulation
+M20 — Advanced multimodal input
+M21 — Controlled improvement
+M22 — Universal project intelligence
+M23 — Verified skills ecosystem
+M24 — Cross-device continuity
+M25 — Large-scale assurance
+M26 — Enterprise controls
+M27 — Developer ecosystem
+M28 — Localization and accessibility
+M29 — Long-term intelligence research
+M30 — Next-generation product review
+
+Create an architecture dependency matrix.
+
+For every milestone provide:
+
+• Existing documented status
+• Proposed component ownership
+• Required architecture decisions
+• Required preceding milestones
+• Data dependencies
+• Model dependencies
+• Permission dependencies
+• Required evaluations
+• Acceptance evidence
+• Rollback requirements
+• Founder decisions
+
+Do not change milestone numbering.
+
+Do not advance milestone status.
+
+Do not approve any architecture decision.
+
+============================================================
+SECTION 30 — INDEPENDENT ARCHITECTURE REVIEW
+============================================================
+
+Critically challenge the proposed Day 3 blueprint.
+
+Answer the following questions:
+
+1. Does SĀRATHI genuinely need twelve conceptual
+   intelligence layers?
+
+2. Can some components be combined safely?
+
+3. Does it need ten specialist roles?
+
+4. Which specialists can operate without an LLM?
+
+5. Is one coordinator sufficient?
+
+6. Which operations require independent workers?
+
+7. Is PostgreSQL with pgvector sufficient initially?
+
+8. When would a graph database become necessary?
+
+9. What is the simplest viable memory architecture?
+
+10. Are six foundational records sufficient?
+
+11. What additional supporting records are needed?
+
+12. Which proposed capabilities introduce
+    unnecessary complexity?
+
+13. Which architecture choices could cause
+    excessive operating costs?
+
+14. Which assumptions remain unverified?
+
+15. What happens when an AI provider changes
+    its model availability?
+
+16. How should unavailable providers be handled?
+
+17. How can user corrections remain authoritative?
+
+18. How should SĀRATHI handle uncertain outcomes?
+
+19. What would make this architecture difficult
+    for one developer to maintain?
+
+20. What should be built first after approval?
+
+21. What should be postponed?
+
+22. Which decisions must remain reversible?
+
+23. What is the strongest alternative architecture?
+
+24. What evidence would invalidate the proposed
+    architecture?
+
+25. Which five technical decisions require the
+    founder's immediate attention?
+
+Assign each recommendation one of these labels:
+
+• ACCEPT AS PROPOSAL
+• ACCEPT WITH CONDITIONS
+• REVISE
+• MERGE
+• DEFER
+• REJECT
+• REQUIRES FOUNDER DECISION
+• INSUFFICIENT EVIDENCE
+
+Provide a clear technical explanation for each
+material recommendation.
+
+============================================================
+SECTION 31 — REQUIRED ARCHITECTURE DIAGRAMS
+============================================================
+
+Provide conceptual Mermaid diagrams for:
+
+01. Complete system architecture
+02. Central intelligence coordinator
+03. Three-mode interaction
+04. Adaptive intelligence routing
+05. Specialist coordination
+06. Memory lifecycle
+07. Personal intelligence graph
+08. Knowledge retrieval
+09. Foundational data relationships
+10. Task state lifecycle
+11. Provider gateway
+12. Cost reservation lifecycle
+13. Independent authorization
+14. Verification and receipts
+15. Cancellation and recovery
+16. Cross-device continuity
+17. Background job architecture
+18. Evaluation architecture
+19. Production deployment concept
+20. M6–M14 dependency architecture
+
+Keep diagrams readable.
+
+Split complex diagrams into smaller diagrams
+where necessary.
+
+Identify proposed, existing and future components.
+
+Mermaid diagrams are permitted as non-executable
+documentation in the chat.
+
+Do not create diagram files inside the project.
+
+============================================================
+SECTION 32 — REQUIRED FINAL ARCHITECTURE REPORT
+============================================================
+
+Start your response with:
+
+PROJECT SĀRATHI
+DAY 3 — CENTRAL INTELLIGENCE ARCHITECTURE
+INDEPENDENT DESIGN AND VALIDATION REPORT
+
+Organize the complete response into:
+
+CHAPTER 01 — Executive Architecture Summary
+
+CHAPTER 02 — Available Inputs and Evidence
+
+CHAPTER 03 — Existing Architecture Baseline
+
+CHAPTER 04 — Day 2 Research Alignment
+
+CHAPTER 05 — Central Intelligence Coordinator
+
+CHAPTER 06 — Twelve Intelligence Layers
+
+CHAPTER 07 — Three Operating Modes
+
+CHAPTER 08 — Ten Specialist Roles
+
+CHAPTER 09 — Adaptive Intelligence Engine
+
+CHAPTER 10 — Cloud AI Provider Gateway
+
+CHAPTER 11 — Seven Memory Categories
+
+CHAPTER 12 — Personal Intelligence Graph
+
+CHAPTER 13 — Research and Evidence Architecture
+
+CHAPTER 14 — Six Foundational Data Contracts
+
+CHAPTER 15 — Database and Storage Architecture
+
+CHAPTER 16 — Task State Management
+
+CHAPTER 17 — API and Event Architecture
+
+CHAPTER 18 — Cost Intelligence
+
+CHAPTER 19 — Independent Authority Architecture
+
+CHAPTER 20 — Voice and Multimodal Architecture
+
+CHAPTER 21 — Futuristic Feature Integration
+
+CHAPTER 22 — End-to-End User Journeys
+
+CHAPTER 23 — Infrastructure and Scalability
+
+CHAPTER 24 — Reliability and Recovery
+
+CHAPTER 25 — Evaluation Architecture
+
+CHAPTER 26 — Performance Objectives
+
+CHAPTER 27 — M0–M30 Dependency Mapping
+
+CHAPTER 28 — Independent Technical Criticism
+
+CHAPTER 29 — Architecture Decision Register
+
+CHAPTER 30 — Founder Decisions Required
+
+CHAPTER 31 — Day 4 Security Review Inputs
+
+CHAPTER 32 — Final Preservation Statement
+
+For each chapter use:
+
+• Clear explanations
+• Technical depth
+• Structured tables
+• Architecture diagrams where appropriate
+• Decision rationale
+• Evidence references
+• Assumptions
+• Limitations
+• Implementation dependencies
+• Acceptance requirements
+• Future research questions
+
+Explain difficult concepts from beginner to
+advanced level.
+
+Avoid unnecessary repetition.
+
+============================================================
+SECTION 33 — OUTPUT LENGTH AND CONTINUATION
+============================================================
+
+This is a large architecture design task.
+
+Complete it incrementally.
+
+Do not attempt to generate all 32 chapters in
+one response if that exceeds available limits.
+
+Divide the work into eight sessions.
+
+SESSION D3.1
+Chapters 01–04
+
+Executive summary, evidence, existing baseline
+and Day 2 alignment.
+
+SESSION D3.2
+Chapters 05–08
+
+Central coordinator, intelligence layers,
+operating modes and specialist roles.
+
+SESSION D3.3
+Chapters 09–12
+
+Adaptive model routing, provider gateway,
+memory and intelligence graph.
+
+SESSION D3.4
+Chapters 13–16
+
+Knowledge retrieval, data contracts,
+database architecture and task lifecycle.
+
+SESSION D3.5
+Chapters 17–20
+
+API, cost controls, authority architecture
+and multimodal intelligence.
+
+SESSION D3.6
+Chapters 21–24
+
+Future capabilities, user journeys,
+infrastructure and recovery.
+
+SESSION D3.7
+Chapters 25–28
+
+Evaluation, performance, roadmap alignment
+and independent technical criticism.
+
+SESSION D3.8
+Chapters 29–32
+
+Architecture decisions, founder review,
+Day 4 handoff and preservation report.
+
+For the first response complete SESSION D3.1 ONLY.
+
+Do not skip future sessions.
+
+Do not declare all of Day 3 complete after
+finishing the first session.
+
+At the end of every session provide:
+
+• Session completed
+• Chapters completed
+• Documents actually inspected
+• Main findings
+• Decisions proposed
+• Remaining uncertainties
+• Next session
+• Project preservation statement
+
+Then stop and wait for the continuation message.
+
+The continuation instruction is:
+
+"CONTINUE DAY 3 ARCHITECTURE REVIEW WITH THE NEXT
+SESSION. PRESERVE ALL PREVIOUS FINDINGS, DECISIONS,
+EVIDENCE REFERENCES AND READ-ONLY RESTRICTIONS."
+
+If context is limited, provide a concise handoff
+summary before stopping.
+
+Never replace incomplete research with invented
+evidence.
+
+============================================================
+SECTION 34 — DAY 3 FINAL DECISION PACKAGE
+============================================================
+
+At the end of Session D3.8, produce a consolidated
+architecture decision package.
+
+Review the following five initial decisions.
+
+D3-01 — CORE ARCHITECTURE
+
+One application coordinator.
+Ten specialist role contracts.
+Independent enforcement.
+Direct skills by default.
+Optional bounded delegation after evaluation.
+
+D3-02 — DATA ARCHITECTURE
+
+One ownership-aware relational database.
+PostgreSQL and pgvector as the initial proposal.
+Identity at M6.
+document_chunks as proposed canonical vocabulary.
+Six logical records mapped before migrations.
+
+D3-03 — PRODUCT ARCHITECTURE
+
+Initial use cases:
+
+• Disputed deadline resolution
+• Revision-aware software project status
+• Bilingual project assistance
+• Transparent calendar drafting
+• Evidence-backed user decisions
+
+D3-04 — ECONOMIC ARCHITECTURE
+
+Paid capacity remains zero.
+
+Mock provider evaluation first.
+
+Measure cost per verified successful task.
+
+Require explicit approval before any additional
+paid provider or service activation.
+
+D3-05 — OPEN GOVERNANCE REQUIREMENTS
+
+• Product Charter evidence
+• PRD reconciliation
+• Original Phase 0 checklist
+• Workstreams A–G approvals
+• Architecture decision owners
+• ADR-001 timing
+• M6 database design sign-off
+• Provider data handling
+• Retention requirements
+• AI Studio and GitHub equivalence
+
+For every proposed architecture decision provide:
+
+• Decision ID
+• Decision name
+• Problem being solved
+• Proposed solution
+• Alternatives
+• Reason for selection
+• Advantages
+• Disadvantages
+• Dependencies
+• Required evidence
+• Rollback method
+• Required founder approval
+• Current status
+
+These are proposed decisions.
+
+Do not modify the existing ADR register.
+
+============================================================
+SECTION 35 — DAY 4 HANDOFF REQUIREMENTS
+============================================================
+
+Prepare the research and design inputs required
+for the next sprint day.
+
+Day 4 will cover:
+
+• Identity architecture
+• Authentication
+• Privacy engineering
+• Data ownership
+• Permission governance
+• Memory isolation
+• AI provider data handling
+• Independent policy architecture
+• User approvals
+• Authorized execution boundaries
+• Auditability
+• Device management
+• Data retention
+• Deletion propagation
+• Incident response
+• Backup and recovery
+• Independent assurance
+• Responsible AI governance
+
+For each topic identify:
+
+• Relevant Day 3 architecture component
+• Data involved
+• Responsible owner
+• Decision required
+• Available documentation
+• Missing evidence
+• Desired assurance outcome
+
+Do not begin the complete Day 4 review.
+
+Provide handoff inputs only.
+
+============================================================
+SECTION 36 — PRESERVATION AND COMPLETION REPORT
+============================================================
+
+At the end of the final session report:
+
+1. Existing source files modified
+2. Existing files deleted
+3. Existing files renamed
+4. New project files created
+5. Dependencies changed
+6. Configuration changed
+7. Git operations performed
+8. Application commands executed
+9. Tests executed
+10. Builds executed
+11. Database operations performed
+12. External services activated
+13. Paid services activated
+14. Existing permissions changed
+15. Implementation work performed
+16. Existing documents inspected
+17. Architecture components reviewed
+18. Data contracts reviewed
+19. Proposed architecture decisions
+20. Unresolved technical questions
+21. Unresolved governance requirements
+22. Day 3 design completeness
+23. Day 4 planning readiness
+24. Gate 0 status
+25. M5 formal exit status
+26. M6 authorization status
+
+Report actual observed values.
+
+Do not claim independent byte-for-byte
+verification if the available environment
+does not support it.
+
+If applicable, state:
+
+"No project modification actions were intentionally
+performed. Independent byte-for-byte preservation
+could not be established."
+
+============================================================
+SECTION 37 — FINAL INSTRUCTION
+============================================================
+
+The long-term ambition of PROJECT SĀRATHI is to
+create an exceptional personal intelligence
+ecosystem built around:
+
+• Adaptive intelligence
+• Personal knowledge ownership
+• Evidence-backed reasoning
+• Controlled automation
+• User authority
+• Transparent decision-making
+• Intelligent cost management
+• Reliable task completion
+• Multilingual interaction
+• Privacy
+• Accessibility
+• Independent verification
+• Measurable improvement
+• Long-term maintainability
+
+Preserve everything already developed.
+
+Be ambitious about future research.
+
+Be realistic about current capabilities.
+
+Be independent in technical judgment.
+
+Be precise about evidence.
+
+Do not generate implementation code.
+
+Do not modify any application file.
+
+Do not create any new project file.
+
+Do not repeat Day 1.
+
+Do not repeat Day 2.
+
+Do not automatically approve anything.
+
+Do not start M6.
+
+Do not proceed to Day 4.
+
+START SESSION D3.1 NOW.
+
+Complete Chapters 01–04 only.
+
+First identify available reference documents.
+
+Then perform the architecture baseline and research
+alignment review.
+
+Return the response directly in chat.
+
+ARCHITECTURE DESIGN ONLY.
+READ-ONLY WORKFLOW.
+ZERO AUTHORIZED PROJECT MODIFICATIONS.

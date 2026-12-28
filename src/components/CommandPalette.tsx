@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Command, Search, X } from 'lucide-react';
+import { ACCENT_THEME_OPTIONS } from './AccentThemeSelector';
 import { SARATHI_CAPABILITIES } from '../data/projectBaseline';
-import type { SarathiMode, WorkspaceView } from '../types/sarathi';
+import type { AccentTheme, SarathiMode, WorkspaceView } from '../types/sarathi';
 
 interface CommandAction {
   id: string;
@@ -17,6 +18,7 @@ interface CommandPaletteProps {
   onNavigate: (view: WorkspaceView) => void;
   onSwitchMode: (mode: SarathiMode) => void;
   onToggleTheme: () => void;
+  onChangeAccentTheme: (accent: AccentTheme) => void;
   onToggleContextPanel: () => void;
   onNewSession: () => void;
 }
@@ -27,6 +29,7 @@ export function CommandPalette({
   onNavigate,
   onSwitchMode,
   onToggleTheme,
+  onChangeAccentTheme,
   onToggleContextPanel,
   onNewSession,
 }: CommandPaletteProps) {
@@ -120,6 +123,13 @@ export function CommandPalette({
       category: 'Appearance',
       perform: onToggleTheme,
     },
+    ...ACCENT_THEME_OPTIONS.map((option) => ({
+      id: `accent-${option.id}`,
+      label: `Set Accent Color: ${option.label}`,
+      category: 'Appearance',
+      searchKeywords: `accent theme color palette ${option.description}`,
+      perform: () => onChangeAccentTheme(option.id),
+    })),
     {
       id: 'new-session',
       label: 'Clear & Start New Ephemeral Session',
