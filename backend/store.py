@@ -53,7 +53,7 @@ def purge(engine, uid, now, teardown=False):
             "audit_events": "occurred_at <= :now - interval '30 days'",
         }
         if teardown:
-            filters = dict.fromkeys([*filters, "devices", "users"], "true")
+            filters = dict.fromkeys([*filters, "usage_quotas", "devices", "users"], "true")
         for table, condition in filters.items():
             counts[table] = query(db, f"DELETE FROM {table} WHERE {condition}", now=now).rowcount
             if query(db, f"SELECT count(*) FROM {table} WHERE {condition}", now=now).scalar():

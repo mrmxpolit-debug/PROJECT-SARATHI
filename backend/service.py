@@ -13,6 +13,7 @@ import jwt
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from gateway import install
 from lab import AUDIENCE, ISSUER
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.exc import SQLAlchemyError
@@ -284,4 +285,5 @@ def create_app(app_db, lookup_db, public_key, clock=lambda: datetime.now(UTC)):
             event(db, uid, now, "recovered")
         return {"ok": True}
 
+    install(api, session)
     return api

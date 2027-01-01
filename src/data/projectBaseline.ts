@@ -149,11 +149,21 @@ export const MILESTONES: MilestoneItem[] = [
     status: 'Active Slice',
   },
   {
-    id: 'M7–M8',
-    title: 'AI Gateway & Persistent Memory (Planned)',
-    summary: 'Provider routing and persistent memory remain planned.',
+    id: 'M7',
+    title: 'AI orchestration foundation',
+    summary: 'The isolated FastAPI lab routes synthetic fixtures only. The web chat provider is unchanged.',
     tasks: [
-      'M7: AI gateway, model routing, streaming, validation and cost controls.',
+      'Route by model capability and reserve monthly usage in PostgreSQL.',
+      'Validate structured replies and stream results with cancellation and fallback.',
+    ],
+    exitEvidence: 'Synthetic adapter contracts, quota isolation, redacted traces and an HTTPS stream.',
+    status: 'Active Slice',
+  },
+  {
+    id: 'M8',
+    title: 'Persistent Memory (Planned)',
+    summary: 'Conversation history and persistent memory remain deferred.',
+    tasks: [
       'M8: Companion history, memory provenance, pgvector and deletion propagation.',
     ],
     exitEvidence: 'Positive & negative RLS tenant-isolation tests passing; verified memory purge receipts.',

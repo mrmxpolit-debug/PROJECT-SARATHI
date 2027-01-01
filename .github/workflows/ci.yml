@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   verify:
-    name: Verify web prototype and M6
+    name: Verify web prototype, M6 and M7
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -62,7 +62,7 @@ jobs:
           fi
           echo "/usr/lib/postgresql/16/bin" >> "$GITHUB_PATH"
 
-      - name: Verify M6 T01–T12 on isolated PostgreSQL 16
+      - name: Verify M6 T01–T12 and M7 orchestration on PostgreSQL 16
         run: python -m pytest -v backend
 
       - name: Verify synthetic HTTPS journey

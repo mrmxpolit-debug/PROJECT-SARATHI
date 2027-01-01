@@ -105,6 +105,19 @@ def journey(client, issuer):
     events = client.get("/v1/audit", headers=current).raise_for_status().json()
     if sum(row["operation"] == "device_revoked" for row in events) != 1:
         raise RuntimeError("Missing revocation evidence")
+    with client.stream(
+        "POST", "/v1/assistant/turn", headers=current, json={"mode": "research", "fixture": "study"}
+    ) as response:
+        response.raise_for_status()
+        events = [line for line in response.iter_lines() if line.startswith("event:")]
+        if not events or events[-1] != "event: done" or "event: chunk" not in events:
+            raise RuntimeError("Assistant SSE failed")
+    usage = client.get("/v1/assistant/usage", headers=current).raise_for_status().json()
+    if usage["attempts"] != 1 or usage["spend_usd"] != 0:
+        raise RuntimeError("Usage check failed")
+    print(
+        "M7 HTTPS verified. Research SSE completed with one synthetic reservation and zero spend."
+    )
     print("HTTPS verified. Two synthetic devices, one revoked, one active, audit confirmed.")
 
 

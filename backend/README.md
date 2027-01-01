@@ -44,3 +44,19 @@ The demo boots PostgreSQL and Uvicorn on temporary loopback ports with verified 
 [Tests](test_m6.py) follow the [acceptance matrix](../docs/gate0/PRD.md). T01–T04 cover identity, ownership, session boundaries and confirmed device removal. T05–T08 cover tenant isolation, audit rollback, retention and recovery. T09 compares migrations and policies after downgrade and upgrade. T10 starts the existing web server with AI disabled. T11 exercises TLS, bounded requests and dependency failures. T12 pauses an already submitted request before acquiring its account lock and verifies rejection after revocation.
 
 The dedicated retention role removes expired sessions and old events. Tests exercise the deadlines with a controlled clock. Normal teardown purges fixture data immediately and destroys the temporary database and certificates. A failed cleanup fails the run. No persistent scheduler or backup service is deployed. On interruption, stop the isolated lab, confirm its temporary files have been removed and rerun on fresh fixtures. For rollback testing use T09 only on the disposable cluster. The web server never migrates its own data.
+
+## M7 synthetic orchestration
+
+The same setup and demo above now include [the gateway](gateway.py). The four M6 identity tables remain in place. Migration m7_001 adds a fifth table, usage_quotas, under forced row-level security. The independent Express workspace still uses its existing adapter. No live model, Redis service or billing credentials are needed.
+
+After obtaining an M6 session, send an authenticated POST to `/v1/assistant/turn` with this synthetic request.
+
+```json
+{"mode":"operator","fixture":"study","tool":"outline","max_tokens":128}
+```
+
+Only study and travel fixtures are accepted. Companion uses the lower-cost capable model first. Research and outline proposals require the richer fixture model. GET `/v1/assistant/tools` describes the proposal schema. No tool executes. Use `?stream=false` for JSON. The default SSE response validates the entire structured result before releasing text chunks. A fallback notice can precede the chunks. Streams finish with done or a sanitized error. Disconnecting cancels pending stream generation. Only a timeout or transient unavailability permits another eligible route, with a two-second ceiling per attempt.
+
+GET `/v1/assistant/usage` returns the current account's UTC month. The lab reserves one synthetic token per serialized input byte plus the requested maximum output bytes. Models cost one or two simulated credits per token. Monthly limits are 10,000 tokens and 15,000 credits per account. PostgreSQL atomically reserves each attempt before generation, including fallback. Failed or cancelled attempts retain reservations to bound retries. These are test units, with zero monetary spend. Quotas are destroyed with the fixture. The local OpenTelemetry window retains the latest 128 sets of numeric and categorical attributes only.
+
+See [M7 tests](test_m7.py). To roll back in the disposable lab, stop the service, drop the fixture cluster and recreate it from the M6 revision. The migration test also checks downgrade and re-upgrade. No existing web storage changes.
