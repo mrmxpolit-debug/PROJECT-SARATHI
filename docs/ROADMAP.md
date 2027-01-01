@@ -1,12 +1,16 @@
 # PROJECT SĀRATHI — Weekly Status Page
 
-## 1 January 2027 · M5 engineering verified, founder sign-off pending
+## 1 January 2027 · Ten founder decisions approved, Gate 0 review open
+
+The founder approved [F01–F10](gate0/README.md), including the shared client, backend and storage direction, preservation of the prototype, cloud-only AI, synthetic development, repository, deferred licensing, spending restrictions and initial M6 scope.
+
+**Next decision:** Review [R1](gate0/README.md). Its charter and PRD are replacement candidates. Historical comparison and Phase 0 disposition remain unresolved. The database and threat model now share 12 planned acceptance cases. Security review, Gate 0 closure, M5 exit and M6 kickoff remain pending. No application or infrastructure changes were made.
 
 The web prototype passed the checks below using synthetic data. Production readiness and permission to scaffold M6–M14 remain open. The [master roadmap](roadmap/UPGRADE_ROADMAP.md) defines the milestone sequence and exit criteria.
 
-### Gate 0 audit · 1 January 2027
+### Earlier audit · before the ten founder decisions
 
-**Hold M6.** [Reviewed revision 4ab44e2](https://github.com/mrmxpolit-debug/PROJECT-SARATHI/commit/4ab44e24e965ab394e5735244e6d85c2a381feaa) passed [CI run 2](https://github.com/mrmxpolit-debug/PROJECT-SARATHI/actions/runs/53118816613). That establishes the web baseline. Product approval, M5 design acceptance and M6 implementation authority are separate decisions. No founder sign-off was verified in this audit.
+**Hold M6.** [Reviewed revision 4ab44e2](https://github.com/mrmxpolit-debug/PROJECT-SARATHI/commit/4ab44e24e965ab394e5735244e6d85c2a381feaa) passed [CI run 2](https://github.com/mrmxpolit-debug/PROJECT-SARATHI/actions/runs/53118816613). That establishes the web baseline. Product approval, M5 design acceptance and M6 implementation authority are separate decisions. The findings below describe the earlier revision. The R1 decision record above governs current status.
 
 #### Gate evidence
 
@@ -24,7 +28,7 @@ The [start checklist](INITIAL_START_REQUIREMENTS.md) defines the exit conditions
 
 For Gate 0 closure, confirm the controlling PRD, the Phase 0 disposition and the agreed first slice. Keep source documents in approved storage and reference their revisions here. A–F completion records remain unverified. [Workstream G](MASTER_VISION.md) targets still need measurements.
 
-#### Founder decisions before M6
+#### Earlier recommendations and design questions
 
 1. **Client direction.** Ratify [ADR-001](adr/ARCHITECTURAL_DECISION_REGISTER.md) for Flutter, Dart and Riverpod across Windows, macOS, Linux, Android and iOS. Confirm whether to include [Flutter Web convergence at M12](architecture/CROSS_PLATFORM_STRATEGY.md). Preserve the React/Vite/Express prototype. The register places sign-off at M12 while the [M5 exit criteria](roadmap/UPGRADE_ROADMAP.md) require it now. Follow the earlier gate unless the founder explicitly revises it. Client implementation remains deferred.
 2. **Backend and schema.** Confirm ADR-002 and mandatory ADR-007 with [SAR-DB-MEM-001 v1.0](architecture/DATABASE_AND_MEMORY_ARCHITECTURE.md). The proposed stack uses Python 3.12, FastAPI, SQLAlchemy, Alembic, PostgreSQL 16, pgvector and forced tenant isolation. Treat the 19 tables as the target design. Limit initial provisioning to identity, devices, sessions, audit and required support structures.

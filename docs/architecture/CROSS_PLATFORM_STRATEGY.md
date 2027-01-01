@@ -1,7 +1,7 @@
 # PROJECT SĀRATHI — CROSS-PLATFORM STRATEGY (`SAR-XPLAT-001`)
 
 **Version:** 1.0 (M5 Multi-OS Architecture Strategy)  
-**Canonical Client Stack (`ADR-001` Target):** Flutter + Dart (Riverpod) across **Windows, macOS, Linux, Android, iOS, and Web**  
+**Client direction (F01, Web convergence proposed for M12):** Flutter + Dart (Riverpod) across **Windows, macOS, Linux, Android, iOS, and Web**<br>
 **Honesty Rule (`M4 / NFR-Portability`):** Never claim OS support from shared source code alone; each target requires independent CI builds, native permission verification, and real device/runner tests.
 
 ---

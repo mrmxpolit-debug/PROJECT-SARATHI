@@ -9,10 +9,10 @@
 
 | Component | Decision | Notes |
 |---|---|---|
-| Frontend | Flutter + Dart (ADR-001 ratification pending) | Single cross-platform codebase targeting Windows, Android, iOS, macOS, and Linux, subject to platform-specific build and testing evidence |
+| Frontend | Flutter + Dart (direction approved, M12 delivery deferred) | Single cross-platform codebase targeting Windows, Android, iOS, macOS, and Linux, subject to platform-specific build and testing evidence |
 | State management | Riverpod | Declarative, testable state layer for Flutter clients |
-| Backend | Approved: Python + FastAPI | Provider-independent REST + SSE boundary enforcing auth, permissions, and server-side AI secrets |
-| Database | Approved: PostgreSQL | Relational persistence once schema, encryption, and retention rules are approved |
+| Backend | Python + FastAPI (direction approved) | Provider-independent REST + SSE boundary enforcing auth, permissions, and server-side AI secrets |
+| Database | PostgreSQL 16 (direction approved) | Relational persistence once schema, encryption, and retention rules are approved |
 | API protocol | REST + SSE | Standard request/response and streaming assistant responses |
 | AI provider | Gemini (first free-tier candidate, not final approval) | Cloud-AI-only direction; evaluate additional providers later without billing commitment |
 | Hosting | Deferred | Pending infrastructure and privacy sign-off |
@@ -29,7 +29,7 @@
 ## 3. Canonical Architecture vs. AI Studio Web Prototype & Open Client Decision
 
 - **Canonical Main Architecture (`SAR-ARCH-001` / `SAR-ARCH-TARGET-001`):** Unified `Flutter + Dart (Riverpod)` client across Windows, macOS, Linux, Android, iOS, and Web + `Python + FastAPI` modular monolith + `PostgreSQL 16 (pgvector + Forced RLS + Alembic)` + `Redis` + encrypted S3 storage + async worker queue. (See `docs/architecture/TARGET_SYSTEM_ARCHITECTURE.md` and `docs/adr/ARCHITECTURAL_DECISION_REGISTER.md`).
-- **ADR-001 Sign-Off Gate:** Canonical documentation aligns on unified Flutter + Dart (`Riverpod`) over the Blueprint §8 hybrid split (`Tauri 2 + Flutter + Next.js`), pending formal Founder ratification prior to M12 native scaffolding.
+- **ADR-001 client direction** Canonical documentation aligns on unified Flutter + Dart (`Riverpod`) over the Blueprint §8 hybrid split (`Tauri 2 + Flutter + Next.js`), with [founder direction approved](gate0/README.md) on 1 January 2027. Flutter Web convergence is proposed. M12 scaffolding remains deferred.
 - **AI Studio Web Prototype (`React + Express`):** Maintained separately inside the AI Studio Node.js web workspace (`server.ts`, `src/`) so the `M0–M5` interactive web prototype and Policy Plane can run independently in browser preview without premature canonical rewrites.
 
 ## 4. Next Canonical Sequence (M5 – M14)

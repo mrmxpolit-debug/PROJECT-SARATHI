@@ -9,7 +9,7 @@
 
 | Milestone | Scope | Current Evidence & Limitations |
 |---|---|---|
-| `M0` | Governance baseline, `ADR-001`–`ADR-008`, `SAR-CAP-001`, strict TypeScript | Web governance docs/ADRs implemented; raw `SAR-DOC-001/002` import and canonical `.git` push remain open governance items. |
+| `M0` | Governance baseline, `ADR-001`–`ADR-008`, `SAR-CAP-001`, strict TypeScript | Web governance docs/ADRs implemented; canonical repository confirmed. Original records unavailable and R1 replacement under review. |
 | `M1` | Bearer auth, rate limiting, `AiProviderAdapter`, CSP, `TRUST_PROXY` | Implemented & verified in `server.ts` / `tests/security.test.ts` (ephemeral RAM only). |
 | `M2` | 3-mode SSE workspace, server+browser mic permissions, `SpeechSynthesis`, `⌘+1–5`, `⌘K`, lazy chunks | Active in React/Vite prototype; English UI only; browser `SpeechRecognition` is `Experimental`. |
 | `M3` | Operator simulated step workflow, Emergency Stop, `.txt/.md/.csv/.json` reader, `/api/policy/export`, `/api/policy/audit` | Simulated Operator + verified export active; OS/browser execution hard-blocked (`403`). |
@@ -19,7 +19,7 @@
 
 ## Production Development Roadmap (`M5–M14`)
 
-### `M5` — Production Architecture & Security Readiness *(Engineering verified, founder approval pending)*
+### `M5` — Production Architecture & Security Readiness *(Engineering verified, client direction approved, design review pending)*
 - **Requirements:** Complete 16 authoritative Part K documents, formalize threat model, finalize diagrams, lock `ADR-001`–`ADR-008`, resolve prototype security/state regressions (`messagesHash` export binding, `CompanionView` state preservation, LRU session eviction, server-audited simulated steps).
 - **Dependencies:** `M0–M4` verification baseline.
 - **Exit Criteria:** All 16 docs authored & consistent; prototype test suite green (`npm test`, `npm run lint`, `npm run build`, `bun audit`); founder approval on `ADR-001` & `M6` database blueprint.
@@ -27,7 +27,7 @@
 
 ### `M6` — Identity, PostgreSQL & FastAPI Backend Foundation
 - **Requirements:** Scaffold `backend/` (`Python 3.12 + FastAPI`), Alembic migrations, PostgreSQL 16 + `pgvector`, forced RLS (`SET LOCAL app.current_user_id`), user accounts, MFA, device registration/revocation, and immutable `audit_events`.
-- **Dependencies:** `M5` DB schema & threat model sign-off.
+- **Dependencies:** [Gate 0 disposition, M5 schema and threat review](../gate0/README.md) and separate founder kickoff. F10 approves the boundary only.
 - **Acceptance Criteria:** Automated cross-tenant negative RLS tests demonstrate `0%` cross-user leakage; auth revocation immediately invalidates sessions; Alembic `upgrade`/`downgrade` verified.
 - **Rollback:** Versioned Alembic down-migrations and isolated FastAPI deployment alongside preserved web prototype.
 

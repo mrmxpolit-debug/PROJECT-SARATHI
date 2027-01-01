@@ -25,6 +25,8 @@
 
 ---
 
+For M6, the [synthetic identity proposal](../architecture/DATABASE_AND_MEMORY_ARCHITECTURE.md) limits the options below to local test OIDC with MFA, device and session controls and redacted audit. Other sign-in methods and conversation storage are deferred.
+
 ## 2. Canonical FastAPI `/v1/*` API Blueprint (M6–M12 Target)
 
 1. **`/v1/auth/*`:** Passkey/OIDC/Email login, MFA step-up challenge (`POST /v1/auth/step-up`), per-device registration & remote revocation (`DELETE /v1/devices/{id}`).

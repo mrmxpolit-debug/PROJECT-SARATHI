@@ -1,6 +1,6 @@
 # PROJECT SĀRATHI — SECURITY ARCHITECTURE & THREAT MODEL (`SAR-SEC-TM-001`)
 
-**Version:** 1.0 (M5 Hardened Baseline + Canonical Production Model)  
+**Version:** 1.1 candidate (R1 review against M5 v1.0)<br>
 **Compliance Anchor:** `SEC-001` through `SEC-010` and `MANDATORY_SAFEGUARDS` #1–#10
 
 ---
@@ -44,3 +44,22 @@ Every consequential action in SĀRATHI passes through an eight-step deterministi
   - Canonical M9+ implementation propagates the abort flag into Redis and terminates active background worker leases within 1 second.
 - **Secret Rotation & Safe Errors:**
   - `AUTH_INVALID` (403) or `RATE_LIMITED` (429) surfaces sanitized guidance (`Settings > Secrets`) without dumping HTTP headers, keys, or stack traces (`SEC-009`).
+
+## 4. M6 design review · R1 candidate
+
+The [four-table identity design](../architecture/DATABASE_AND_MEMORY_ARCHITECTURE.md) is the control specification. The table below extends the product threat inventory for synthetic development. All [test IDs](../gate0/PRD.md) are future checks. No security or privacy acceptance is implied.
+
+**Trust boundaries.** The untrusted client contacts the isolated FastAPI service. Only the synthetic issuer vouches for authentication. The service verifies identity and MFA, resolves the owner and opens a tenant-scoped database transaction. The database decides access using independent policies. Workers, caches, migration roles and audit retention have distinct privileges. No AI, external connector or live user participates.
+
+| Risk and priority | Required control and failure response | Rules | Evidence | Owner |
+|---|---|---|---|---|
+| Identity or recovery misuse · Critical | Verify issuer proof and MFA. Require a verified reset event. Revoke all old sessions on recovery. Deny on missing proof. | SEC-002, 008, 009 | T01, T08 | Identity lead |
+| Device or session misuse · High | Bind owner and device, enforce server deadlines and recheck state on every request. Reject invalid relationships. | SEC-003, 004, 008 | T02, T03 | Backend lead |
+| Revocation race · Critical | Require fresh MFA, confirmed target, serialized state checks and atomic audit. Stop stale writes after revocation. | SEC-004, 005, 008 | T04, T12 | Backend lead |
+| Tenant mixing · Critical | Force RLS, use verified transaction context and same-owner references. Deny operations without valid identity, including workers. | SEC-003, 008 | T05 | Database lead |
+| Missing or mutable evidence · High | Append sanitized outcomes in the same transaction. Roll back on append failure. Keep retention authority separate. | SEC-005, 007 | T06 | Security reviewer |
+| Excess retention or disclosure · High | Enforce the database schedule, redact errors, keep secrets out of source and CI and alert on missed cleanup. | SEC-001, 006, 007, 009 | T07 | Privacy reviewer |
+| Migration or environment drift · High | Use disposable fixtures and separate credentials. Stop rollout if policies change or web checks fail. No paid or external integrations. | SEC-001, 003, 010 | T09, T10 | Technical lead |
+| Dependency outage or overload · High | Bound retries and request volume. Fail closed for unverifiable access. No fallback to a cached grant. Require protected transport. | SEC-002, 008, 009 | T11 | Service owner |
+
+**Residual risk.** A synthetic issuer cannot prove real recovery behavior. Local database tests cannot establish production backup deletion or hosted isolation. No live rollout follows from these checks. If ownership, revocation or audit integrity fails, stop the affected service, preserve redacted evidence and require reviewer clearance after correction and retest. The founder and reviewer must record the [G3 disposition](../gate0/README.md).
