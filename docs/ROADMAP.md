@@ -1,18 +1,37 @@
 # PROJECT SĀRATHI — Weekly Status Page
 
-## 1 January 2027 · Gate 0 and M5 closed
+## 1 January 2027 · M6 synthetic foundation verified
 
-**M6 is on hold pending separate founder approval.** No M6 implementation, infrastructure or paid resources have been started.
+The founder authorized M6 separately after [Gate 0 and M5 closure](gate0/README.md). [Implementation 31c005f](https://github.com/mrmxpolit-debug/PROJECT-SARATHI/commit/31c005f2a43f90d3a6895cbca3d5d9f91d4c6483) is on main. [GitHub Actions](https://github.com/mrmxpolit-debug/PROJECT-SARATHI/actions/runs/53120730926) passed all 30 tests and the HTTPS demonstration.
+
+### Scope and results
+
+The [FastAPI lab](../backend/README.md) runs alongside the existing web runtime. Each run creates a fresh PostgreSQL 16 database with four tables, forced row-level security and separate application, lookup, migration and retention roles. The lab removes its fixtures and database on normal shutdown. The web prototype continues to use its existing session store.
+
+| [R1 cases](gate0/PRD.md) | Observed result |
+|---|---|
+| T01–T04 | Verified synthetic MFA assertions, device ownership, idle and absolute session deadlines, logout and revocation of both sessions on the selected device. The unrelated device stayed active. |
+| T05–T08 | No unauthorized rows read or modified in the tested cases. Verified pooled connection reuse, audit rollback and immutability for the application role, redaction, cleanup and recovery invalidation. |
+| T09–T10 | Alembic upgrade, downgrade and second upgrade reproduced constraints, policies and migration state. The existing web server started independently with its AI provider disabled. |
+| T11–T12 | Verified TLS, limits, safe dependency failures and rejection of a stale write after device revocation. |
+| Web regression | All 18 existing tests passed. Strict TypeScript and production build passed. Bun audit reported zero advisories across 339 packages. |
+| HTTPS demonstration | Two synthetic devices registered. One was revoked, the other retained access, and exactly one revocation event appeared in the audit history. |
+
+**Reproduction.** See [setup and rollback](../backend/README.md), [12 integration tests](../backend/test_m6.py) and the [CI workflow](../.github/workflows/ci.yml). The local clean run used Python 3.12.16, PostgreSQL 16.16, Node 24.24.0 and Bun 1.5.0. Chromium checks covered the gate and roadmap views, memory categories and paused note omission.
+
+**Limits.** MFA and recovery use a synthetic issuer. The single-process rate limit and nonce store are local. No production identity, persistent deployment, external provider calls or paid resources were used for M6. The test does not attest host disk encryption, production backup deletion or hosted tenant isolation. The dependency advisory result covers the Bun lockfile. Python package consistency was checked with pip.
+
+**Governance.** The [historic gap](gate0/RECONCILIATION.md) remains accepted only for R1. A–F have no newly verified workstream sign-offs. Workstream G production targets remain unmeasured. M7 and production deployment remain outside this authorization.
+
+### Earlier milestone decisions
 
 | Decision | Evidence and scope |
 |---|---|
 | Gate 0 | The founder and technical reviewer approved [G1–G4 and SAR-G0-R1](gate0/README.md). The scoped charter and PRD now govern the first slice. |
 | Historical gap | [P0-01](gate0/RECONCILIATION.md) was explicitly accepted. The old PRDs and Phase 0 checklist remain unrecovered. Reconcile them if found. |
 | M5 | Client direction, database blueprint, threat model, privacy review and rollback plan accepted. Revision [0b1b017](https://github.com/mrmxpolit-debug/PROJECT-SARATHI/commit/0b1b017541563751893ccaf0e8e3dff3ccf5a30f) merged into main. [CI run 4](https://github.com/mrmxpolit-debug/PROJECT-SARATHI/actions/runs/53119608065) passed tests, type checking, production build and dependency audit. |
-| M6 | [T01–T12](gate0/PRD.md) are planned acceptance cases. No backend tests or production readiness are claimed. |
-| Workstreams | A–F have no newly verified closure records. [G targets](MASTER_VISION.md) remain unmeasured. |
 
-**Next decision:** Only the founder can authorize M6 kickoff. The [master roadmap](roadmap/UPGRADE_ROADMAP.md) retains separate later milestones.
+See the [master roadmap](roadmap/UPGRADE_ROADMAP.md) for later milestones.
 
 ### Earlier audit · before the ten founder decisions
 

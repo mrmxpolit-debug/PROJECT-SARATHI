@@ -25,7 +25,7 @@
 
 ---
 
-For M6, the [synthetic identity proposal](../architecture/DATABASE_AND_MEMORY_ARCHITECTURE.md) limits the options below to local test OIDC with MFA, device and session controls and redacted audit. Other sign-in methods and conversation storage are deferred.
+For M6, the [implemented synthetic API](../../backend/README.md) limits the options below to local test OIDC with MFA, device and session controls and redacted audit. Other sign-in methods and conversation storage are deferred.
 
 ## 2. Canonical FastAPI `/v1/*` API Blueprint (M6–M12 Target)
 
@@ -45,4 +45,4 @@ For M6, the [synthetic identity proposal](../architecture/DATABASE_AND_MEMORY_AR
   1. Payload text tampering during `/api/policy/export` closed via `messagesHash` inside `parameterDigest`.
   2. Session eviction corrected from FIFO insertion order to LRU touch on `extractSession()`.
   3. Simulated Operator controls (`Approve Step`, `Skip`, `Emergency Stop`) promoted from client-only React state into sanitized server audit events (`POST /api/policy/operator-sim`).
-- **Deferred to Canonical M6–M11:** Multi-user JWT/OIDC/MFA, Redis distributed rate-limiting, PostgreSQL + `pgvector` + RLS persistence, async ingestion/execution workers, and real OAuth/desktop bridges.
+- **Beyond the M6 synthetic lab:** Production identity federation and MFA, Redis distributed rate-limiting, PostgreSQL + `pgvector` + RLS persistence, async ingestion/execution workers, and real OAuth/desktop bridges.

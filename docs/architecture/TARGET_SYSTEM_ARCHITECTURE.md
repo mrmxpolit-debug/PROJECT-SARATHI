@@ -1,7 +1,7 @@
 # PROJECT SĀRATHI — TARGET SYSTEM ARCHITECTURE (`SAR-ARCH-TARGET-001`)
 
 **Version:** 1.0 (M5 Production Architecture Design)  
-**Status:** Canonical Architecture Design (Pending M6+ Scaffolding Sign-Off)  
+**Status:** M6 synthetic foundation implemented. Later stages remain planned.<br>
 **Tagline:** *Your Intelligence. Your World. Your Companion.*  
 **Preserved Prototype:** React 19 + Vite 8 + Express 5 (`server.ts`, `src/**`) remains intact as a separate verifiable web prototype.
 
@@ -138,7 +138,7 @@ sequenceDiagram
 ## 5. Modular Monolith Package Layout (Target Canonical Layout — Not Yet Scaffolded)
 
 ```text
-sarathi-canonical/                 # Deferred until M6/M7 founder sign-off
+sarathi-canonical/                 # Long-term layout. See backend/ for M6.
 ├── backend/
 │   ├── app/
 │   │   ├── api/v1/                # Auth, chat, voice, memory, operator, research, connectors, audit
@@ -157,4 +157,4 @@ sarathi-canonical/                 # Deferred until M6/M7 founder sign-off
     └── flutter_app/               # Single Dart/Riverpod codebase targeting Windows/macOS/Linux/Android/iOS/Web
 ```
 
-**Governance Constraint:** The repository currently preserves the existing `React + Vite + Express` prototype (`server.ts`, `src/**`) at repository root until M6/M7 scaffolding begins under founder sign-off.
+**Governance constraint.** The [M6 synthetic lab](../../backend/README.md) is isolated from the existing React/Vite/Express prototype. No production migration or M7 work is authorized.

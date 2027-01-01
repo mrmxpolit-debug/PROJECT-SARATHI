@@ -12,7 +12,7 @@ Inputs are synthetic identity assertions, device identifiers, confirmation and a
 
 ## M6 requirements · All mandatory for M6 exit
 
-Each row links a [charter objective](CHARTER.md) and capability to a future acceptance case. Tests are planned. The current web suite does not establish these results.
+Each row links a [charter objective](CHARTER.md) and capability to a future acceptance case. The [M6 evidence record](../ROADMAP.md) covers these synthetic cases separately from the web suite.
 
 | ID | Charter / capability | Required behavior | Acceptance evidence |
 |---|---|---|---|

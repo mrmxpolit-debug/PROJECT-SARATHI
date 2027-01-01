@@ -1,5 +1,7 @@
 # PROJECT SĀRATHI — PRODUCTION READINESS & EVIDENCE REPORT (`SAR-READY-M5-001`)
 
+> Historical M5 assessment. For subsequent synthetic backend results, see the [Weekly Status Page](../ROADMAP.md). Production readiness remains unverified.
+
 **Assessment Date:** M5 Production Architecture & Hardening Checkpoint  
 **Auditor Principle:** Strict zero-hype grading grounded strictly in verified repository artifacts and executed checks. Categories belonging to unbuilt canonical M6–M14 milestones are graded honestly at `0–2/10`.
 
