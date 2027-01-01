@@ -33,7 +33,7 @@ If originals appear, preserve their source, date, approval and revision. Map eve
 | START-004 | G1 adopted PRD R1. |
 | START-005 | G2 explicitly accepted P0-01 with the limits above. |
 | START-006 | F01–F10 and G1–G4 recorded in the [founder decision record](README.md). |
-| START-007 | G4 approved the first journey, tests and rollback. M6 remains unauthorized. |
+| START-007 | G4 approved the first journey, tests and rollback. The founder subsequently authorized synthetic M6 separately. |
 
 ## Review findings and boundaries
 

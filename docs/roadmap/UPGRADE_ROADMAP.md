@@ -25,9 +25,9 @@
 - **Exit Criteria:** All 16 docs authored & consistent; prototype test suite green (`npm test`, `npm run lint`, `npm run build`, `bun audit`); founder approval on `ADR-001` & `M6` database blueprint.
 - **Rollback:** Prototype code fixes are isolated and reversible without affecting future `backend/` or `apps/flutter-app/` scaffolding.
 
-### `M6` — Identity, PostgreSQL & FastAPI Backend Foundation *(On hold pending separate founder authorization)*
+### `M6` — Identity, PostgreSQL & FastAPI Backend Foundation *(Synthetic scope authorized 1 January 2027)*
 - **Requirements:** Scaffold `backend/` (`Python 3.12 + FastAPI`), Alembic migrations, PostgreSQL 16 + `pgvector`, forced RLS (`SET LOCAL app.current_user_id`), user accounts, MFA, device registration/revocation, and immutable `audit_events`.
-- **Dependencies:** [Gate 0 disposition, M5 schema and threat review](../gate0/README.md) and separate founder kickoff. F10 approves the boundary only.
+- **Dependencies:** [Gate 0 disposition, M5 schema and threat review](../gate0/README.md) and separate founder kickoff. Kickoff recorded separately after F10. See the [lab](../../backend/README.md).
 - **Acceptance Criteria:** Automated cross-tenant negative RLS tests demonstrate `0%` cross-user leakage; auth revocation immediately invalidates sessions; Alembic `upgrade`/`downgrade` verified.
 - **Rollback:** Versioned Alembic down-migrations and isolated FastAPI deployment alongside preserved web prototype.
 

@@ -27,3 +27,9 @@ secrets/
 # Dependencies and build outputs
 node_modules/
 dist/
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc

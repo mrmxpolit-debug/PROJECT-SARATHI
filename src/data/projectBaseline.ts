@@ -52,7 +52,7 @@ export const GATE_ZERO_ITEMS: GateRequirement[] = [
     id: 'START-007',
     requirement: 'Define a first implementation milestone',
     evidenceNeeded: 'Small, testable first-slice scope with acceptance criteria',
-    recordedStatus: 'G4 approved scope only. M6 on hold.',
+    recordedStatus: 'G4 approved scope. Founder authorized synthetic M6 separately.',
   },
 ];
 
@@ -69,7 +69,7 @@ export const FOUNDER_DECISIONS: FounderDecisionRecord[] = [
     id: 'ADR-002',
     topic: 'Canonical Backend & Relational Store',
     options: 'Python + FastAPI + PostgreSQL (pgvector + Row-Level Security + Alembic)',
-    recordedDisposition: 'Design approved under G3. M6 provisioning awaits separate authorization.',
+    recordedDisposition: 'Design approved under G3. M6 is isolated to synthetic fixtures.',
     owner: 'Backend Lead',
     status: 'Approved',
   },
@@ -107,7 +107,7 @@ export const MILESTONES: MilestoneItem[] = [
     tasks: [
       'Adopt the scoped charter, PRD and traceability matrix.',
       'Record the historical evidence gap and residual risks.',
-      'Keep M6 on hold until separately authorized.',
+      'Record separate M6 authorization for synthetic development.',
     ],
     exitEvidence: 'G1–G4 approved for R1. Original PRD comparison remains unavailable.',
     status: 'Closed',
@@ -138,11 +138,21 @@ export const MILESTONES: MilestoneItem[] = [
     status: 'Closed',
   },
   {
-    id: 'M6–M8',
-    title: 'Backend, AI Gateway & Persistent Memory (Planned)',
-    summary: 'M6 awaits separate founder approval. Tenant isolation, routing and durable memory remain planned.',
+    id: 'M6',
+    title: 'Identity and data isolation',
+    summary: 'Synthetic FastAPI and PostgreSQL 16 foundation. The web prototype runs separately.',
     tasks: [
-      'M6: FastAPI, PostgreSQL, Alembic, forced RLS, Redis, identity, MFA and device revocation.',
+      'Verify synthetic MFA, session expiry, device revocation and recovery.',
+      'Test forced row-level security, audit integrity and reversible migrations.',
+    ],
+    exitEvidence: 'T01–T12 and the HTTPS journey cover the synthetic scope only.',
+    status: 'Active Slice',
+  },
+  {
+    id: 'M7–M8',
+    title: 'AI Gateway & Persistent Memory (Planned)',
+    summary: 'Provider routing and persistent memory remain planned.',
+    tasks: [
       'M7: AI gateway, model routing, streaming, validation and cost controls.',
       'M8: Companion history, memory provenance, pgvector and deletion propagation.',
     ],
@@ -233,12 +243,12 @@ export const ARCHITECTURE_DECISIONS: Array<{ area: string; currentRecord: string
   {
     area: 'Backend & API',
     currentRecord: 'Canonical Target (ADR-002): Python + FastAPI modular monolith (REST /v1 + SSE + WebSockets)',
-    openQuestions: 'M6 remains on hold pending separate founder approval.',
+    openQuestions: 'Preserve the separate web runtime and synthetic backend boundary.',
   },
   {
     area: 'Database & Cache',
     currentRecord: 'Canonical Target: PostgreSQL 16 + pgvector + Forced RLS + Alembic; Redis + S3 + durable worker queue',
-    openQuestions: 'Provision M6 schema, tenant-isolation negative tests, and deletion propagation',
+    openQuestions: 'Production retention and external integrations remain deferred.',
   },
   {
     area: 'Cloud AI Provider',
@@ -645,7 +655,7 @@ export const SARATHI_CAPABILITIES: CapabilityEntry[] = [
     acceptanceCriteria: 'User can switch views with ⌘+1–⌘+5, search CAP-01–CAP-16 in ⌘K, collapse navigation, and inspect live server audit events.',
     implementationStatus: 'Verified',
     evidence: 'src/App.tsx, CommandPalette.tsx, GovernanceView.tsx, server.ts /api/policy/audit + tests/security.test.ts',
-    notes: 'Ephemeral RAM audit store resets on server restart until PostgreSQL audit storage in M6.',
+    notes: 'The web prototype uses RAM. M6 audit rows are isolated in the synthetic database.',
   },
   {
     id: 'CAP-13',

@@ -45,7 +45,7 @@ export function GateAuditView({
           <p className="text-sm text-slate-600 dark:text-[#9AAEC5] mt-2 max-w-2xl leading-relaxed">
             Gate 0 and M5 closed on 1 January 2027 under SAR-G0-R1. The founder accepted
             the missing historical records for this scope. Local review marks do not change
-            the approval record. M6 awaits separate authorization.
+            the approval record. M6 is authorized for synthetic development only.
           </p>
         </div>
 

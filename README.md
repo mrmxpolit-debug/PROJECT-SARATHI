@@ -2,7 +2,7 @@
 
 **A web prototype for an AI assistant that lets you inspect its memory, review proposed actions and withdraw permissions.** Switch between conversation, planning and research without leaving the workspace.
 
-[Try the prototype](#try-the-prototype) · [Explore the controls](#explore-the-controls) · [Engineering notes](#engineering-notes) · [Roadmap](docs/roadmap/UPGRADE_ROADMAP.md) · [Mr.M’s portfolio ↗](https://mrmxpolit-debug.github.io/)
+[M6 synthetic backend](backend/README.md) · [Try the prototype](#try-the-prototype) · [Explore the controls](#explore-the-controls) · [Engineering notes](#engineering-notes) · [Roadmap](docs/roadmap/UPGRADE_ROADMAP.md) · [Mr.M’s portfolio ↗](https://mrmxpolit-debug.github.io/)
 
 ![SĀRATHI workspace with the three modes, response styles and conversation controls](docs/images/companion.png)
 

@@ -4,7 +4,7 @@
 
 The founder, acting as technical reviewer, explicitly approved G1–G4 and SAR-G0-R1 in the project conversation on 1 January 2027. The approval covers the documented gaps and residual risks in revision [0b1b017](https://github.com/mrmxpolit-debug/PROJECT-SARATHI/commit/0b1b017541563751893ccaf0e8e3dff3ccf5a30f). That exact revision merged into main and passed [CI run 4](https://github.com/mrmxpolit-debug/PROJECT-SARATHI/actions/runs/53119608065).
 
-**M6 remains on hold.** Separate founder authorization is required before any backend scaffolding, provisioning or implementation. No production release or paid service is authorized.
+**Separate kickoff recorded on 1 January 2027.** The founder authorized M6 under SAR-G0-R1 after G1–G4. Scope is limited to the [isolated synthetic backend](../../backend/README.md). No production deployment, real accounts, paid services or M7 work is authorized.
 
 ## Final decisions
 
@@ -13,7 +13,7 @@ The founder, acting as technical reviewer, explicitly approved G1–G4 and SAR-G
 - [x] **G3** Approve the [database design](../architecture/DATABASE_AND_MEMORY_ARCHITECTURE.md) and [threat model](../security/SECURITY_AND_THREAT_MODEL.md) after the technical and privacy review. The founder accepts the documented limits of synthetic identity, local isolation and deletion evidence. Production recovery and hosted data handling remain unverified.
 - [x] **G4** Accept T01–T12, the isolated rollback plan and owner-only merge policy. Record Gate 0 and M5 closure. Repository permissions and branch rules were unchanged.
 
-The [ADR register](../adr/ARCHITECTURAL_DECISION_REGISTER.md) records the design choices. [M5 exit](../roadmap/UPGRADE_ROADMAP.md) rests on the approved client direction, reviewed designs, prototype hardening and green web CI. T01–T12 are future M6 acceptance cases.
+The [ADR register](../adr/ARCHITECTURAL_DECISION_REGISTER.md) records the design choices. [M5 exit](../roadmap/UPGRADE_ROADMAP.md) rests on the approved client direction, reviewed designs, prototype hardening and green web CI. See [M6 test evidence](../ROADMAP.md) for T01–T12.
 
 ## Decisions already made
 
