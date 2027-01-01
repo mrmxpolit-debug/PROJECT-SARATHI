@@ -1,3 +1,4 @@
+import { chatMemory } from './utils/chatMemory';
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import {
   ClipboardCheck,
@@ -387,8 +388,7 @@ export function App() {
         messages: conversation.map((m) => ({ role: m.role, text: m.text })),
         mode: targetMode,
         persona,
-        memoryPaused,
-        memoryNotes: memoryNotes.map((n) => ({ label: n.label, pinned: n.pinned })),
+        ...chatMemory(memoryNotes, memoryPaused),
         untrustedSourceLabel:
           targetMode === 'research' && researchSource?.text.trim()
             ? researchSource.label.trim() || 'Untrusted Excerpt'

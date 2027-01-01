@@ -23,17 +23,17 @@ The existing 5 prototype views (`Companion Workspace`, `Capability Coverage`, `G
 
 | # | Destination | Primary Purpose | Target Milestone |
 |---|---|---|---|
-| 1 | **Home / Briefing** | Morning/evening summary cards, pending confirmations, quick resume across modes | M9 |
-| 2 | **Companion** | Conversational dialogue, persona presets, Hindi/English voice toggle, emotional boundary controls | Prototype Active → M7 |
-| 3 | **Operator** | Multi-step planner DAG, step approvals, live execution stream, human takeover, Emergency Stop | Prototype Sim → M9 |
-| 4 | **Research** | Collections, uploaded docs, side-by-side citations, contradictions, uncertainty ledger | Prototype Excerpt → M8 |
-| 5 | **Memory** | Searchable long-term memory timeline, sensitivity tags, provenance links, pin/pause/delete | Prototype Session → M6 |
-| 6 | **Agents** | Inspection of the 10 specialist capabilities, role boundaries, budgets, and per-run traces | M9 |
-| 7 | **Productivity** | Drafted reminders, briefings, task checklists, and calendar/mail drafts awaiting confirmation | M10 |
-| 8 | **Developer** | Authorized repo context viewer, diff summaries, architecture/test helpers | M10 |
-| 9 | **Integrations** | OAuth connectors, local desktop bridge pairing status, per-connector scope revocations | M11 |
+| 1 | **Home / Briefing** | Morning/evening summary cards, pending confirmations, quick resume across modes | M13 |
+| 2 | **Companion** | Conversational dialogue, persona presets, Hindi/English voice toggle, emotional boundary controls | Prototype Active → M8 |
+| 3 | **Operator** | Multi-step planner DAG, step approvals, live execution stream, human takeover, Emergency Stop | Prototype Sim → M10 |
+| 4 | **Research** | Collections, uploaded docs, side-by-side citations, contradictions, uncertainty ledger | Prototype Excerpt → M9 |
+| 5 | **Memory** | Searchable long-term memory timeline, sensitivity tags, provenance links, pin/pause/delete | Prototype Session → M8 |
+| 6 | **Agents** | Inspection of the 10 specialist capabilities, role boundaries, budgets, and per-run traces | M11 |
+| 7 | **Productivity** | Drafted reminders, briefings, task checklists, and calendar/mail drafts awaiting confirmation | M13 |
+| 8 | **Developer** | Authorized repo context viewer, diff summaries, architecture/test helpers | M13 |
+| 9 | **Integrations** | OAuth connectors, M12 local desktop bridge pairing status, per-connector scope revocations | M13 |
 | 10 | **Activity / Audit** | Filterable append-only server verification & audit trail across devices | Prototype Feed → M6 |
-| 11 | **Security & Policy** | Active standing grants, biometric step-up rules, emergency kill switch, data export/purge | Prototype Governance → M7 |
+| 11 | **Security & Policy** | Active standing grants, biometric step-up rules, emergency kill switch, data export/purge | Prototype Governance → M10 |
 | 12 | **Settings** | Language (`en`/`hi`), accessibility, quota/budget caps, device list, account export/deletion | M6 |
 
 ---

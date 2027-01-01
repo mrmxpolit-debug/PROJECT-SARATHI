@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import type { AddressInfo } from 'node:net';
 import { after, before, beforeEach, test } from 'node:test';
+import { chatMemory } from '../src/utils/chatMemory.js';
 import { createApp } from '../server.js';
 
 function computeTestMessagesHash(
@@ -489,6 +490,40 @@ test('revoking session-export on server blocks proposal even if client requests 
   });
   assert.equal(proposeRes.status, 403);
 });
+
+test('chat memory excludes private metadata and sends no notes when paused', () => {
+  const note = { id: 'local', source: 'private', updatedAt: 'today',
+    label: 'Use short answers', category: 'Preference' as const, pinned: false };
+  assert.deepEqual(chatMemory([note], false), {
+    memoryPaused: false,
+    memoryNotes: [{ label: note.label, category: 'Preference', pinned: false }],
+  });
+  assert.deepEqual(chatMemory([note], true), { memoryPaused: true, memoryNotes: [] });
+});
+
+for (const route of ['/api/chat', '/api/chat/stream']) {
+  test(route + ' preserves categories and pin state, including legacy Context fallback', async () => {
+    const token = await createTestSession();
+    const categories = ['Preference', 'Project', 'Routine', 'Context'] as const;
+    const payload = chatMemory(categories.map((category, i) => ({
+      id: String(i), category, label: 'Note ' + i, pinned: i === 1, source: 'local', updatedAt: '',
+    })), false);
+    const res = await fetch(baseUrl + route, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body: JSON.stringify({
+        mode: 'companion', messages: [{ role: 'user', text: 'Hello' }],
+        ...payload, memoryNotes: [...payload.memoryNotes, { label: 'Legacy' }],
+      }),
+    });
+    assert.equal(res.status, 200);
+    await res.text();
+    categories.forEach((category, i) => {
+      assert.ok(lastCapturedSystemInstruction.includes(`[${category}]${i === 1 ? ' [Pinned]' : ''} Note ${i}`));
+    });
+    assert.ok(lastCapturedSystemInstruction.includes('[Context] Legacy'));
+  });
+}
 
 test('research mode isolates untrusted source data and pauses memory when requested', async () => {
   const token = await createTestSession();

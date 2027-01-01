@@ -9,14 +9,14 @@
 
 | Component | Decision | Notes |
 |---|---|---|
-| Frontend | Approved: Flutter + Dart | Single cross-platform codebase targeting Windows, Android, iOS, macOS, and Linux, subject to platform-specific build and testing evidence |
+| Frontend | Flutter + Dart (ADR-001 ratification pending) | Single cross-platform codebase targeting Windows, Android, iOS, macOS, and Linux, subject to platform-specific build and testing evidence |
 | State management | Riverpod | Declarative, testable state layer for Flutter clients |
 | Backend | Approved: Python + FastAPI | Provider-independent REST + SSE boundary enforcing auth, permissions, and server-side AI secrets |
 | Database | Approved: PostgreSQL | Relational persistence once schema, encryption, and retention rules are approved |
 | API protocol | REST + SSE | Standard request/response and streaming assistant responses |
 | AI provider | Gemini (first free-tier candidate, not final approval) | Cloud-AI-only direction; evaluate additional providers later without billing commitment |
 | Hosting | Deferred | Pending infrastructure and privacy sign-off |
-| Cache | Not needed initially | Avoid premature complexity in M1/M2 |
+| Cache and coordination | In-process prototype state. Redis planned for M6 | Rate limiting, session revocation and Emergency Stop coordination |
 
 ## 2. Cloud AI Provider Comparison & Free-Tier Privacy Warning
 
@@ -35,5 +35,5 @@
 ## 4. Next Canonical Sequence (M5 – M14)
 
 1. **M5 (Active Prototype + Architecture Blueprint):** Complete all 16 `Part K` architecture/security specs and harden the web prototype (`messagesHash` export tamper check, LRU sessions, persistent mode/workflow state, server-audited simulated Operator events).
-2. **M6–M8 (Canonical Backend, Auth/RLS & RAG):** Provision `Python + FastAPI`, `PostgreSQL + pgvector + Forced RLS`, Passkey/MFA + step-up checks, S3 ingestion, and background document indexing.
-3. **M9–M14 (Multi-Agent Execution & 5-OS Releases):** Enable 10 specialist agents, sandboxed OAuth/browser/local connectors, Flutter OS builds, and DR verification. See `docs/roadmap/UPGRADE_ROADMAP.md`.
+2. **M6–M8 (Backend, AI Gateway & Memory):** Provision `Python + FastAPI`, `PostgreSQL + pgvector + Forced RLS`, Passkey/MFA + step-up checks, AI routing and persistent memory.
+3. **M9–M14 (Multi-Agent Execution & 5-OS Releases):** Build research ingestion and indexing, then enable 10 specialist agents, sandboxed OAuth/browser/local connectors, Flutter OS builds, and DR verification. See `docs/roadmap/UPGRADE_ROADMAP.md`.

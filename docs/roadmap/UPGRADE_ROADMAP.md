@@ -19,7 +19,7 @@
 
 ## Production Development Roadmap (`M5–M14`)
 
-### `M5` — Production Architecture & Security Readiness *(Active Milestone)*
+### `M5` — Production Architecture & Security Readiness *(Engineering verified, founder approval pending)*
 - **Requirements:** Complete 16 authoritative Part K documents, formalize threat model, finalize diagrams, lock `ADR-001`–`ADR-008`, resolve prototype security/state regressions (`messagesHash` export binding, `CompanionView` state preservation, LRU session eviction, server-audited simulated steps).
 - **Dependencies:** `M0–M4` verification baseline.
 - **Exit Criteria:** All 16 docs authored & consistent; prototype test suite green (`npm test`, `npm run lint`, `npm run build`, `bun audit`); founder approval on `ADR-001` & `M6` database blueprint.

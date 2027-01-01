@@ -730,7 +730,7 @@ export function createApp(options?: {
       );
       res.status(403).json({
         error:
-          'External workspace and device actions remain blocked at the server policy layer until M3 threat modeling.',
+          'External workspace and device actions remain blocked at the server policy layer in this prototype. M10 requires separate threat-model approval.',
         code: 'POLICY_DENIED',
       });
       return;

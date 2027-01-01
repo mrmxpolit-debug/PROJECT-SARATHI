@@ -1,14 +1,37 @@
-# PROJECT SĀRATHI — Roadmap
+# PROJECT SĀRATHI — Weekly Status Page
 
-This roadmap records the project scope and the next milestones supported by the current project audit. It intentionally does not invent names or deliverables for individual phases where the source material only confirms a Phase 0–16 planning scope.
+## 1 January 2027 · M5 engineering verified, founder sign-off pending
 
-## Current position
+The web prototype passed the checks below using synthetic data. Production readiness and permission to scaffold M6–M14 remain open. The [master roadmap](roadmap/UPGRADE_ROADMAP.md) defines the milestone sequence and exit criteria.
 
-**Current maturity:** Product definition / requirements planning  
-**Phase 0:** Previously reported blocked  
-**Implementation:** Not started in the last verified project-status update
+### Changes since the previous audit
 
-## Immediate sequence
+| Area | Change and evidence |
+|---|---|
+| Dependencies | Updated the single transitive [ws lock entry](../bun.lock) under @google/genai from 8.23.1 to 8.23.4. Four high advisories cleared (GHSA-rx28-c24h-x234, GHSA-w7p6-25gg-jppr, GHSA-8862-65x6-997w, GHSA-25qv-j4h4-x525). |
+| Memory | [Chat requests](../src/App.tsx) preserve label, category and pin state. [Paused requests](../src/utils/chatMemory.ts) send no notes. Older clients retain the Context default. |
+| Documentation | Addressed the [five findings in §3.2](../reports/M5_FINAL_VERIFICATION_REPORT.md). The [schema](architecture/DATABASE_AND_MEMORY_ARCHITECTURE.md) lists 19 tables. The [readiness report](audit/PRODUCTION_READINESS_REPORT.md), [UI plan](audit/UI_UX_REVIEW.md) and [app milestones](../src/data/projectBaseline.ts) follow M6–M14. The [prototype uses Vite 8](architecture/TARGET_SYSTEM_ARCHITECTURE.md). The [blueprint](blueprint/MASTER_PRODUCT_BLUEPRINT.md) distinguishes 15 modules from 16 capability categories. [Redis coordination](ARCHITECTURE.md) starts at M6. |
+
+### Reproduced checks
+
+Tested against main baseline `908c3b0` plus these changes on Linux with Node 24.24.0 and Bun 1.5.0.
+
+- `bun install --frozen-lockfile` succeeded. `bun audit` reported zero advisories across 339 packages checked.
+- `npm test` passed all [18 tests](../tests/security.test.ts), including the original 15 and three new regressions. None failed or skipped. Node loads tsx directly to avoid the CLI pipe permission error.
+- `npm run lint` passed strict TypeScript checks. `npm run build` succeeded with Vite 8.4.1.
+- The production server returned a healthy response. Chromium captured a Project note in a streaming request and an empty list after pause. Chat responses were mocked. Live model generation remains unverified.
+
+### Decisions and blockers
+
+- **M5 exit** requires founder approval of [ADR-001](adr/ARCHITECTURAL_DECISION_REGISTER.md) and the M6 database blueprint. Record threat-model sign-off before starting M6.
+- **Gate 0** still needs the controlling charter, reconciled and approved PRD, traceability and Phase 0 closure evidence under [START-001–005](INITIAL_START_REQUIREMENTS.md).
+- **Workstreams A–G** have no newly verified sign-offs. A–F lack updated completion records here. [G targets](MASTER_VISION.md) remain proposed pending measurements. Native clients and production services remain unbuilt.
+
+---
+
+## Historical planning baseline
+
+The original planning sequence below predates the prototype. Use the master roadmap above for current milestone numbers.
 
 ### M0 — Baseline closure
 

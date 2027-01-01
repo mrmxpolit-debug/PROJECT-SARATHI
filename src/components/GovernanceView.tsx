@@ -72,7 +72,7 @@ export function GovernanceView({
                           : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer'
                     }`}
                   >
-                    {isLockedOff ? 'Blocked (M3)' : perm.granted ? 'Granted' : 'Revoked'}
+                    {isLockedOff ? 'Blocked in prototype' : perm.granted ? 'Granted' : 'Revoked'}
                   </button>
                 </div>
               );
@@ -92,8 +92,7 @@ export function GovernanceView({
             <p className="text-xs text-slate-600 dark:text-[#9AAEC5] leading-relaxed">
               Messages and memory notes stay in ephemeral browser/server-RAM session state and reset
               on reload or server restart. Policy proposals use server-verified SHA-256 parameter
-              digests, while Operator plan previews remain simulated until M3 execution connectors
-              and PostgreSQL persistence are approved.
+              digests, while Operator plan previews remain simulated in this prototype. The M10 connector requires separate approval.
             </p>
             <p className="text-xs text-amber-800 dark:text-amber-200 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 rounded-md p-3 leading-relaxed">
               Free-tier Gemini notice: Google&apos;s free Gemini tier states that submitted content
@@ -116,7 +115,7 @@ export function GovernanceView({
               <div className="flex justify-between">
                 <span className="text-slate-500 dark:text-[#9AAEC5]">Multi-user auth / RLS</span>
                 <span className="font-medium text-amber-700 dark:text-amber-300">
-                  Planned (M3 PostgreSQL)
+                  Planned (M6 PostgreSQL)
                 </span>
               </div>
               <div className="flex justify-between">

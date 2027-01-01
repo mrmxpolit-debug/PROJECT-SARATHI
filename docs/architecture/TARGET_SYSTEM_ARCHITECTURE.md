@@ -3,7 +3,7 @@
 **Version:** 1.0 (M5 Production Architecture Design)  
 **Status:** Canonical Architecture Design (Pending M6+ Scaffolding Sign-Off)  
 **Tagline:** *Your Intelligence. Your World. Your Companion.*  
-**Preserved Prototype:** React 19 + Vite 6 + Express 5 (`server.ts`, `src/**`) remains intact as a separate verifiable web prototype.
+**Preserved Prototype:** React 19 + Vite 8 + Express 5 (`server.ts`, `src/**`) remains intact as a separate verifiable web prototype.
 
 ---
 
@@ -12,7 +12,7 @@
 PROJECT SĀRATHI strictly isolates **existing working web prototype code** from the **canonical multi-platform production architecture**:
 
 1. **AI Studio Web Prototype (Active & Preserved):**
-   - `React 19 + Vite 6 + Express 5 + TypeScript` running on port `3000`.
+   - `React 19 + Vite 8 + Express 5 + TypeScript` running on port `3000`.
    - Ephemeral in-memory session store, `AiProviderAdapter` (`google-gemini-free-tier`), two-step SHA-256 Policy Plane, Web Speech API + `AnalyserNode`, and three integrated modes (`Companion`, `Operator` Planner-Only, `Research`).
 2. **Canonical Production Ecosystem (M6–M14 Target):**
    - **Shared Client Application:** **Flutter + Dart (Riverpod)** across Windows, macOS, Linux, Android, iOS, and Web (`ADR-001` canonical target pending founder sign-off).

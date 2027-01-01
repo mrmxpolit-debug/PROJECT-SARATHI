@@ -36,7 +36,7 @@ erDiagram
 
 ---
 
-## 2. Core Canonical Table Specifications (18 Core Tables)
+## 2. Core Canonical Table Specifications (19 Core Tables)
 
 | Table | Purpose & Key Columns | Isolation & Retention Rule |
 |---|---|---|

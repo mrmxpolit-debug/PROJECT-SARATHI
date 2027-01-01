@@ -30,6 +30,8 @@ PROJECT SĀRATHI is an original, cloud-AI-powered, cross-platform personal intel
 
 ## 3. Complete 15-Module Canonical Product Scope
 
+These 15 product modules group features by purpose. The [16 capability categories](../SARATHI_CAPABILITY_COVERAGE_MATRIX.md) track PRD coverage separately, including accessibility and reliability (CAP-16) across modules. Reconcile the final mapping when SAR-DOC-002 is imported.
+
 1. **SĀRATHI Home & Command Center:** Primary input, voice activation, mode switchers, active tasks, reminders, system/model health, and permission posture without visual clutter.
 2. **Companion Intelligence:** Text/voice multi-turn chat, SSE streaming, Hindi & English communication, personas, temporary/ephemeral chats, summarization, branching, regeneration, and search.
 3. **Operator & Computer Use:** Stepwise decomposition, risk level, dependencies, human takeover checkpoints, explicit origin allowlists, distinction of `Planned` vs `Simulated` vs `Real Verified Execution`, and Emergency Stop.
