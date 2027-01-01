@@ -5,6 +5,8 @@
 
 ---
 
+**M7 implementation.** The [FastAPI gateway](../../backend/gateway.py) implements synthetic routing, validated structured output, SSE delivery, proposal-only contracts, redacted local spans and monthly PostgreSQL quotas. The interface below describes the broader target. Live models, embedding generation and specialist agents remain outside M7.
+
 ## 1. Provider-Independent AI Gateway (`AiProviderAdapter`)
 
 All cloud inference in both the preserved prototype (`server.ts:62-68, 300-323`) and canonical FastAPI backend passes exclusively through server-side provider adapters:

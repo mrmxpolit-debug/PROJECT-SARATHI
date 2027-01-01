@@ -31,9 +31,9 @@
 - **Acceptance Criteria:** Automated cross-tenant negative RLS tests demonstrate `0%` cross-user leakage; auth revocation immediately invalidates sessions; Alembic `upgrade`/`downgrade` verified.
 - **Rollback:** Versioned Alembic down-migrations and isolated FastAPI deployment alongside preserved web prototype.
 
-### `M7` — AI Orchestration Foundation
+### `M7` — AI Orchestration Foundation · [Synthetic checks passed 1 January 2027](../ROADMAP.md)
 - **Requirements:** Python `AiProviderAdapter` registry, multi-model router, capability flags, streaming SSE, tool registry contracts, schema validation, token/cost budget ledger, and redacted OpenTelemetry spans.
-- **Dependencies:** `M6` backend & Redis/DB quotas.
+- **Dependencies:** `M6` backend and PostgreSQL quota ledger. Redis is deferred in the synthetic lab.
 - **Acceptance Criteria:** Mock + contract tests pass fallback, timeout, cancellation, and budget-ceiling enforcement (`0` unapproved spend).
 
 ### `M8` — Companion & Persistent Memory

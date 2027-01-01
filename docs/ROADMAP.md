@@ -1,6 +1,21 @@
 # PROJECT SĀRATHI — Weekly Status Page
 
-## 1 January 2027 · M6 synthetic foundation verified
+## 1 January 2027 · M7 AI orchestration verified with synthetic data
+
+The founder authorized M7 after the M6 synthetic baseline. [Implementation 726b838](https://github.com/mrmxpolit-debug/PROJECT-SARATHI/commit/726b83870aef5d368ffe091a3bfc185ab56af026) reached main. [GitHub Actions run 8](https://github.com/mrmxpolit-debug/PROJECT-SARATHI/actions/runs/53122232789) passed all 44 tests and both HTTPS checks.
+
+| Area | Verification |
+|---|---|
+| Web prototype | All 18 tests, TypeScript and production build passed. Bun audit found no advisories across 339 packages. Local Chromium checks verified the roadmap, category forwarding and paused memory. |
+| M6 foundation | All 12 cases passed, including tenant isolation and reversible migration with the new fifth table. The two-device revocation demo passed. |
+| [M7 contracts](../backend/test_m7.py) | All 14 cases passed. Tests cover capability routing, validated proposals, safe errors, timeout, fallback, cancellation, budget ceilings, concurrent reservations, revocation and trace redaction. |
+| End-to-end check | An authenticated research request completed over HTTPS with SSE, one reservation and zero monetary spend. |
+
+**Design choices.** The [gateway](../backend/gateway.py) selects between two deterministic fixture models. It validates complete structured replies before streaming chunks. The outline tool can propose only. PostgreSQL enforces monthly account budgets under forced RLS. Each attempt reserves synthetic input and output units, including retries through a fallback. OpenTelemetry retains only the latest 128 sets of redacted attributes locally.
+
+**Limits and decisions.** The [synthetic lab](../backend/README.md) leaves the existing Express chat provider unchanged. No paid provider, live model, real user data or external tool execution was involved. Synthetic credits do not establish provider billing accuracy. Live performance and production readiness remain unverified. Workstreams A–F have no new closure records. G production targets remain unmeasured. M8 persistent memory has not started.
+
+## Earlier milestone · M6 synthetic foundation verified
 
 The founder authorized M6 separately after [Gate 0 and M5 closure](gate0/README.md). [Implementation 31c005f](https://github.com/mrmxpolit-debug/PROJECT-SARATHI/commit/31c005f2a43f90d3a6895cbca3d5d9f91d4c6483) is on main. [GitHub Actions](https://github.com/mrmxpolit-debug/PROJECT-SARATHI/actions/runs/53120730926) passed all 30 tests and the HTTPS demonstration.
 
