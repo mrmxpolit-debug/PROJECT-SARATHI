@@ -4,6 +4,12 @@
 
 The web prototype passed the checks below using synthetic data. Production readiness and permission to scaffold M6–M14 remain open. The [master roadmap](roadmap/UPGRADE_ROADMAP.md) defines the milestone sequence and exit criteria.
 
+### GitHub Actions CI · Passed
+
+[Run #1](https://github.com/mrmxpolit-debug/PROJECT-SARATHI/actions/runs/53118736641) passed on [main commit f184b1c](https://github.com/mrmxpolit-debug/PROJECT-SARATHI/commit/f184b1cb6a06b400e7f4278630e686d79c528702). GitHub confirmed that the frozen dependency install, full test suite, TypeScript check, production build and dependency audit all succeeded.
+
+The [CI workflow](../.github/workflows/ci.yml) runs on pushes to `main` and pull requests targeting `main`. It also supports [manual runs](https://github.com/mrmxpolit-debug/PROJECT-SARATHI/actions/workflows/ci.yml). The test command now discovers every `*.test.ts` file under `tests/`. A clean local run reproduced all four checks with 18 tests passing and zero advisories.
+
 ### Changes since the previous audit
 
 | Area | Change and evidence |
