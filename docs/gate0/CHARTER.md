@@ -1,8 +1,8 @@
 # PROJECT SĀRATHI · Product charter
 
-**SAR-G0-CHARTER-R1 · Proposed 1 January 2027 · Owner: Founder**
+**SAR-G0-CHARTER-R1 · Adopted 1 January 2027 · Owner: Founder**
 
-This is a new charter candidate for the role of SAR-DOC-001. The original v1.0 and its approval record were unavailable. Authority begins only with dated adoption of this revision.
+This is a scoped replacement charter for the role of SAR-DOC-001. The original v1.0 and its approval record were unavailable. [G1](README.md) records adoption for the first slice.
 
 ## Purpose and users
 

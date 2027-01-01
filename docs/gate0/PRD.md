@@ -1,8 +1,8 @@
 # Product requirements and acceptance matrix
 
-**SAR-G0-PRD-R1 · Proposed 1 January 2027 · Owner: Product owner**
+**SAR-G0-PRD-R1 · Adopted 1 January 2027 · Owner: Product owner**
 
-This is a new scoped candidate for the role of SAR-DOC-002. IDs below belong to R1 only. The original v1.0 and candidate v1.1 could not be compared. [Reconciliation](RECONCILIATION.md) explains the consequences.
+This is a scoped replacement for the role of SAR-DOC-002. IDs below belong to R1 only. The original v1.0 and candidate v1.1 could not be compared. [Reconciliation](RECONCILIATION.md) explains the consequences.
 
 ## First journey
 

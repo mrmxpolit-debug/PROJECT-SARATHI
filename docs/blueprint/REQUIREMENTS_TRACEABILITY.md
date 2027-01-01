@@ -8,7 +8,7 @@
 
 ---
 
-The [proposed R1 matrix](../gate0/PRD.md) maps new requirements only. The [replacement checklist](../gate0/RECONCILIATION.md) records current decisions against the historical rows below.
+The [adopted R1 matrix](../gate0/PRD.md) maps new requirements only. The [replacement checklist](../gate0/RECONCILIATION.md) records current decisions against the historical rows below.
 
 ## 1. Gate 0 Traceability (`START-001` – `START-007`)
 

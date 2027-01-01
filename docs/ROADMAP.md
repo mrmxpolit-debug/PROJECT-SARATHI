@@ -1,12 +1,18 @@
 # PROJECT SĀRATHI — Weekly Status Page
 
-## 1 January 2027 · Ten founder decisions approved, Gate 0 review open
+## 1 January 2027 · Gate 0 and M5 closed
 
-The founder approved [F01–F10](gate0/README.md), including the shared client, backend and storage direction, preservation of the prototype, cloud-only AI, synthetic development, repository, deferred licensing, spending restrictions and initial M6 scope.
+**M6 is on hold pending separate founder approval.** No M6 implementation, infrastructure or paid resources have been started.
 
-**Next decision:** Review [R1](gate0/README.md). Its charter and PRD are replacement candidates. Historical comparison and Phase 0 disposition remain unresolved. The database and threat model now share 12 planned acceptance cases. Security review, Gate 0 closure, M5 exit and M6 kickoff remain pending. No application or infrastructure changes were made.
+| Decision | Evidence and scope |
+|---|---|
+| Gate 0 | The founder and technical reviewer approved [G1–G4 and SAR-G0-R1](gate0/README.md). The scoped charter and PRD now govern the first slice. |
+| Historical gap | [P0-01](gate0/RECONCILIATION.md) was explicitly accepted. The old PRDs and Phase 0 checklist remain unrecovered. Reconcile them if found. |
+| M5 | Client direction, database blueprint, threat model, privacy review and rollback plan accepted. Revision [0b1b017](https://github.com/mrmxpolit-debug/PROJECT-SARATHI/commit/0b1b017541563751893ccaf0e8e3dff3ccf5a30f) merged into main. [CI run 4](https://github.com/mrmxpolit-debug/PROJECT-SARATHI/actions/runs/53119608065) passed tests, type checking, production build and dependency audit. |
+| M6 | [T01–T12](gate0/PRD.md) are planned acceptance cases. No backend tests or production readiness are claimed. |
+| Workstreams | A–F have no newly verified closure records. [G targets](MASTER_VISION.md) remain unmeasured. |
 
-The web prototype passed the checks below using synthetic data. Production readiness and permission to scaffold M6–M14 remain open. The [master roadmap](roadmap/UPGRADE_ROADMAP.md) defines the milestone sequence and exit criteria.
+**Next decision:** Only the founder can authorize M6 kickoff. The [master roadmap](roadmap/UPGRADE_ROADMAP.md) retains separate later milestones.
 
 ### Earlier audit · before the ten founder decisions
 

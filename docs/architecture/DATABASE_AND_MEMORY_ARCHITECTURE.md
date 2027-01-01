@@ -1,6 +1,6 @@
 # PROJECT SĀRATHI — DATABASE, MEMORY & RAG ARCHITECTURE (`SAR-DB-MEM-001`)
 
-**Version:** 1.1 candidate (R1 review against M5 v1.0)<br>
+**Version:** 1.1 (G3 design approval, 1 January 2027)<br>
 **Target Stack:** PostgreSQL 16+ with `pgvector`, Row-Level Security (`RLS`), and Alembic Migrations  
 **Prototype Boundary Notice:** The running web prototype (`server.ts`) uses ephemeral in-memory JavaScript `Map` structures (`MAX_SESSIONS = 2000`) and session-only client arrays. PostgreSQL persistence begins in **M6**.
 
@@ -107,7 +107,7 @@ Inside FastAPI DB middleware:
 3. **Citation Verification:**
    - Every factual claim in `ResearchFinding` references `source_id` + `chunk_id` + character/page offset; post-generation verifier rejects fabricated `source_id` references before rendering.
 
-## 6. Proposed M6 data contract
+## 6. Approved M6 data contract
 
 **Review revision R1.** This section narrows the target design to [R01–R12](../gate0/PRD.md). The 19 tables describe the longer-term product. Only users, devices, auth_sessions and audit_events belong in the first migration. Keep pgvector in the target stack. No embedding, conversation, research or connector data is provisioned. Redis may support test rate limits. It cannot authorize access.
 
@@ -116,7 +116,7 @@ Inside FastAPI DB middleware:
 - Use a local synthetic OpenID Connect test issuer with MFA. The issuer manages enrollment and recovery. Verify issuer, audience, signature, expiry, nonce and required MFA evidence through the established library. Identify users by unique issuer and subject, never by mutable email. Missing proof fails closed. No real provider enrollment.
 - A dedicated identity service resolves the verified issuer and subject through a narrow account lookup. It returns only the internal principal and account state. Tenant queries start after this lookup. No caller-supplied account ID determines identity.
 - Users carry status and a session generation. Devices reference their owner and have a revocation timestamp. Sessions store a unique token hash, owner, device, generation, last activity, absolute expiry, step-up time and revocation timestamp. No raw token storage.
-- Proposed limits are 30 minutes idle, eight hours absolute and five minutes for a fresh MFA confirmation. Expiry applies at the boundary. Device removal requires confirmation bound to the target and current user. Logout ends one session. Verified recovery increments the account generation, invalidates all sessions and requires fresh MFA and device registration. No local support override.
+- Approved synthetic test limits are 30 minutes idle, eight hours absolute and five minutes for a fresh MFA confirmation. Expiry applies at the boundary. Device removal requires confirmation bound to the target and current user. Logout ends one session. Verified recovery increments the account generation, invalidates all sessions and requires fresh MFA and device registration. No local support override.
 - A revocation transaction locks the relevant account and device in consistent order, ends all affected sessions and appends its event. Verify current state on each request and recheck under the same locking protocol before sensitive writes. Acknowledged revocation must prevent later stale commits. A disconnected client receives no continuing authority.
 
 ### Ownership and integrity
@@ -125,7 +125,7 @@ The application role cannot own tables, bypass RLS, migrate schemas or alter pol
 
 Give devices a unique owner and device key. Sessions reference the matching pair via a composite foreign key. Apply the same rule to future parent and child relationships. Audit rows have owner, event ID, timestamp, operation, result and opaque correlation ID. Defer proposal references to the later proposal migration. Failed pre-authentication requests use bounded anonymous counters without identities.
 
-### Proposed privacy schedule for synthetic environments
+### Approved privacy schedule for synthetic environments
 
 | Data | Purpose and limit | Disposal |
 |---|---|---|

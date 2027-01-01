@@ -43,9 +43,9 @@ export function GateAuditView({
             Gate 0 & Repository Audit
           </h1>
           <p className="text-sm text-slate-600 dark:text-[#9AAEC5] mt-2 max-w-2xl leading-relaxed">
-            Product Charter v1.0 is approved, while PRD v1.0 (198 requirements across 16 modules)
-            and candidate v1.1 await reconciliation. Use this register to review Gate 0 readiness
-            and inspect the source specification files directly.
+            Gate 0 and M5 closed on 1 January 2027 under SAR-G0-R1. The founder accepted
+            the missing historical records for this scope. Local review marks do not change
+            the approval record. M6 awaits separate authorization.
           </p>
         </div>
 

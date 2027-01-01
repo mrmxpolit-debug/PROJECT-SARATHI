@@ -10,7 +10,7 @@ import {
 } from '../data/projectBaseline';
 
 export function RoadmapView() {
-  const [statusFilter, setStatusFilter] = useState<'all' | 'Open' | 'Active Slice' | 'Planned'>(
+  const [statusFilter, setStatusFilter] = useState<'all' | 'Closed' | 'Open' | 'Active Slice' | 'Planned'>(
     'all',
   );
 
@@ -37,7 +37,7 @@ export function RoadmapView() {
         </div>
 
         <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-[rgba(142,185,221,0.16)] rounded-xl shrink-0 self-start md:self-auto">
-          {(['all', 'Active Slice', 'Open', 'Planned'] as const).map((filter) => (
+          {(['all', 'Closed', 'Active Slice', 'Open', 'Planned'] as const).map((filter) => (
             <button
               key={filter}
               type="button"
@@ -72,7 +72,7 @@ export function RoadmapView() {
                   </span>
                   <span
                     className={
-                      ms.status === 'Active Slice'
+                      ms.status === 'Active Slice' || ms.status === 'Closed'
                         ? 'font-medium text-emerald-700 dark:text-emerald-400'
                         : ms.status === 'Open'
                           ? 'font-medium text-amber-700 dark:text-amber-300'

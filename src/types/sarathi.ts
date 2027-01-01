@@ -148,7 +148,7 @@ export interface FounderDecisionRecord {
   options: string;
   recordedDisposition: string;
   owner: string;
-  status: 'Open Decision' | 'Proposed Approved' | 'Prototype Boundary';
+  status: 'Open Decision' | 'Proposed Approved' | 'Approved' | 'Approved for R1' | 'Prototype Boundary';
 }
 
 export interface MilestoneItem {
@@ -157,7 +157,7 @@ export interface MilestoneItem {
   summary: string;
   tasks: string[];
   exitEvidence: string;
-  status: 'Open' | 'Active Slice' | 'Planned';
+  status: 'Closed' | 'Open' | 'Active Slice' | 'Planned';
 }
 
 export interface PlatformReadinessEntry {

@@ -1,6 +1,6 @@
 # PROJECT SĀRATHI — SECURITY ARCHITECTURE & THREAT MODEL (`SAR-SEC-TM-001`)
 
-**Version:** 1.1 candidate (R1 review against M5 v1.0)<br>
+**Version:** 1.1 (G3 design approval, 1 January 2027)<br>
 **Compliance Anchor:** `SEC-001` through `SEC-010` and `MANDATORY_SAFEGUARDS` #1–#10
 
 ---
@@ -45,9 +45,9 @@ Every consequential action in SĀRATHI passes through an eight-step deterministi
 - **Secret Rotation & Safe Errors:**
   - `AUTH_INVALID` (403) or `RATE_LIMITED` (429) surfaces sanitized guidance (`Settings > Secrets`) without dumping HTTP headers, keys, or stack traces (`SEC-009`).
 
-## 4. M6 design review · R1 candidate
+## 4. M6 design review · R1 approved
 
-The [four-table identity design](../architecture/DATABASE_AND_MEMORY_ARCHITECTURE.md) is the control specification. The table below extends the product threat inventory for synthetic development. All [test IDs](../gate0/PRD.md) are future checks. No security or privacy acceptance is implied.
+The [four-table identity design](../architecture/DATABASE_AND_MEMORY_ARCHITECTURE.md) is the control specification. The table below extends the product threat inventory for synthetic development. All [test IDs](../gate0/PRD.md) are future checks. G3 covers design acceptance only.
 
 **Trust boundaries.** The untrusted client contacts the isolated FastAPI service. Only the synthetic issuer vouches for authentication. The service verifies identity and MFA, resolves the owner and opens a tenant-scoped database transaction. The database decides access using independent policies. Workers, caches, migration roles and audit retention have distinct privileges. No AI, external connector or live user participates.
 
@@ -62,4 +62,4 @@ The [four-table identity design](../architecture/DATABASE_AND_MEMORY_ARCHITECTUR
 | Migration or environment drift · High | Use disposable fixtures and separate credentials. Stop rollout if policies change or web checks fail. No paid or external integrations. | SEC-001, 003, 010 | T09, T10 | Technical lead |
 | Dependency outage or overload · High | Bound retries and request volume. Fail closed for unverifiable access. No fallback to a cached grant. Require protected transport. | SEC-002, 008, 009 | T11 | Service owner |
 
-**Residual risk.** A synthetic issuer cannot prove real recovery behavior. Local database tests cannot establish production backup deletion or hosted isolation. No live rollout follows from these checks. If ownership, revocation or audit integrity fails, stop the affected service, preserve redacted evidence and require reviewer clearance after correction and retest. The founder and reviewer must record the [G3 disposition](../gate0/README.md).
+**Residual risk.** A synthetic issuer cannot prove real recovery behavior. Local database tests cannot establish production backup deletion or hosted isolation. No live rollout follows from these checks. If ownership, revocation or audit integrity fails, stop the affected service, preserve redacted evidence and require reviewer clearance after correction and retest. The founder and technical reviewer approved the [G3 disposition](../gate0/README.md).
