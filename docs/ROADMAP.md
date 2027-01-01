@@ -4,6 +4,43 @@
 
 The web prototype passed the checks below using synthetic data. Production readiness and permission to scaffold M6–M14 remain open. The [master roadmap](roadmap/UPGRADE_ROADMAP.md) defines the milestone sequence and exit criteria.
 
+### Gate 0 audit · 1 January 2027
+
+**Hold M6.** [Reviewed revision 4ab44e2](https://github.com/mrmxpolit-debug/PROJECT-SARATHI/commit/4ab44e24e965ab394e5735244e6d85c2a381feaa) passed [CI run 2](https://github.com/mrmxpolit-debug/PROJECT-SARATHI/actions/runs/53118816613). That establishes the web baseline. Product approval, M5 design acceptance and M6 implementation authority are separate decisions. No founder sign-off was verified in this audit.
+
+#### Gate evidence
+
+The [start checklist](INITIAL_START_REQUIREMENTS.md) defines the exit conditions. The [traceability matrix](blueprint/REQUIREMENTS_TRACEABILITY.md) records four open items, one partial item and two implemented artifacts.
+
+| Item | Finding | Action and owner |
+|---|---|---|
+| START-001 | Open. Charter approval was reported. | Founder supplies the controlling SAR-DOC-001 v1.0 and dated approval or confirms the exact revision after review. |
+| START-002 | Open. Both complete PRDs and a comparison are missing. | Product owner supplies SAR-DOC-002 v1.0 and candidate v1.1 and records additions, removals, changes and unresolved conflicts. |
+| START-003 | Partial. The capability matrix covers categories. | Architect maps each requirement to its charter objective, module and acceptance evidence. Verify the reported 198 requirements in 16 modules and explain changes in the selected version. |
+| START-004 | Open. ADR-004 remains open. | Founder selects one reconciled PRD by version and revision, records exceptions and approves it. The Master Vision is a discussion draft. |
+| START-005 | Open. The exact Phase 0 item is unidentified. | Product owner provides the original checklist, item and owner. Record closure evidence or an explicit founder risk acceptance with rationale, mitigation and review date. An unidentified risk cannot be evaluated. |
+| START-006 | Register exists. Several entries remain proposals. | Architect records each decision, owner, date, revision, rationale, trade-offs and impact. Link the actual approval evidence. |
+| START-007 | Web slice delivered. M6 scope and criteria are documented. | Founder and technical lead agree the first M6 journey, scope, tests and rollback below. Keep implementation authority separate. |
+
+For Gate 0 closure, confirm the controlling PRD, the Phase 0 disposition and the agreed first slice. Keep source documents in approved storage and reference their revisions here. A–F completion records remain unverified. [Workstream G](MASTER_VISION.md) targets still need measurements.
+
+#### Founder decisions before M6
+
+1. **Client direction.** Ratify [ADR-001](adr/ARCHITECTURAL_DECISION_REGISTER.md) for Flutter, Dart and Riverpod across Windows, macOS, Linux, Android and iOS. Confirm whether to include [Flutter Web convergence at M12](architecture/CROSS_PLATFORM_STRATEGY.md). Preserve the React/Vite/Express prototype. The register places sign-off at M12 while the [M5 exit criteria](roadmap/UPGRADE_ROADMAP.md) require it now. Follow the earlier gate unless the founder explicitly revises it. Client implementation remains deferred.
+2. **Backend and schema.** Confirm ADR-002 and mandatory ADR-007 with [SAR-DB-MEM-001 v1.0](architecture/DATABASE_AND_MEMORY_ARCHITECTURE.md). The proposed stack uses Python 3.12, FastAPI, SQLAlchemy, Alembic, PostgreSQL 16, pgvector and forced tenant isolation. Treat the 19 tables as the target design. Limit initial provisioning to identity, devices, sessions, audit and required support structures.
+3. **Threat model and privacy.** Record the security review and sign-off for [SAR-SEC-TM-001 v1.0](security/SECURITY_AND_THREAT_MODEL.md) and SEC-001–010. Retain ADR-003 cloud-only direction and synthetic data limits, ADR-005 prototype protections, ADR-006 separation of reasoning, policy, execution and verification, and ADR-008 restrictions on future device access. Paid services, new external actions and production data remain outside scope.
+4. **Operating boundaries.** Confirm the current repository as canonical, who can merge, distribution and [license policy](../CONTRIBUTING.md). No open-source license is recorded. Recommended for M6 is isolated development and test infrastructure with synthetic identities, no paid resources and no production deployment. Record any deferred provider, region, voice, integration, packaging and hosting decisions with owners before their relevant milestones.
+5. **Separate kickoff.** After evidence and design decisions are recorded, explicitly authorize only the M6 backend alongside the preserved prototype. This audit grants no authority for M6–M14.
+
+#### Database review and proposed first slice
+
+The blueprint defines transaction-local ownership, forced RLS for tenant data, hashed session tokens and append-only audit events. It is a logical design. Resolve these details with the backend and security reviewers before approving implementation.
+
+- **Identity and recovery.** Select the initial sign-in method from the [API options](api/API_AND_BACKEND_REVIEW.md). Specify MFA enrollment, recovery, session expiry and immediate revocation, including how device revocation terminates sessions.
+- **Ownership.** Define the users.id policy, identity bootstrap, same-owner relationships between devices and sessions, worker permissions and connection reuse tests. The example policy covers memory items only.
+- **Data lifecycle.** Document encryption and key ownership, retention by data class, audit redaction, account deletion and backup expiry. For later memory work, reconcile the embedding filter referencing deleted_at with its location on memory_items and define a measurable purge deadline.
+- **First proof.** A synthetic user signs in, completes MFA, registers a device and revokes it. Verify that its session immediately stops working and a sanitized audit record remains. Run [isolation tests](audit/TESTING_AND_ACCEPTANCE_PLAN.md) with two users and missing identity, require zero cross-user reads or writes, and verify Alembic upgrade and downgrade. Document reproducible backend setup and run these checks in CI during M6. On rollback, isolate the service and reverse the migration in the test environment. These are M6 acceptance checks, not completed M5 tests.
+
 ### GitHub Actions CI · Passed
 
 [Run #1](https://github.com/mrmxpolit-debug/PROJECT-SARATHI/actions/runs/53118736641) passed on [main commit f184b1c](https://github.com/mrmxpolit-debug/PROJECT-SARATHI/commit/f184b1cb6a06b400e7f4278630e686d79c528702). GitHub confirmed that the frozen dependency install, full test suite, TypeScript check, production build and dependency audit all succeeded.
@@ -26,12 +63,6 @@ Tested against main baseline `908c3b0` plus these changes on Linux with Node 24.
 - `npm test` passed all [18 tests](../tests/security.test.ts), including the original 15 and three new regressions. None failed or skipped. Node loads tsx directly to avoid the CLI pipe permission error.
 - `npm run lint` passed strict TypeScript checks. `npm run build` succeeded with Vite 8.4.1.
 - The production server returned a healthy response. Chromium captured a Project note in a streaming request and an empty list after pause. Chat responses were mocked. Live model generation remains unverified.
-
-### Decisions and blockers
-
-- **M5 exit** requires founder approval of [ADR-001](adr/ARCHITECTURAL_DECISION_REGISTER.md) and the M6 database blueprint. Record threat-model sign-off before starting M6.
-- **Gate 0** still needs the controlling charter, reconciled and approved PRD, traceability and Phase 0 closure evidence under [START-001–005](INITIAL_START_REQUIREMENTS.md).
-- **Workstreams A–G** have no newly verified sign-offs. A–F lack updated completion records here. [G targets](MASTER_VISION.md) remain proposed pending measurements. Native clients and production services remain unbuilt.
 
 ---
 
